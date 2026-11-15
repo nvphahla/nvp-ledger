@@ -41,3 +41,20 @@ JOIN sys.columns rc
 WHERE OBJECT_NAME(fkc.parent_object_id)
     IN ('Categories', 'Transactions', 'Budgets')
 ORDER BY ChildTable, ForeignKeyName, ColumnOrder;
+
+-- =================================================
+-- Query 3: Verify application database role membership
+-- Checks the database roles assigned to nvp_ledger_app.
+-- Confirms the application's database access permissions.
+
+-- Check database role membership for the application account.
+SELECT
+    member.name AS DatabaseUser,
+    role.name AS DatabaseRole
+FROM sys.database_role_members drm
+JOIN sys.database_principals role
+    ON drm.role_principal_id = role.principal_id
+JOIN sys.database_principals member
+    ON drm.member_principal_id = member.principal_id
+WHERE member.name = 'nvp_ledger_app';
+
