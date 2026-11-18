@@ -18,26 +18,18 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-
- //Converts exceptions thrown anywhere in the controllers and services into clear JSON error responses.
- // @RestControllerAdvice makes this class apply to ALL controllers.
-@RestControllerAdvice
+// turns exceptions from controllers and services into clean json error responses
+@RestControllerAdvice // applies to every controller in the app
 public class GlobalExceptionHandler {
 
-    
-     // Handles failed @Valid checks (blank name, bad email, short password).
-     //Returns HTTP 400 and lists the problem for each invalid field.
+    // failed @Valid checks, returns 400 with one message per invalid field
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, Object>> handleValidationErrors(
-            MethodArgumentNotValidException ex) {
+    public ResponseEntity<Map<String, Object>> handleValidationErrors(MethodArgumentNotValidException ex) {
 
-        // Collect one message per invalid field (field name -> message).
-        Map<String, String> fieldErrors = new LinkedHashMap<>();
+        Map<String, String> fieldErrors = new LinkedHashMap<>(); // keeps the fields in the order they were checked
+
         for (FieldError error : ex.getBindingResult().getFieldErrors()) {
-            fieldErrors.putIfAbsent(
-                error.getField(),
-                error.getDefaultMessage()
-            );
+            fieldErrors.putIfAbsent(error.getField(), error.getDefaultMessage()); // first message wins if a field fails twice
         }
 
         Map<String, Object> body = new LinkedHashMap<>();
@@ -50,19 +42,47 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 
-    
-     // Handles registration with an email that is already in use.
-     //Returns HTTP 409 (Conflict) with a clear message.
+    // registering with an email that already exists, 409
     @ExceptionHandler(DuplicateEmailException.class)
-    public ResponseEntity<Map<String, Object>> handleDuplicateEmail(
-            DuplicateEmailException ex) {
+    public ResponseEntity<Map<String, Object>> handleDuplicateEmail(DuplicateEmailException ex) {
+        return createErrorResponse(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    // creating or renaming a category to a name the user already has, 409
+    @ExceptionHandler(DuplicateCategoryException.class)
+    public ResponseEntity<Map<String, Object>> handleDuplicateCategory(DuplicateCategoryException ex) {
+        return createErrorResponse(HttpStatus.CONFLICT, ex.getMessage());
+    }
+    
+    
+    // requested resource is missing or does not belong to the logged in user, 404
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleResourceNotFound(ResourceNotFoundException ex) {
+        return createErrorResponse(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+
+    // general bad input that got past the dto checks, 400
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException ex) {
+        return createErrorResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
+    // actions blocked by existing data, e.g. deleting a category that still has transactions, 409
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<Map<String, Object>> handleIllegalState(IllegalStateException ex) {
+        return createErrorResponse(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    // one place that builds the error body so every response has the same shape
+    private ResponseEntity<Map<String, Object>> createErrorResponse(HttpStatus status, String message) {
 
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("timestamp", Instant.now().toString());
-        body.put("status", HttpStatus.CONFLICT.value());
-        body.put("error", "Conflict");
-        body.put("message", ex.getMessage());
+        body.put("status", status.value());
+        body.put("error", status.getReasonPhrase());
+        body.put("message", message);
 
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+        return ResponseEntity.status(status).body(body);
     }
 }

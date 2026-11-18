@@ -20,4 +20,6 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
     List<Transaction> findByUser_IdOrderByTransactionDateDesc(Long userId); // same list, newest first
     
     Optional<Transaction> findByIdAndUser_Id(Long transactionId, Long userId); // only returns it if the user owns it
+    
+    boolean existsByCategory_IdAndUser_Id(Long categoryId, Long userId);// checks whether this user's transactions are using a specific category
 }

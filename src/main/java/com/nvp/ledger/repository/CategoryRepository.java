@@ -19,4 +19,10 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     List<Category> findByUser_Id(Long userId); // all categories for one user
 
     Optional<Category> findByIdAndUser_Id(Long categoryId, Long userId); // only returns it if the user owns it
+    
+boolean existsByUser_IdAndCategoryName(Long userId, String categoryName); // checks whether this user already has a category with the same name
+
+boolean existsByUser_IdAndCategoryNameAndIdNot(// checks for duplicate names during updates, excluding the current category
+        Long userId, String categoryName,
+        Long categoryId);
 }
