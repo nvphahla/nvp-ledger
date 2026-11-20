@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" fill="none">
+  <defs>
+    <!-- Layer-specific gradients suggest light passing through polished, tinted glass. -->
+    <linearGradient id="topPearl" x1="185" y1="115" x2="520" y2="285" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="1"/><stop offset=".22" stop-color="#f5f9ff" stop-opacity=".98"/><stop offset=".48" stop-color="#eaf1f8" stop-opacity=".91"/><stop offset=".78" stop-color="#d9e4f3" stop-opacity=".84"/><stop offset="1" stop-color="#c7d6eb" stop-opacity=".72"/></linearGradient>
+    <linearGradient id="leftGlass" x1="215" y1="182" x2="367" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#e6f0fc" stop-opacity=".94"/><stop offset=".18" stop-color="#c9dcf1" stop-opacity=".88"/><stop offset=".48" stop-color="#a8bfdc" stop-opacity=".77"/><stop offset=".76" stop-color="#8ba8d0" stop-opacity=".75"/><stop offset="1" stop-color="#7898c5" stop-opacity=".68"/></linearGradient>
+    <linearGradient id="rightGlass" x1="353" y1="245" x2="475" y2="384" gradientUnits="userSpaceOnUse"><stop stop-color="#f7f5ff" stop-opacity=".94"/><stop offset=".22" stop-color="#e9e5f4" stop-opacity=".9"/><stop offset=".5" stop-color="#c7c2df" stop-opacity=".82"/><stop offset=".8" stop-color="#b6b2d6" stop-opacity=".79"/><stop offset="1" stop-color="#a5a5cc" stop-opacity=".73"/></linearGradient>
+    <linearGradient id="blueLayer" x1="250" y1="288" x2="440" y2="457" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".99"/><stop offset=".22" stop-color="#f0f6ff" stop-opacity=".95"/><stop offset=".5" stop-color="#d9e5f3" stop-opacity=".86"/><stop offset=".78" stop-color="#bfd0e7" stop-opacity=".8"/><stop offset="1" stop-color="#adc2de" stop-opacity=".74"/></linearGradient>
+    <linearGradient id="lavenderLayer" x1="300" y1="338" x2="497" y2="527" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".97"/><stop offset=".2" stop-color="#f9f7ff" stop-opacity=".94"/><stop offset=".48" stop-color="#d8d2ea" stop-opacity=".86"/><stop offset=".78" stop-color="#c1bada" stop-opacity=".81"/><stop offset="1" stop-color="#aaa6ce" stop-opacity=".74"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#e7edf8" stop-opacity=".63"/><stop offset="1" stop-color="#e5e0f2" stop-opacity="0"/></radialGradient>
+    <filter id="blur" x="76" y="65" width="548" height="570" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="34"/></filter>
+    <filter id="shadow" x="95" y="91" width="518" height="546" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="17"/></filter>
+    <!-- A soft offset shadow separates the stacked glass planes without a hard outline. -->
+    <filter id="formDepth" x="125" y="80" width="460" height="590" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/><feOffset dy="12" result="offset"/><feColorMatrix in="offset" type="matrix" values="0 0 0 0 0.18 0 0 0 0 0.26 0 0 0 0 0.42 0 0 0 .22 0" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="354" cy="359" rx="240" ry="250" fill="url(#aura)" filter="url(#blur)"/>
+  <ellipse cx="366" cy="574" rx="145" ry="27" fill="#6d8bb5" fill-opacity=".18" filter="url(#shadow)"/>
+
+  <!-- Form depth filter lifts the interlocking crystal stack from the ambient field. -->
+  <g filter="url(#formDepth)">
+  <!-- Upper crystal: cool pearl facets catch the ambient blue light. -->
+  <path d="m351 91 145 83-145 84-145-84 145-83Z" fill="url(#topPearl)" stroke="#fff" stroke-opacity=".94" stroke-width="2"/>
+  <path d="M206 174 351 258v172l-145-84V174Z" fill="url(#leftGlass)" stroke="#fff" stroke-opacity=".76" stroke-width="2"/>
+  <path d="m496 174-145 84v172l145-84V174Z" fill="url(#rightGlass)" stroke="#fff" stroke-opacity=".82" stroke-width="2"/>
+  <path d="m351 91 145 83-145 84-145-84 145-83Z" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>
+  <path d="m351 258 145-84M351 258l-145-84" stroke="#fff" stroke-opacity=".48" stroke-width="1.5"/>
+  <path d="m232 180 108 63v127" stroke="#fff" stroke-opacity=".36" stroke-width="2"/>
+  <path d="m470 180-107 63v127" stroke="#fff" stroke-opacity=".34" stroke-width="2"/>
+  <path d="m236 168 115-65 112 65" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Middle floating form crosses the first facet line, suggesting balance in motion. -->
+  <path d="m299 264 121 70-121 70-121-70 121-70Z" fill="url(#blueLayer)" stroke="#fff" stroke-opacity=".96" stroke-width="2.2"/>
+  <path d="m178 334 121 70v126l-121-70V334Z" fill="#a9bfdc" fill-opacity=".79" stroke="#fff" stroke-opacity=".78" stroke-width="2"/>
+  <path d="m420 334-121 70v126l121-70V334Z" fill="#c7c4df" fill-opacity=".77" stroke="#fff" stroke-opacity=".86" stroke-width="2"/>
+  <path d="m299 264 121 70-121 70-121-70 121-70Z" stroke="#fff" stroke-opacity=".76" stroke-width="1"/>
+  <path d="m299 404 121-70m-121 70-121-70" stroke="#fff" stroke-opacity=".52" stroke-width="1.4"/>
+  <path d="m198 337 95 55v103" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
+  <path d="m398 337-95 55v103" stroke="#fff" stroke-opacity=".42" stroke-width="2"/>
+
+  <!-- Lower pearl-lavender crystal settles the sculpture into a stable base. -->
+  <path d="m389 373 112 65-112 65-112-65 112-65Z" fill="url(#lavenderLayer)" stroke="#fff" stroke-opacity=".96" stroke-width="2.2"/>
+  <path d="m277 438 112 65v105l-112-65V438Z" fill="#91a9cb" fill-opacity=".8" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+  <path d="m501 438-112 65v105l112-65V438Z" fill="#b7b1d5" fill-opacity=".84" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+  <path d="m389 373 112 65-112 65-112-65 112-65Z" stroke="#fff" stroke-opacity=".75" stroke-width="1"/>
+  <path d="m389 503 112-65m-112 65-112-65" stroke="#fff" stroke-opacity=".48" stroke-width="1.4"/>
+  <path d="m294 441 88 51v88" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+  <path d="m483 441-89 51v88" stroke="#fff" stroke-opacity=".48" stroke-width="2"/>
+
+  <!-- Narrow interior streaks act as reflected light on the polished edges. -->
+  <path d="M222 179 339 246" stroke="#fff" stroke-opacity=".56" stroke-width="4" stroke-linecap="round"/>
+  <path d="M355 101 475 170" stroke="#fff" stroke-opacity=".78" stroke-width="3" stroke-linecap="round"/>
+  <path d="M193 340 286 394" stroke="#fff" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
+  <path d="M294 275 397 335" stroke="#fff" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/>
+  <path d="M291 444 377 494" stroke="#fff" stroke-opacity=".58" stroke-width="3" stroke-linecap="round"/>
+  <path d="M394 384 491 440" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Fine highlights keep the glass readable without a hard outline. -->
+  <path d="m351 91 145 83M299 264l121 70m-31 39 112 65" stroke="#fff" stroke-opacity=".54" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="493" cy="178" r="3" fill="#fff" fill-opacity=".9"/><circle cx="417" cy="337" r="2.5" fill="#fff" fill-opacity=".9"/><circle cx="497" cy="441" r="2.5" fill="#fff" fill-opacity=".9"/>
+  </g>
+</svg>

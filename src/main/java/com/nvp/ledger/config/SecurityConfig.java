@@ -23,39 +23,52 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
-            // rules are checked top to bottom and the first match wins, so anyRequest() must stay last
             .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/api/admin/**").hasRole("ADMIN") // admins only, ROLE_ prefix is added for us
-                .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll() // anyone can sign up
-                .requestMatchers(HttpMethod.GET, "/api/auth/csrf").permitAll() // token has to be fetchable before login
-                // spring forwards every failure to /error, if it is blocked the client gets a redirect instead of the real status
+                .requestMatchers("/api/admin/**").hasRole("ADMIN") // admins only
+
+                // public landing page and its static resources
+                .requestMatchers(
+                    "/",
+                    "/index.html",
+                    "/favicon.ico",
+                    "/css/**",
+                    "/js/**",
+                    "/images/**",
+                    "/assets/**"
+                ).permitAll()
+
+                .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll() // anyone can register
+                .requestMatchers(HttpMethod.GET, "/api/auth/csrf").permitAll() // token must be available before login
+
+                // spring forwards failures to /error
                 .requestMatchers("/error").permitAll()
-                .anyRequest().authenticated() // everything else needs a logged in user
+
+                .anyRequest().authenticated() // everything else requires authentication
             )
 
-            // email and password login handled by spring security, no controller method needed
+            // email and password login handled by spring security
             .formLogin(login -> login
-                .loginProcessingUrl("/api/auth/login") // POST here to log in
-                .usernameParameter("email") // form field that carries the username
+                .loginProcessingUrl("/api/auth/login")
+                .usernameParameter("email")
                 .passwordParameter("password")
-                .successHandler((request, response, authentication) -> { // json instead of a redirect
+                .successHandler((request, response, authentication) -> {
                     response.setStatus(HttpServletResponse.SC_OK);
                     response.setContentType("application/json");
                     response.getWriter().write("{\"message\":\"Login successful.\"}");
                 })
-                .failureHandler((request, response, exception) -> { // same message for wrong email or wrong password
+                .failureHandler((request, response, exception) -> {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                     response.setContentType("application/json");
                     response.getWriter().write("{\"message\":\"Invalid email or password.\"}");
                 })
-                .permitAll() // login endpoint itself must be reachable without a login
+                .permitAll()
             )
 
             .logout(logout -> logout
-                .logoutUrl("/api/auth/logout") // POST here to log out
-                .invalidateHttpSession(true) // destroys the server side session
+                .logoutUrl("/api/auth/logout")
+                .invalidateHttpSession(true)
                 .clearAuthentication(true)
-                .deleteCookies("JSESSIONID") // asks the browser to drop the session cookie
+                .deleteCookies("JSESSIONID")
                 .logoutSuccessHandler((request, response, authentication) -> {
                     response.setStatus(HttpServletResponse.SC_OK);
                     response.setContentType("application/json");
@@ -63,7 +76,7 @@ public class SecurityConfig {
                 })
             )
 
-            .csrf(csrf -> csrf.spa()); // csrf stays on, token goes in the XSRF-TOKEN cookie and comes back in X-XSRF-TOKEN
+            .csrf(csrf -> csrf.spa()); // keep csrf protection enabled
 
         return http.build();
     }
