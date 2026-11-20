@@ -27,6 +27,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.bind.annotation.RequestParam;
 
 // transaction endpoints, every request works on the logged in user's own transactions only
 @RestController
@@ -72,6 +76,30 @@ public class TransactionController {
 
        return ResponseEntity.ok(transactionService.getRecentTransactions(userId));
    }
+    
+    // GET /api/transactions/filter, retrieves transactions matching optional filters
+    @GetMapping("/filter")
+    public ResponseEntity<List<TransactionResponse>> getFilteredTransactions(
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+
+            @RequestParam(required = false) Long categoryId,
+
+            @RequestParam(required = false) BigDecimal minAmount,
+
+            @RequestParam(required = false) BigDecimal maxAmount,
+
+            Authentication authentication) {
+
+        Long userId = getAuthenticatedUserId(authentication);
+
+        return ResponseEntity.ok(transactionService.getFilteredTransactions(
+                userId, startDate, endDate, categoryId, minAmount, maxAmount));
+    }
+
 
    // GET /api/transactions/{id}, 404 when it does not exist or belongs to someone else
    @GetMapping("/{transactionId}")

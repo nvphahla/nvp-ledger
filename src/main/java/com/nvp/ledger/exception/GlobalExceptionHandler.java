@@ -17,6 +17,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import com.nvp.ledger.exception.DuplicateBudgetException;
 
 // turns exceptions from controllers and services into clean json error responses
 @RestControllerAdvice // applies to every controller in the app
@@ -83,6 +84,14 @@ public class GlobalExceptionHandler {
         body.put("error", status.getReasonPhrase());
         body.put("message", message);
 
-        return ResponseEntity.status(status).body(body);
+        return ResponseEntity.status(status).body(body);  
+        
     }
+   
+    // duplicate budget for the same category and period, 409
+  @ExceptionHandler(DuplicateBudgetException.class)
+   public ResponseEntity<Map<String, Object>> handleDuplicateBudget(
+        DuplicateBudgetException ex) {
+    return createErrorResponse(HttpStatus.CONFLICT, ex.getMessage());
+ }
 }

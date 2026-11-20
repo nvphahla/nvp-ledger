@@ -20,6 +20,12 @@ public class BudgetResponse {
     private Integer budgetMonth; // 1 to 12
     private Integer budgetYear;
 
+    // spending alert details
+    private BigDecimal amountSpent = BigDecimal.ZERO;
+    private BigDecimal remainingAmount = BigDecimal.ZERO;
+    private BigDecimal percentageUsed = BigDecimal.ZERO;
+    private String alertStatus = "NORMAL";
+
     public BudgetResponse() { // keeps the class easy to create and serialise
     }
 
@@ -87,5 +93,39 @@ public class BudgetResponse {
 
     public void setBudgetYear(Integer budgetYear) {
         this.budgetYear = budgetYear;
+    }
+
+    // spending alert getters and setters
+
+    public BigDecimal getAmountSpent() {
+        return amountSpent;
+    }
+
+    public void setAmountSpent(BigDecimal amountSpent) {
+        this.amountSpent = amountSpent;
+    }
+
+    public BigDecimal getRemainingAmount() {
+        return remainingAmount;
+    }
+
+    public void setRemainingAmount(BigDecimal remainingAmount) {
+        this.remainingAmount = remainingAmount;
+    }
+
+    public BigDecimal getPercentageUsed() {
+        return percentageUsed;
+    }
+
+    public void setPercentageUsed(BigDecimal percentageUsed) {
+        this.percentageUsed = percentageUsed;
+    }
+
+    public String getAlertStatus() {
+        return alertStatus;
+    }
+
+    public void setAlertStatus(String alertStatus) {
+        this.alertStatus = alertStatus;
     }
 }
