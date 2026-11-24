@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
-// tests category creation, duplicate protection and the ownership rules
+// tests category creation, duplicate protection, name length and the ownership rules
 @ExtendWith(MockitoExtension.class) // turns on @Mock and @InjectMocks, no spring or database involved
 class CategoryServiceTest {
 
@@ -98,6 +98,20 @@ class CategoryServiceTest {
 
         assertThrows(DuplicateCategoryException.class,
                 () -> categoryService.createCategory(userId, request));
+    }
+
+    // 101 characters is one over the column limit
+    @Test
+    void shouldRejectCategoryNameLongerThanColumnLimit() {
+
+        CategoryRequest request = new CategoryRequest();
+        request.setCategoryName("x".repeat(101));
+        request.setCategoryType(CategoryType.EXPENSE);
+
+        when(userRepository.findById(1L)).thenReturn(Optional.of(new User())); // the user lookup runs first, so it needs a stub
+
+        assertThrows(IllegalArgumentException.class,
+                () -> categoryService.createCategory(1L, request));
     }
 
     // a category that transactions still use can't be deleted

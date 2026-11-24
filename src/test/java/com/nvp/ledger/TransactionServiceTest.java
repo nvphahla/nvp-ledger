@@ -19,9 +19,11 @@ import com.nvp.ledger.model.User;
 import com.nvp.ledger.repository.CategoryRepository;
 import com.nvp.ledger.repository.TransactionRepository;
 import com.nvp.ledger.repository.UserRepository;
-import com.nvp.ledger.service.TransactionService; 
+import com.nvp.ledger.service.TransactionService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -32,9 +34,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-// tests creating transactions and the validation around it
+// tests creating transactions, the validation around it and the dashboard's recent list
 @ExtendWith(MockitoExtension.class) // switches on @Mock and @InjectMocks, no spring or database needed
 class TransactionServiceTest {
 
@@ -44,6 +47,39 @@ class TransactionServiceTest {
 
     @InjectMocks
     private TransactionService transactionService; // the real service, built with the mocks above
+
+    // the dashboard's three newest come from one limited query, in the order the database returns them
+    @Test
+    void dashboardRecentTransactionsUsesDatabaseLimitedDeterministicQuery() {
+
+        User owner = new User();
+        owner.setId(1L);
+
+        Category category = new Category();
+        category.setId(5L);
+        category.setCategoryName("Daily");
+
+        List<Transaction> newest = new ArrayList<>();
+        for (long id : new long[]{9L, 8L, 7L}) { // newest first, same day so the id decides
+            Transaction transaction = new Transaction();
+            transaction.setId(id);
+            transaction.setUser(owner);
+            transaction.setCategory(category);
+            transaction.setAmount(new BigDecimal("5.00"));
+            transaction.setTransactionDate(LocalDate.of(2026, 11, 20));
+            transaction.setType(TransactionType.EXPENSE);
+            newest.add(transaction);
+        }
+
+        when(transactionRepository.findTop3ByUser_IdOrderByTransactionDateDescIdDesc(1L))
+                .thenReturn(newest);
+
+        List<TransactionResponse> result = transactionService.getThreeMostRecentTransactions(1L);
+
+        assertEquals(3, result.size());
+        assertEquals(List.of(9L, 8L, 7L), result.stream().map(TransactionResponse::getId).toList());
+        verify(transactionRepository).findTop3ByUser_IdOrderByTransactionDateDescIdDesc(1L); // limit done by the query itself
+    }
 
     // a normal salary entry goes through and comes back correctly
     @Test

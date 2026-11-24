@@ -13,6 +13,7 @@ import com.nvp.ledger.dto.CategoryResponse;
 import com.nvp.ledger.model.User;
 import com.nvp.ledger.repository.UserRepository;
 import com.nvp.ledger.service.CategoryService;
+import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -43,7 +44,7 @@ public class CategoryController {
     // POST /api/categories, creates a category for the logged in user
    @PostMapping
    public ResponseEntity<CategoryResponse> createCategory(
-           @RequestBody CategoryRequest request,
+           @Valid @RequestBody CategoryRequest request,
            Authentication authentication) { // spring fills this with the current session's login
 
         Long userId = getAuthenticatedUserId(authentication);
@@ -77,7 +78,7 @@ public class CategoryController {
    @PutMapping("/{categoryId}") // PUT /api/categories/{id}, updates a category the user owns
    public ResponseEntity<CategoryResponse> updateCategory(
            @PathVariable Long categoryId,
-           @RequestBody CategoryRequest request,
+           @Valid @RequestBody CategoryRequest request,
            Authentication authentication) {
 
        Long userId = getAuthenticatedUserId(authentication);

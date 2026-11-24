@@ -149,6 +149,10 @@ public class CategoryService {
             throw new IllegalArgumentException("Category name cannot be empty.");
         }
 
+        if (request.getCategoryName().trim().length() > 100) {
+            throw new IllegalArgumentException("Category name cannot exceed 100 characters.");
+        }
+
         if (request.getCategoryType() == null) {
             throw new IllegalArgumentException("Category type must be selected.");
         }

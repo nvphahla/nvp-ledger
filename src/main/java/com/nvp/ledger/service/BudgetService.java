@@ -23,9 +23,12 @@ import com.nvp.ledger.repository.TransactionRepository;
 import com.nvp.ledger.repository.UserRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.math.MathContext;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.Map;
+import java.util.HashMap;
 import org.springframework.stereotype.Service;
 
 // business logic for monthly budgets, spending calculations and alerts
@@ -87,12 +90,39 @@ public class BudgetService {
     // retrieves budgets for one user in a given month and year
     public List<BudgetResponse> getBudgetsByUserAndPeriod(
             Long userId, Integer budgetMonth, Integer budgetYear) {
+        return getDashboardBudgetsByPeriod(userId, budgetMonth, budgetYear);
+    }
 
-        return budgetRepository.findByUser_IdAndBudgetMonthAndBudgetYear(
-                userId, budgetMonth, budgetYear)
-                .stream()
-                .map(budget -> convertToBudgetResponse(budget, userId))
+    // Dashboard path: fetch period spending once, then map totals to the user's budgets.
+    public List<BudgetResponse> getDashboardBudgetsByPeriod(
+            Long userId, Integer budgetMonth, Integer budgetYear) {
+        validateBudgetPeriod(budgetMonth, budgetYear);
+        List<Budget> budgets = budgetRepository.findByUser_IdAndBudgetMonthAndBudgetYear(
+                userId, budgetMonth, budgetYear);
+        if (budgets.isEmpty()) {
+            return List.of();
+        }
+        LocalDate startDate = LocalDate.of(budgetYear, budgetMonth, 1);
+        LocalDate endDate = startDate.withDayOfMonth(startDate.lengthOfMonth());
+        Map<Long, BigDecimal> spendingByCategory = new HashMap<>();
+        for (Object[] row : transactionRepository.aggregateCategorySpending(
+                userId, TransactionType.EXPENSE, startDate, endDate)) {
+            spendingByCategory.put((Long) row[0], (BigDecimal) row[1]);
+        }
+        return budgets.stream()
+                .map(budget -> convertToBudgetResponse(
+                        budget, spendingByCategory.getOrDefault(
+                                budget.getCategory().getId(), BigDecimal.ZERO)))
                 .toList();
+    }
+
+    private void validateBudgetPeriod(Integer budgetMonth, Integer budgetYear) {
+        if (budgetMonth == null || budgetMonth < 1 || budgetMonth > 12) {
+            throw new IllegalArgumentException("Budget month must be between 1 and 12.");
+        }
+        if (budgetYear == null || budgetYear < 1 || budgetYear > 9999) {
+            throw new IllegalArgumentException("Budget year must be between 1 and 9999.");
+        }
     }
 
     // returns a budget only if it belongs to this user
@@ -145,6 +175,18 @@ public class BudgetService {
     // calculates spending details and assigns the appropriate alert status
     private BudgetResponse convertToBudgetResponse(Budget budget, Long userId) {
 
+        LocalDate startDate = LocalDate.of(
+                budget.getBudgetYear(), budget.getBudgetMonth(), 1);
+        LocalDate endDate = startDate.withDayOfMonth(startDate.lengthOfMonth());
+        BigDecimal amountSpent = transactionRepository.calculateCategorySpending(
+                userId, budget.getCategory().getId(), TransactionType.EXPENSE,
+                startDate, endDate);
+        return convertToBudgetResponse(budget, amountSpent);
+    }
+
+    // Shared calculations keep CRUD and dashboard alert thresholds identical.
+    private BudgetResponse convertToBudgetResponse(Budget budget, BigDecimal amountSpent) {
+
         BudgetResponse response = new BudgetResponse(
                 budget.getId(),
                 budget.getCategory().getId(),
@@ -153,32 +195,24 @@ public class BudgetService {
                 budget.getBudgetMonth(),
                 budget.getBudgetYear());
 
-        // determines the first and last day of the budget month
-        LocalDate startDate = LocalDate.of(
-                budget.getBudgetYear(), budget.getBudgetMonth(), 1);
-        LocalDate endDate = startDate.withDayOfMonth(startDate.lengthOfMonth());
-
-        // calculates expenses for this user, category and budget period
-        BigDecimal amountSpent = transactionRepository.calculateCategorySpending(
-                userId,
-                budget.getCategory().getId(),
-                TransactionType.EXPENSE,
-                startDate,
-                endDate);
+        if (amountSpent == null) {
+            amountSpent = BigDecimal.ZERO;
+        }
 
         // calculates the remaining amount and spending percentage
         BigDecimal remainingAmount = budget.getMonthlyLimit().subtract(amountSpent);
 
-        BigDecimal percentageUsed = amountSpent
+        BigDecimal unroundedPercentageUsed = amountSpent
                 .multiply(BigDecimal.valueOf(100))
-                .divide(budget.getMonthlyLimit(), 2, RoundingMode.HALF_UP);
+                .divide(budget.getMonthlyLimit(), MathContext.DECIMAL128);
+        BigDecimal percentageUsed = unroundedPercentageUsed.setScale(2, RoundingMode.HALF_UP);
 
         // assigns an alert based on the percentage of the budget used
         String alertStatus;
 
-        if (percentageUsed.compareTo(BigDecimal.valueOf(100)) >= 0) {
+        if (unroundedPercentageUsed.compareTo(BigDecimal.valueOf(100)) >= 0) {
             alertStatus = "EXCEEDED";
-        } else if (percentageUsed.compareTo(BigDecimal.valueOf(80)) >= 0) {
+        } else if (unroundedPercentageUsed.compareTo(BigDecimal.valueOf(80)) >= 0) {
             alertStatus = "WARNING";
         } else {
             alertStatus = "NORMAL";
@@ -222,9 +256,9 @@ public class BudgetService {
 
         Integer budgetYear = request.getBudgetYear();
 
-        if (budgetYear == null || budgetYear < 1) {
+        if (budgetYear == null || budgetYear < 1 || budgetYear > 9999) {
             throw new IllegalArgumentException(
-                    "Budget year must be a valid positive year.");
+                    "Budget year must be between 1 and 9999.");
         }
 
         Long categoryId = request.getCategoryId();

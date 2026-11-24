@@ -36,6 +36,7 @@ public class BudgetRequest {
 
     @NotNull(message = "Budget year is required.")
     @Positive(message = "Budget year must be positive.")
+    @Max(value = 9999, message = "Budget year cannot exceed 9999.")
     private Integer budgetYear;
 
     // getters and setters

@@ -81,6 +81,14 @@ public class TransactionService {
                 .toList();
     }
 
+    // Dashboard-specific recent rows; the repository applies deterministic ordering and limit.
+    public List<TransactionResponse> getThreeMostRecentTransactions(Long userId) {
+        return transactionRepository.findTop3ByUser_IdOrderByTransactionDateDescIdDesc(userId)
+                .stream()
+                .map(this::convertToTransactionResponse)
+                .toList();
+    }
+
     // search by date, category and amount, any filter can be left null
     public List<TransactionResponse> getFilteredTransactions(
             Long userId,
