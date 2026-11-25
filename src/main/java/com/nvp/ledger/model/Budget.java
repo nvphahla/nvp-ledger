@@ -8,7 +8,6 @@ package com.nvp.ledger.model;
  *
  * @author Neo
  */
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -19,7 +18,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 
-// a monthly spending limit, each budget belongs to one User and one expense category
+// A monthly spending limit linked to one user and one expense category
 @Entity
 @Table(name = "Budgets") // exact table name, the naming strategy no longer rewrites it
 public class Budget {
@@ -46,6 +45,9 @@ public class Budget {
 
     @Column(name = "BudgetYear", nullable = false)
     private Integer budgetYear;
+
+    @Column(name = "LastAlertStatus", nullable = false, length = 20)
+    private String lastAlertStatus = "NORMAL";
 
     public Budget() { // jpa needs a no-args constructor
     }
@@ -98,5 +100,13 @@ public class Budget {
 
     public void setBudgetYear(Integer budgetYear) {
         this.budgetYear = budgetYear;
+    }
+
+    public String getLastAlertStatus() {
+        return lastAlertStatus;
+    }
+
+    public void setLastAlertStatus(String lastAlertStatus) {
+        this.lastAlertStatus = lastAlertStatus;
     }
 }

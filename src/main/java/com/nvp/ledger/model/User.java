@@ -19,7 +19,7 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
-// a registered account, maps to the Users table in NVPLedgerDB
+// A registered account mapped to the Users table
 @Entity
 @Table(name = "Users") // exact table name, the naming strategy no longer rewrites it
 public class User {
@@ -45,7 +45,16 @@ public class User {
     @Column(name = "CreatedAt", nullable = false, updatable = false) // set once and never changed
     private LocalDateTime createdAt;
 
-    public User() { // jpa needs a no-args constructor
+    @Column(name = "BudgetAlertsEnabled", nullable = false)
+    private boolean budgetAlertsEnabled = true;
+
+    @Column(name = "TransactionAlertsEnabled", nullable = false)
+    private boolean transactionAlertsEnabled = true;
+
+    @Column(name = "DateFormat", nullable = false, length = 20)
+    private String dateFormat = "DD MMM YYYY";
+
+    public User() { 
     }
 
     // runs just before the first insert, fills createdAt if it was not set
@@ -104,5 +113,29 @@ public class User {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public boolean isBudgetAlertsEnabled() {
+        return budgetAlertsEnabled;
+    }
+
+    public void setBudgetAlertsEnabled(boolean budgetAlertsEnabled) {
+        this.budgetAlertsEnabled = budgetAlertsEnabled;
+    }
+
+    public boolean isTransactionAlertsEnabled() {
+        return transactionAlertsEnabled;
+    }
+
+    public void setTransactionAlertsEnabled(boolean transactionAlertsEnabled) {
+        this.transactionAlertsEnabled = transactionAlertsEnabled;
+    }
+
+    public String getDateFormat() {
+        return dateFormat;
+    }
+
+    public void setDateFormat(String dateFormat) {
+        this.dateFormat = dateFormat;
     }
 }

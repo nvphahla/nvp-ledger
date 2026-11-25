@@ -15,7 +15,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
-// security rules for the whole app: who can reach what, how login and logout behave, and csrf
+// Configure access rules, session authentication, logout, and CSRF protection
 @Configuration
 public class SecurityConfig {
 
@@ -24,17 +24,14 @@ public class SecurityConfig {
 
         http
             .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/api/admin/**").hasRole("ADMIN") // admins only
+               .requestMatchers("/api/admin/**").hasRole("ADMIN") // admins only
 
-                // public landing page and its static resources
-                .requestMatchers(
-                    "/",
-                    "/index.html",
-                    "/favicon.ico",
-                    "/css/**",
-                    "/js/**",
-                    "/images/**",
-                    "/assets/**"
+               // public landing page and its static resources
+               .requestMatchers(
+                    "/", "/index.html",
+                    "/login.html", "/register.html",
+                    "/favicon.ico", "/css/**", "/js/**",
+                    "/images/**", "/assets/**"
                 ).permitAll()
 
                 .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll() // anyone can register
@@ -48,6 +45,7 @@ public class SecurityConfig {
 
             // email and password login handled by spring security
             .formLogin(login -> login
+                .loginPage("/login.html") // use the branded page for anonymous access to protected pages
                 .loginProcessingUrl("/api/auth/login")
                 .usernameParameter("email")
                 .passwordParameter("password")
