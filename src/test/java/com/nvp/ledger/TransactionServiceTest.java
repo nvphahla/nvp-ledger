@@ -19,6 +19,7 @@ import com.nvp.ledger.model.User;
 import com.nvp.ledger.repository.CategoryRepository;
 import com.nvp.ledger.repository.TransactionRepository;
 import com.nvp.ledger.repository.UserRepository;
+import com.nvp.ledger.service.NotificationService;
 import com.nvp.ledger.service.TransactionService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -37,18 +38,26 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-// tests creating transactions, the validation around it and the dashboard's recent list
-@ExtendWith(MockitoExtension.class) // switches on @Mock and @InjectMocks, no spring or database needed
+// Tests transaction validation and the dashboard's recent transaction list
+@ExtendWith(MockitoExtension.class) // Enables Mockito without starting Spring or a database
 class TransactionServiceTest {
 
-    @Mock private TransactionRepository transactionRepository; // fake repositories, no real queries run
-    @Mock private CategoryRepository categoryRepository;
-    @Mock private UserRepository userRepository;
+    @Mock
+    private TransactionRepository transactionRepository; // mocks avoid running repository queries
+
+    @Mock
+    private CategoryRepository categoryRepository;
+
+    @Mock
+    private UserRepository userRepository;
+
+    @Mock
+    private NotificationService notificationService;
 
     @InjectMocks
-    private TransactionService transactionService; // the real service, built with the mocks above
+    private TransactionService transactionService; // service under test, built with the mocks above
 
-    // the dashboard's three newest come from one limited query, in the order the database returns them
+    // The dashboard uses one limited query with deterministic ordering
     @Test
     void dashboardRecentTransactionsUsesDatabaseLimitedDeterministicQuery() {
 

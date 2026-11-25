@@ -18,6 +18,7 @@ import com.nvp.ledger.repository.CategoryRepository;
 import com.nvp.ledger.repository.TransactionRepository;
 import com.nvp.ledger.repository.UserRepository;
 import com.nvp.ledger.service.BudgetService;
+import com.nvp.ledger.service.NotificationService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -38,19 +39,29 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-// tests the budget maths, alert status and dashboard spending calculations
-@ExtendWith(MockitoExtension.class) // switches on @Mock and @InjectMocks, no spring or database needed
+// Tests budget calculations, alert status, and dashboard spending
+@ExtendWith(MockitoExtension.class) // Enables Mockito without starting Spring or a database
 class BudgetServiceTest {
 
-    @Mock private BudgetRepository budgetRepository; // fake repositories, no real queries run
+    @Mock
+    private BudgetRepository budgetRepository; // mocks avoid running repository queries
+
     @Mock private CategoryRepository categoryRepository;
-    @Mock private TransactionRepository transactionRepository; // supplies the spending figures
+
+    @Mock
+    private TransactionRepository transactionRepository; // supplies spending totals
+
     @Mock private UserRepository userRepository;
-    @Mock private Budget budget; // mocked entities, only the getters stubbed in setUp return anything
+
+    @Mock private NotificationService notificationService;
+
+    @Mock
+    private Budget budget; // getters are stubbed in setUp
+
     @Mock private Category category;
 
     @InjectMocks
-    private BudgetService budgetService; // the real service, built with the mocks above
+    private BudgetService budgetService; // service under test, built with the mocks above
 
     private final Long userId = 1L;
     private final Long budgetId = 2L;
@@ -58,11 +69,11 @@ class BudgetServiceTest {
 
     private final BigDecimal monthlyLimit = new BigDecimal("3500.00");
 
-    // every test starts with the same budget, groceries for november 2026 with a 3500 limit
+    // Each test starts with the same November 2026 groceries budget
     @BeforeEach
     void setUp() {
 
-        // lenient because some validation tests stop before using these shared stubs
+        // Validation tests can stop before using these shared stubs
         lenient().when(budgetRepository.findByIdAndUser_Id(budgetId, userId))
                 .thenReturn(Optional.of(budget));
 
@@ -76,7 +87,7 @@ class BudgetServiceTest {
         lenient().when(category.getCategoryName()).thenReturn("Groceries");
     }
 
-    // 2000 of 3500 is about 57 percent, so no alert yet
+    // Spending below 80 percent has no alert
     @Test
     void shouldReturnNormalWhenSpendingIsBelow80Percent() {
 
@@ -95,7 +106,7 @@ class BudgetServiceTest {
         assertEquals("NORMAL", response.getAlertStatus());
     }
 
-    // exactly 80 percent should already trigger the warning
+    // Spending at 80 percent triggers a warning
     @Test
     void shouldReturnWarningWhenSpendingReaches80Percent() {
 
@@ -114,7 +125,7 @@ class BudgetServiceTest {
         assertEquals("WARNING", response.getAlertStatus());
     }
 
-    // spending the full 3500 counts as exceeded, with nothing left over
+    // Spending at the full limit is exceeded
     @Test
     void shouldReturnExceededWhenSpendingReaches100Percent() {
 
@@ -133,7 +144,7 @@ class BudgetServiceTest {
         assertEquals("EXCEEDED", response.getAlertStatus());
     }
 
-    // going over the limit gives a negative remaining amount and a percentage above 100
+    // Overspending leaves a negative remainder
     @Test
     void shouldReturnExceededWhenSpendingGoesOverBudget() {
 
@@ -152,7 +163,7 @@ class BudgetServiceTest {
         assertEquals("EXCEEDED", response.getAlertStatus());
     }
 
-    // the alert uses the unrounded percentage at and around the thresholds
+    // Threshold checks use the unrounded percentage
     @Test
     void alertStatusUsesUnroundedPercentageAtAndAroundThresholds() {
 
@@ -182,7 +193,7 @@ class BudgetServiceTest {
         assertEquals("EXCEEDED", getBudgetResponse().getAlertStatus()); // 1000.01
     }
 
-    // the dashboard uses one grouped query instead of one query per budget
+    // Dashboard budgets use one grouped spending query
     @Test
     void dashboardBudgetMappingUsesGroupedSpendingAndPreservesNegativeRemaining() {
 
@@ -207,7 +218,7 @@ class BudgetServiceTest {
                 anyLong(), anyLong(), any(), any(), any());
     }
 
-    // a bad month or year is rejected before the repository is touched
+    // Invalid periods are rejected before querying the repository
     @Test
     void rejectsInvalidBudgetPeriodBeforeQueryingRepository() {
 
@@ -220,7 +231,7 @@ class BudgetServiceTest {
                 .findByUser_IdAndBudgetMonthAndBudgetYear(anyLong(), any(), any());
     }
 
-    // year 10000 is over the supported range, and the user lookup never happens
+    // An out-of-range year is rejected before looking up the user
     @Test
     void rejectsBudgetYearsOutsideSupportedCalendarRange() {
 
@@ -236,7 +247,7 @@ class BudgetServiceTest {
         verify(userRepository, never()).findById(anyLong());
     }
 
-    // reads the same budget again, used by the threshold test that checks several amounts in a row
+    // Read the shared budget response for the threshold cases
     private BudgetResponse getBudgetResponse() {
         return budgetService.getBudgetByIdAndUser(budgetId, userId).orElseThrow();
     }
