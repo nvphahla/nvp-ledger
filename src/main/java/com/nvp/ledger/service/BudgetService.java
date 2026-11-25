@@ -13,6 +13,7 @@ import com.nvp.ledger.dto.BudgetResponse;
 import com.nvp.ledger.exception.DuplicateBudgetException;
 import com.nvp.ledger.exception.ResourceNotFoundException;
 import com.nvp.ledger.model.Budget;
+import com.nvp.ledger.model.BudgetAlertStatus;
 import com.nvp.ledger.model.Category;
 import com.nvp.ledger.model.CategoryType;
 import com.nvp.ledger.model.TransactionType;
@@ -22,16 +23,17 @@ import com.nvp.ledger.repository.CategoryRepository;
 import com.nvp.ledger.repository.TransactionRepository;
 import com.nvp.ledger.repository.UserRepository;
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.math.MathContext;
+import java.math.RoundingMode;
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
-import java.util.Map;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-// business logic for monthly budgets, spending calculations and alerts
+// Handles monthly budgets, spending calculations, and alerts
 @Service
 public class BudgetService {
 
@@ -39,20 +41,24 @@ public class BudgetService {
     private final CategoryRepository categoryRepository;
     private final TransactionRepository transactionRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     // constructor injection for all required repositories
     public BudgetService(
             BudgetRepository budgetRepository,
             CategoryRepository categoryRepository,
             TransactionRepository transactionRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            NotificationService notificationService) {
         this.budgetRepository = budgetRepository;
         this.categoryRepository = categoryRepository;
         this.transactionRepository = transactionRepository;
         this.userRepository = userRepository;
+        this.notificationService = notificationService;
     }
 
     // creates a budget for the given user
+    @Transactional
     public BudgetResponse createBudget(Long userId, BudgetRequest request) {
 
         validateBudgetRequest(request);
@@ -76,6 +82,9 @@ public class BudgetService {
 
         Budget savedBudget = budgetRepository.save(budget);
 
+        notificationService.evaluateBudgetAlerts(userId, category.getId(),
+                LocalDate.of(request.getBudgetYear(), request.getBudgetMonth(), 1));
+
         return convertToBudgetResponse(savedBudget, userId);
     }
 
@@ -93,7 +102,7 @@ public class BudgetService {
         return getDashboardBudgetsByPeriod(userId, budgetMonth, budgetYear);
     }
 
-    // Dashboard path: fetch period spending once, then map totals to the user's budgets.
+    // Fetch period spending once, then map totals to the user's budgets
     public List<BudgetResponse> getDashboardBudgetsByPeriod(
             Long userId, Integer budgetMonth, Integer budgetYear) {
         validateBudgetPeriod(budgetMonth, budgetYear);
@@ -132,6 +141,7 @@ public class BudgetService {
     }
 
     // updates a budget the user owns
+    @Transactional
     public BudgetResponse updateBudget(Long budgetId, Long userId, BudgetRequest request) {
 
         validateBudgetRequest(request);
@@ -155,15 +165,26 @@ public class BudgetService {
                     "A budget already exists for this category and period.");
         }
 
+        boolean alertContextChanged = !budget.getCategory().getId().equals(request.getCategoryId())
+                || !budget.getBudgetMonth().equals(request.getBudgetMonth())
+                || !budget.getBudgetYear().equals(request.getBudgetYear());
+        boolean alertRelevantChanged = alertContextChanged
+                || budget.getMonthlyLimit().compareTo(request.getMonthlyLimit()) != 0;
         budget.setCategory(category);
         applyRequestValues(budget, request);
+        if (alertContextChanged) budget.setLastAlertStatus(BudgetAlertStatus.NORMAL.name());
 
         Budget updatedBudget = budgetRepository.save(budget);
+        if (alertRelevantChanged) {
+            notificationService.evaluateBudgetAlerts(userId, category.getId(),
+                    LocalDate.of(request.getBudgetYear(), request.getBudgetMonth(), 1));
+        }
 
         return convertToBudgetResponse(updatedBudget, userId);
     }
 
     // deletes a budget the user owns
+    @Transactional
     public void deleteBudget(Long budgetId, Long userId) {
 
         Budget budget = budgetRepository.findByIdAndUser_Id(budgetId, userId)
@@ -184,7 +205,7 @@ public class BudgetService {
         return convertToBudgetResponse(budget, amountSpent);
     }
 
-    // Shared calculations keep CRUD and dashboard alert thresholds identical.
+    // Shared calculations keep CRUD and dashboard alert thresholds identical
     private BudgetResponse convertToBudgetResponse(Budget budget, BigDecimal amountSpent) {
 
         BudgetResponse response = new BudgetResponse(
@@ -207,16 +228,7 @@ public class BudgetService {
                 .divide(budget.getMonthlyLimit(), MathContext.DECIMAL128);
         BigDecimal percentageUsed = unroundedPercentageUsed.setScale(2, RoundingMode.HALF_UP);
 
-        // assigns an alert based on the percentage of the budget used
-        String alertStatus;
-
-        if (unroundedPercentageUsed.compareTo(BigDecimal.valueOf(100)) >= 0) {
-            alertStatus = "EXCEEDED";
-        } else if (unroundedPercentageUsed.compareTo(BigDecimal.valueOf(80)) >= 0) {
-            alertStatus = "WARNING";
-        } else {
-            alertStatus = "NORMAL";
-        }
+        String alertStatus = BudgetAlertStatus.fromAmounts(amountSpent, budget.getMonthlyLimit()).name();
 
         response.setAmountSpent(amountSpent);
         response.setRemainingAmount(remainingAmount);

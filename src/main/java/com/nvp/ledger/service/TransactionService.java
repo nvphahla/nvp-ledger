@@ -13,6 +13,7 @@ import com.nvp.ledger.dto.TransactionResponse;
 import com.nvp.ledger.exception.ResourceNotFoundException;
 import com.nvp.ledger.model.Category;
 import com.nvp.ledger.model.CategoryType;
+import com.nvp.ledger.model.NotificationType;
 import com.nvp.ledger.model.Transaction;
 import com.nvp.ledger.model.TransactionType;
 import com.nvp.ledger.model.User;
@@ -24,23 +25,27 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-// transaction rules, checks the input and makes sure a user only touches their own data
+// Applies transaction rules and keeps each user's data isolated
 @Service
 public class TransactionService {
 
-   private final TransactionRepository transactionRepository; // transactions table
-     private final CategoryRepository categoryRepository; // used to check the category is theirs
-   private final UserRepository userRepository; // used to confirm the owner exists
+    private final TransactionRepository transactionRepository; // transaction data access
+    private final CategoryRepository categoryRepository; // checks category ownership
+    private final UserRepository userRepository; // confirms the owner exists
+    private final NotificationService notificationService;
 
-    // spring hands in all three repositories
+    // Spring injects the repositories and notification service
     public TransactionService(
             TransactionRepository transactionRepository,
             CategoryRepository categoryRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            NotificationService notificationService) {
         this.transactionRepository = transactionRepository;
         this.categoryRepository = categoryRepository;
         this.userRepository = userRepository;
+        this.notificationService = notificationService;
     }
 
     // saves a new transaction for the user and returns a DTO, not the entity
@@ -61,11 +66,17 @@ public class TransactionService {
         applyRequestValues(transaction, request);
 
         Transaction savedTransaction = transactionRepository.save(transaction);
+        transactionRepository.flush();
+        notificationService.recordTransactionEvent(transactionOwner, NotificationType.TRANSACTION_CREATED,
+                savedTransaction.getId());
+        if (savedTransaction.getType() == TransactionType.EXPENSE) {
+            notificationService.evaluateBudgetAlerts(userId, category.getId(), savedTransaction.getTransactionDate());
+        }
 
         return convertToTransactionResponse(savedTransaction);
     }
 
-    // every transaction the user has
+    // Return all transactions owned by the user
     public List<TransactionResponse> getTransactionsByUser(Long userId) {
         return transactionRepository.findByUser_Id(userId)
                 .stream()
@@ -73,7 +84,7 @@ public class TransactionService {
                 .toList();
     }
 
-    // same list, newest first
+    // Return the user's transactions in date order
     public List<TransactionResponse> getRecentTransactions(Long userId) {
         return transactionRepository.findByUser_IdOrderByTransactionDateDesc(userId)
                 .stream()
@@ -81,7 +92,7 @@ public class TransactionService {
                 .toList();
     }
 
-    // Dashboard-specific recent rows; the repository applies deterministic ordering and limit.
+    // The repository applies the dashboard limit and deterministic ordering
     public List<TransactionResponse> getThreeMostRecentTransactions(Long userId) {
         return transactionRepository.findTop3ByUser_IdOrderByTransactionDateDescIdDesc(userId)
                 .stream()
@@ -89,7 +100,7 @@ public class TransactionService {
                 .toList();
     }
 
-    // search by date, category and amount, any filter can be left null
+    // Search by date, category, and amount; each filter is optional
     public List<TransactionResponse> getFilteredTransactions(
             Long userId,
             LocalDate startDate,
@@ -125,13 +136,14 @@ public class TransactionService {
                 .toList();
     }
 
-    // returns the transaction only if the user owns it, empty otherwise
+    // Return a transaction only when the user owns it
     public Optional<TransactionResponse> getTransactionByIdAndUser(Long transactionId, Long userId) {
         return transactionRepository.findByIdAndUser_Id(transactionId, userId)
                 .map(this::convertToTransactionResponse);
     }
 
-    // updates a transaction the user owns, someone else's just comes back as not found
+    // Update an owned transaction; other users' transactions appear not found
+    @Transactional
     public TransactionResponse updateTransaction(
             Long transactionId,
             Long userId,
@@ -142,7 +154,11 @@ public class TransactionService {
         Transaction transaction = transactionRepository.findByIdAndUser_Id(transactionId, userId) // id and owner together
                 .orElseThrow(() -> new ResourceNotFoundException("Transaction not found."));
 
-        Category category = findOwnedCategory(request.getCategoryId(), userId); // the new category has to be theirs too
+        Long oldCategoryId = transaction.getCategory().getId();
+        LocalDate oldDate = transaction.getTransactionDate();
+        boolean wasExpense = transaction.getType() == TransactionType.EXPENSE;
+
+        Category category = findOwnedCategory(request.getCategoryId(), userId); // the new category must be theirs
 
         validateCategoryType(category, request.getType()); // and still match the type
 
@@ -150,20 +166,39 @@ public class TransactionService {
         applyRequestValues(transaction, request);
 
         Transaction updatedTransaction = transactionRepository.save(transaction);
+        transactionRepository.flush();
+        notificationService.recordTransactionEvent(transaction.getUser(), NotificationType.TRANSACTION_UPDATED,
+                updatedTransaction.getId());
+        if (wasExpense) {
+            notificationService.evaluateBudgetAlerts(userId, oldCategoryId, oldDate);
+        }
+        if (updatedTransaction.getType() == TransactionType.EXPENSE
+                && (!wasExpense || !oldCategoryId.equals(category.getId())
+                        || !oldDate.equals(updatedTransaction.getTransactionDate()))) {
+            notificationService.evaluateBudgetAlerts(userId, category.getId(), updatedTransaction.getTransactionDate());
+        }
 
         return convertToTransactionResponse(updatedTransaction);
     }
 
-    // deletes a transaction the user owns
+    // Delete a transaction only when the user owns it
+    @Transactional
     public void deleteTransaction(Long transactionId, Long userId) {
 
         Transaction transaction = transactionRepository.findByIdAndUser_Id(transactionId, userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Transaction not found."));
 
+        User owner = transaction.getUser();
+        Long categoryId = transaction.getCategory().getId();
+        LocalDate date = transaction.getTransactionDate();
+        boolean expense = transaction.getType() == TransactionType.EXPENSE;
         transactionRepository.delete(transaction);
+        transactionRepository.flush();
+        notificationService.recordTransactionEvent(owner, NotificationType.TRANSACTION_DELETED, transactionId);
+        if (expense) notificationService.evaluateBudgetAlerts(userId, categoryId, date);
     }
 
-    // input checks shared by create and update
+    // Validate input shared by create and update
     private void validateTransactionRequest(TransactionRequest request) {
 
         if (request == null) {
@@ -200,14 +235,14 @@ public class TransactionService {
         }
     }
 
-    // only finds the category if it belongs to the user, so nobody can post into someone else's
+    // Find the category only when it belongs to this user
     private Category findOwnedCategory(Long categoryId, Long userId) {
         return categoryRepository.findByIdAndUser_Id(categoryId, userId)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Category not found or does not belong to this user."));
     }
 
-    // category type and transaction type have to agree
+    // Keep the category type aligned with the transaction type ,,
     private void validateCategoryType(Category category, TransactionType type) {
         CategoryType expectedCategoryType = CategoryType.valueOf(type.name()); // only works while the enum names match
 
@@ -216,7 +251,7 @@ public class TransactionService {
         }
     }
 
-    // copies the request onto the entity, create and update both use it
+    // Apply the request fields for both create and update
     private void applyRequestValues(Transaction transaction, TransactionRequest request) {
         transaction.setAmount(request.getAmount());
         transaction.setTransactionDate(request.getTransactionDate());
@@ -227,7 +262,7 @@ public class TransactionService {
         transaction.setNote(note == null || note.isBlank() ? null : note.trim());
     }
 
-    // entity to response DTO, only the category id and name go out
+    // Return only the category ID and name in the response
     private TransactionResponse convertToTransactionResponse(Transaction transaction) {
         return new TransactionResponse(
                 transaction.getId(),
