@@ -1,0 +1,109 @@
+/* Authentication pages reuse the Pearl Glass colours and typography */
+.auth-body { min-height: 100vh; background: radial-gradient(ellipse at 80% 8%, rgba(218, 226, 243, .48), transparent 35%), var(--pearl); }
+
+/* Two-column shell: brand story on the left, form on the right */
+.auth-page { display: grid; min-height: 100vh; padding: clamp(22px, 4vw, 56px); place-items: center; }
+.auth-shell { display: grid; width: min(100%, 1180px); min-height: min(760px, calc(100vh - 2 * clamp(22px, 4vw, 56px))); grid-template-columns: minmax(0, 1.05fr) minmax(390px, .95fr); overflow: hidden; border: 1px solid rgba(209, 220, 235, .75); background: rgba(255, 255, 255, .66); box-shadow: 0 32px 88px rgba(49, 76, 116, .1), inset 0 1px rgba(255, 255, 255, .95); }
+
+/* The story panel holds the brand, introduction, and sculpture */
+.auth-story { position: relative; display: flex; min-width: 0; flex-direction: column; overflow: hidden; padding: clamp(30px, 5vw, 62px); background: linear-gradient(145deg, rgba(245, 248, 252, .96), rgba(232, 239, 249, .72) 58%, rgba(237, 233, 247, .64)); isolation: isolate; }
+.auth-story::before { position: absolute; z-index: -1; top: -22%; right: -29%; width: 78%; aspect-ratio: 1; content: ""; border: 1px solid rgba(110, 139, 184, .16); border-radius: 50%; box-shadow: 0 0 0 45px rgba(255, 255, 255, .2), 0 0 0 105px rgba(255, 255, 255, .13); }
+.auth-brand { align-self: flex-start; }
+.story-copy { position: relative; z-index: 2; max-width: 470px; margin-top: clamp(74px, 11vh, 132px); }
+
+/* Small overlines introduce the story and form card */
+.auth-eyebrow, .auth-card-kicker { margin: 0 0 15px; color: var(--blue-muted); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.story-copy h1, .placeholder-card h1 { margin: 0; color: var(--ink); font-size: clamp(43px, 5.2vw, 68px); font-weight: 550; letter-spacing: -.07em; line-height: 1.06; }
+.story-copy h1 em { color: var(--blue-muted); font-style: normal; }
+.story-copy > p:last-child { max-width: 345px; margin: 20px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.85; }
+
+/* Decorative sculpture and soft light in the story panel */
+.auth-art { position: absolute; right: -3%; bottom: 7%; display: grid; width: min(64%, 430px); aspect-ratio: 1; place-items: center; }
+.auth-art-glow { position: absolute; inset: 12%; border: 1px solid rgba(255, 255, 255, .8); border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.78), rgba(207,220,240,.26) 55%, transparent 74%); box-shadow: 0 18px 48px rgba(77, 106, 153, .09), inset 0 0 36px rgba(255,255,255,.6); }
+.auth-art img { position: relative; width: 100%; filter: drop-shadow(0 28px 28px rgba(61, 84, 127, .17)); }
+
+/* Link back to the public landing page */
+.auth-home-link { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; margin-top: auto; color: var(--ink-soft); font-size: 10px; font-weight: 600; }
+.auth-home-link:hover, .auth-home-link:focus-visible { color: var(--cobalt); }
+
+/* Form panel and centered card */
+.auth-panel { display: grid; min-width: 0; padding: clamp(25px, 5vw, 62px); place-items: center; background: rgba(255,255,255,.72); }
+.auth-card { width: min(100%, 400px); }
+.auth-card-kicker { margin-bottom: 12px; }
+.auth-card h2 { color: var(--ink); font-size: clamp(31px, 3.5vw, 42px); font-weight: 600; letter-spacing: -.06em; line-height: 1.15; }
+.auth-intro { margin: 12px 0 26px; color: var(--ink-soft); font-size: 12px; line-height: 1.75; }
+
+/* Labels, inputs, and validation messages */
+.auth-field { margin-top: 17px; }
+.auth-field label { display: block; margin-bottom: 7px; color: #41536b; font-size: 10px; font-weight: 600; }
+.auth-field input { width: 100%; min-height: 47px; padding: 0 13px; border: 1px solid #dce4ee; border-radius: 2px; background: rgba(255,255,255,.86); color: var(--ink); font: 13px var(--body); transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+.auth-field input:hover { border-color: #c5d2e2; }
+.auth-field input:focus { border-color: #7f9fca; outline: 0; background: #fff; box-shadow: 0 0 0 3px rgba(108, 145, 195, .14); }
+.auth-field input[aria-invalid="true"] { border-color: #bd6670; }
+.field-help, .field-error { display: block; margin-top: 6px; font-size: 9px; line-height: 1.5; }
+.field-help { color: #8a97a8; }
+.field-error { color: #a84754; }
+
+/* Submit button and status feedback from the authentication script */
+.auth-submit { width: 100%; margin-top: 23px; cursor: pointer; }
+.auth-submit:disabled { cursor: wait; opacity: .72; transform: none; }
+.auth-feedback { margin: 0 0 16px; padding: 11px 13px; border: 1px solid rgba(172, 89, 100, .22); background: rgba(255, 242, 243, .82); color: #8e3e49; font-size: 10px; line-height: 1.6; }
+.auth-feedback[data-kind="success"] { border-color: rgba(84, 137, 113, .24); background: rgba(240, 248, 243, .9); color: #426a57; }
+
+/* Links between login and registration */
+.auth-switch { margin: 22px 0 0; color: var(--ink-soft); font-size: 10px; text-align: center; }
+.auth-switch a { color: var(--cobalt); font-weight: 700; text-underline-offset: 3px; }
+.auth-switch a:hover { text-decoration: underline; }
+.auth-legal-note { margin: 28px 0 0; color: #99a5b3; font-size: 9px; line-height: 1.65; text-align: center; }
+
+/* Registration and temporary placeholder cards use a taller variation */
+.auth-shell-register { min-height: min(820px, calc(100vh - 2 * clamp(22px, 4vw, 56px))); }
+.placeholder-card { width: min(100%, 540px); padding: clamp(28px, 6vw, 62px); border: 1px solid rgba(209, 220, 235, .78); background: rgba(255,255,255,.78); box-shadow: 0 28px 72px rgba(49,76,116,.1), inset 0 1px rgba(255,255,255,.95); }
+.placeholder-card .brand { margin-bottom: 54px; }
+.placeholder-card .auth-card-kicker { margin-bottom: 12px; }
+.placeholder-card h1 { font-size: clamp(38px, 5vw, 54px); }
+.placeholder-card .auth-intro { max-width: 390px; }
+.placeholder-card .auth-feedback { margin-top: 16px; }
+
+/* Tablet and small-screen layout: stack the story above the form */
+@media (max-width: 800px) {
+  .auth-page { padding: 0; }
+  .auth-shell, .auth-shell-register { min-height: 100vh; grid-template-columns: minmax(0, 1fr); border: 0; }
+  .auth-story { min-height: 305px; padding: 26px clamp(22px, 6vw, 48px); }
+  .story-copy { max-width: 65%; margin-top: 38px; }
+  .story-copy h1 { font-size: clamp(39px, 8vw, 56px); }
+  .story-copy > p:last-child { margin-top: 12px; font-size: 11px; }
+  .auth-art { right: -5%; bottom: -14%; width: min(43%, 270px); }
+  .auth-home-link { position: absolute; right: 24px; bottom: 27px; }
+  .auth-panel { padding: 38px clamp(22px, 8vw, 68px) 48px; }
+  .auth-card { width: min(100%, 450px); }
+  .auth-shell-register .auth-story { min-height: 260px; }
+  .auth-shell-register .story-copy { margin-top: 25px; }
+  .auth-shell-register .auth-art { width: min(38%, 220px); }
+}
+
+/* Phones: tighten spacing and reduce artwork so the form stays easy to reach */
+@media (max-width: 520px) {
+  .auth-story { min-height: 285px; padding: 18px 20px; }
+  .auth-brand { font-size: 11px; }
+  .auth-brand img { width: 36px; height: 36px; }
+  .story-copy { max-width: 76%; margin-top: 30px; }
+  .auth-eyebrow { max-width: 240px; margin-bottom: 10px; font-size: 7px; }
+  .story-copy h1 { font-size: clamp(35px, 10vw, 46px); }
+  .story-copy > p:last-child { max-width: 280px; font-size: 10px; }
+  .auth-art { right: -14%; bottom: -20%; width: 51%; opacity: .8; }
+  .auth-home-link { right: 20px; bottom: 17px; font-size: 9px; }
+  .auth-panel { padding: 31px 22px 42px; }
+  .auth-card h2 { font-size: 33px; }
+  .auth-intro { margin-bottom: 19px; font-size: 11px; }
+  .auth-field { margin-top: 13px; }
+  .auth-field input { min-height: 45px; }
+  .auth-submit { margin-top: 19px; }
+  .auth-legal-note { margin-top: 22px; }
+  .closing-actions { flex-direction: column; gap: 12px; }
+}
+
+/* Keep input transitions still for people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .auth-field input { transition: none; }
+}

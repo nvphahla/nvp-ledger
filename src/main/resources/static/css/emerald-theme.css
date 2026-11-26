@@ -1,0 +1,280 @@
+/* Shared Deep Emerald tokens and presentation overrides for production pages only. */
+:root {
+  color-scheme: light;
+  --pearl: #F5F5F1;
+  --white: #FFFFFF;
+  --mist: #EEF2ED;
+  --blue-pale: #E6EFE9;
+  --blue-soft: #A7CFC0;
+  --blue-muted: #577F6E;
+  --cobalt: #087653;
+  --cobalt-deep: #18352C;
+  --lavender: #E7E4EF;
+  --lavender-deep: #79788A;
+  --ink: #20312C;
+  --ink-soft: #5D6B64;
+  --quiet: #7B8780;
+  --hairline: #DFE5DF;
+  --heading: "Manrope", "Segoe UI", sans-serif;
+  --body: "Inter", "Segoe UI", sans-serif;
+  --shadow-glass: 0 18px 48px rgba(24, 53, 44, .075);
+  --emerald: #087653;
+  --forest: #18352C;
+  --sage: #A7CFC0;
+  --warm-neutral: #F5F5F1;
+  --surface-muted: #EFF3EF;
+  --financial-negative: #B65E68;
+}
+
+/* Set the default page colours, text selection and keyboard focus colour */
+body { color: var(--ink); background-color: var(--warm-neutral); }
+::selection { color: var(--forest); background: #D7E9DF; }
+:focus-visible { outline-color: rgba(8, 118, 83, .72); }
+
+/* Recolour the existing brand mark while keeping its original SVG geometry */
+.brand img, .app-brand img, .product-brand img, .rail-mark img,
+.auth-brand img, .closing-inner > img, .canvas-mark img {
+  filter: hue-rotate(-65deg) saturate(.78) brightness(.94);
+}
+
+/* Add a subtle emerald-toned shadow to the existing sculpture artwork */
+.pearl-sculpture, .auth-art img, .about-art img {
+  filter: hue-rotate(-65deg) saturate(.78) brightness(.97) drop-shadow(0 26px 30px rgba(24, 53, 44, .13));
+}
+
+/* Public landing page: keep the pearl surfaces and use emerald for emphasis */
+.site-header { border-bottom-color: rgba(219, 227, 220, .86); background: rgba(248, 249, 245, .92); }
+.primary-navigation > a:hover, .primary-navigation > a:focus-visible, .login-link:hover { color: var(--emerald); }
+.primary-navigation > a::after, .footer nav a::after { background: var(--emerald); }
+.button { border-color: var(--emerald); background: var(--emerald); }
+.button:hover { border-color: var(--forest); background: var(--forest); box-shadow: 0 8px 18px rgba(24, 53, 44, .14); }
+.quiet-link, .footer-bottom a { color: var(--emerald); }
+.quiet-link:hover { color: var(--forest); }
+.menu-toggle { border-color: #D8E2DB; }
+
+/* The hero blends pearl, sage and soft green light behind the original artwork */
+.hero {
+  color: var(--ink);
+  background: radial-gradient(ellipse at 79% 42%, rgba(167, 207, 192, .29), transparent 39%),
+    radial-gradient(ellipse at 8% 100%, rgba(226, 236, 228, .82), transparent 52%),
+    linear-gradient(115deg, #FAFAF7 0%, #F3F5F0 57%, #EEF2ED 100%);
+}
+.hero::before { border-color: rgba(87, 127, 110, .13); box-shadow: 0 0 0 55px rgba(87, 127, 110, .025), 0 0 0 120px rgba(87, 127, 110, .018); }
+.hero h1 { color: var(--forest); }
+.hero h1 em { color: var(--emerald); }
+.hero .eyebrow, .eyebrow { color: var(--emerald); }
+.hero .eyebrow > span, .eyebrow > span { background: var(--sage); }
+.hero-description { color: #56675E; }
+.tagline { color: #64786D; }
+.hero .button { border-color: var(--emerald); background: var(--emerald); color: #fff; }
+.hero .button:hover { border-color: var(--forest); background: var(--forest); color: #fff; }
+.hero .quiet-link { color: var(--emerald); }
+.hero .quiet-link:hover { color: var(--forest); }
+
+/* These layers add reflected light and depth around the sculpture */
+.hero-object::before { border-color: rgba(87, 127, 110, .18); background: radial-gradient(circle at 38% 31%, rgba(255,255,255,.82), rgba(255,255,255,.18) 44%, rgba(167,207,192,.16) 69%, transparent 74%); box-shadow: inset 0 0 55px rgba(255,255,255,.28), 0 0 85px rgba(167,207,192,.22); }
+.hero-object::after { border-color: rgba(87, 127, 110, .17); background: linear-gradient(120deg, rgba(255,255,255,.68), rgba(167,207,192,.15) 60%, rgba(255,255,255,.4)); box-shadow: inset 0 6px 18px rgba(255,255,255,.42), 0 20px 34px rgba(24,53,44,.1); }
+.object-light { background: radial-gradient(circle, rgba(255,255,255,.84) 0%, rgba(218,235,224,.48) 36%, rgba(167,207,192,.18) 58%, transparent 74%); }
+.object-ground { background: rgba(24, 53, 44, .18); }
+.pearl-sculpture { filter: hue-rotate(-65deg) saturate(.78) brightness(.97) drop-shadow(0 34px 36px rgba(24, 53, 44, .16)); }
+
+/* Keep the example metric readable against the hero background */
+.hero-metric { border-color: rgba(220, 229, 221, .9); background: rgba(255, 255, 252, .94); box-shadow: 0 18px 40px rgba(24, 53, 44, .1); }
+.metric-overline, .metric-label, .metric-note { color: #748078; }
+.hero-metric strong { color: var(--emerald); }
+.metric-note i { background: var(--emerald); }
+.hero-scroll { color: #6C7D73; }
+
+/* Product preview: a soft device frame surrounds the illustrative dashboard */
+.preview { background: linear-gradient(145deg, #EEF2ED 0%, #F4F5F1 55%, #EFF2EF 100%); }
+.device-frame { border-color: #D9E2DA; background: linear-gradient(145deg, #FFFFFF, #E9EEE9 68%, #F7F8F5); box-shadow: 0 26px 58px rgba(35, 65, 50, .11), 0 7px 16px rgba(35, 65, 50, .05), inset 0 1px rgba(255,255,255,.98); }
+.device-frame::after { background: rgba(91, 120, 104, .35); }
+.product-window { border-color: rgba(255,255,255,.96); background: #FFFFFF; }
+.product-topbar { border-bottom-color: #E5EAE5; background: #FCFDFB; }
+.product-profile { border-color: #D9E7DE; color: var(--emerald); background: #EEF5F0; }
+.rail-active { border-color: #D6E7DC !important; background: #E8F2EB !important; }
+
+/* Use clear separators and emerald accents for the sample metrics and chart */
+.money-line, .money-line > div { border-color: #E8ECE8; }
+.money-highlight strong { color: var(--emerald); }
+.legend span:first-child i { background: var(--emerald); }
+.legend span + span i { background: var(--sage); }
+.bars i { background: #75A891; }
+.bars b { background: #C7DDD1; }
+
+/* The sample budget bars use different shades to distinguish categories */
+.plan-track i { background: var(--emerald); }
+.plan-track.lavender i { background: #A9A2BB; }
+.plan-track.pale-blue i { background: var(--sage); }
+.product-footnote { border-top-color: #E5EAE5; color: #728077; }
+
+/* Landing page features and steps use calm neutral dividers */
+.features { background: #F5F6F2; }
+.feature-list, .feature-row { border-color: #DCE4DD; }
+.feature-copy h3, .steps h3 { color: var(--forest); }
+.features-note { color: #65786D; }
+.how { background: #FFFFFF; }
+.steps li { border-color: #DFE7E0; }
+.step-rule { background: linear-gradient(90deg, #8BB5A0 0%, #DCE8DF 70%, transparent); }
+
+/* About section artwork and copy continue the sage colour treatment */
+.about { background: #EDF2ED; }
+.about-art::before { background: radial-gradient(circle, rgba(255,255,255,.98), rgba(193,219,203,.48) 54%, transparent 74%); }
+.about-ring { border-color: rgba(89, 132, 109, .2); }
+.ring-b { border-color: rgba(128, 146, 130, .17); }
+.about-lead, .about-copy > p { color: var(--forest); }
+.about-lead em { color: var(--emerald); }
+.about-signoff { color: var(--emerald); }
+.about-signoff span { background: var(--sage); }
+
+/* The final call to action uses a darker forest surface for contrast */
+.closing { color: #F8FAF7; background: var(--forest); }
+.closing-sheen { background: radial-gradient(ellipse at 50% 35%, rgba(73, 126, 101, .34), rgba(24, 53, 44, .12) 52%, transparent 82%); }
+.closing-inner h2 { color: #FFFFFF; }
+.closing-inner h2 em { color: #B9D8C8; }
+.closing-inner > p:not(.eyebrow) { color: rgba(239, 246, 241, .76); }
+.closing-actions .button { border-color: #D5E8DC; color: var(--forest); background: #D5E8DC; }
+.closing-actions .button:hover { border-color: #FFFFFF; color: var(--forest); background: #FFFFFF; }
+.closing-actions .quiet-link { color: #E7F1EA; }
+
+/* Footer links return to the same emerald accent used across the site */
+.footer { background: #FFFFFF; }
+.footer-top > p, .footer nav a, .footer-bottom { color: #76837A; }
+.footer-bottom { border-top-color: #E7ECE7; }
+.footer-bottom a { color: var(--emerald); }
+
+/* Login and registration reuse the landing page's light visual language */
+.auth-body { background: radial-gradient(ellipse at 78% 8%, rgba(193, 219, 203, .34), transparent 38%), var(--pearl); }
+.auth-shell { border-color: rgba(215, 225, 216, .9); background: rgba(255,255,255,.82); box-shadow: 0 30px 78px rgba(35, 65, 50, .09), inset 0 1px rgba(255,255,255,.98); }
+.auth-story { background: linear-gradient(145deg, #FBFCF8 0%, #EDF3ED 58%, #E7EFE8 100%); }
+.auth-story::before { border-color: rgba(87, 127, 110, .16); box-shadow: 0 0 0 45px rgba(255,255,255,.26), 0 0 0 105px rgba(167,207,192,.12); }
+.auth-eyebrow, .auth-card-kicker { color: var(--emerald); }
+.story-copy h1 em { color: var(--emerald); }
+.auth-art-glow { border-color: rgba(167,207,192,.5); background: radial-gradient(circle, rgba(255,255,255,.86), rgba(193,219,203,.25) 55%, transparent 74%); box-shadow: 0 18px 48px rgba(35,65,50,.07), inset 0 0 36px rgba(255,255,255,.72); }
+.auth-home-link:hover, .auth-home-link:focus-visible { color: var(--emerald); }
+.auth-panel { background: rgba(255,255,255,.94); }
+
+/* Form fields keep a visible focus and validation state */
+.auth-field label { color: #43564B; }
+.auth-field input { border-color: #DCE5DD; background: #FDFEFC; }
+.auth-field input:hover { border-color: #BDCEC2; }
+.auth-field input:focus { border-color: #5E9B7E; box-shadow: 0 0 0 3px rgba(8,118,83,.12); }
+.auth-field input[aria-invalid="true"] { border-color: #B65E68; }
+.field-error { color: #A54D57; }
+
+/* Distinguish authentication errors from successful feedback */
+.auth-feedback { border-color: rgba(182,94,104,.24); background: #FBF1F1; color: #8E4650; }
+.auth-feedback[data-kind="success"] { border-color: #D6E7DC; background: #F0F6F1; color: #346C50; }
+.auth-switch a { color: var(--emerald); }
+.auth-legal-note { color: #7B8780; }
+
+/* Production dashboard: shared surfaces, navigation and controls */
+.app-body { background: #F5F5F1; }
+.app-sidebar { border-right-color: #DFE5DF; background: rgba(255,255,255,.94); box-shadow: 8px 0 28px rgba(24,53,44,.035), inset -1px 0 rgba(255,255,255,.98); }
+.app-nav-item { color: #5D6B64; }
+.app-nav-item.is-active { border-color: #D9E8DE; background: #EAF2EC; color: var(--emerald); box-shadow: inset 2px 0 var(--emerald); }
+.app-nav-item.is-active svg { color: var(--emerald); }
+.account-summary { border-top-color: #E3E9E3; }
+.account-avatar { border-color: #D8E6DC; background: #EAF2EC; color: var(--emerald); }
+.account-copy strong { color: var(--forest); }
+.account-copy > span { color: #77847B; }
+.signout-button { color: #647168; }
+.signout-button:hover { border-color: #DDE7DF; background: #F3F7F3; color: var(--forest); }
+.overview-header { border-bottom-color: #DFE5DF; }
+.welcome-copy h1 { color: var(--forest); }
+.welcome-copy h1 span { color: var(--emerald); }
+.welcome-tagline { color: var(--emerald); }
+.period-selector, .notification-placeholder { border-color: #DDE5DE; background: #FFFFFF; color: #53645A; }
+.period-selector input { color: var(--forest); }
+.period-selector input:focus-visible { outline-color: var(--emerald); }
+.add-transaction-button, .transaction-submit-button, .retry-button { border-color: var(--emerald); background: var(--emerald); box-shadow: 0 7px 18px rgba(8,118,83,.13); }
+.add-transaction-button:hover, .transaction-submit-button:hover:not(:disabled), .retry-button:hover { border-color: var(--forest); background: var(--forest); }
+
+/* Dashboard summary cards and chart use white surfaces with forest text */
+.summary-heading h2, .chart-header h2, .budgets-header h2, .transactions-header h2 { color: var(--forest); }
+.summary-metric { border-color: #E1E7E1; background: #FFFFFF; box-shadow: 0 10px 28px rgba(24,53,44,.045), inset 0 1px #fff; }
+.summary-metric h3 { color: #718077; }
+.metric-value { color: var(--forest); }
+.metric-value.is-positive { color: var(--emerald); }
+.metric-value.is-negative, .metric-value.is-outflow { color: var(--financial-negative); }
+.chart-surface { border-color: #E1E7E1; background: #FFFFFF; box-shadow: 0 12px 30px rgba(24,53,44,.045), inset 0 1px #fff; }
+.chart-view-controls { border-color: #E1E8E1; background: #F7F9F6; }
+.chart-view-button { color: #6F7C73; }
+.chart-view-button:hover { color: var(--emerald); }
+.chart-view-button.is-active { border-color: #D6E6DB; background: #EAF2EC; color: var(--emerald); }
+.chart-view-button:focus-visible, .chart-retry:focus-visible { outline-color: var(--emerald); }
+
+/* Income and expense remain distinct in the chart and legend */
+.chart-legend { color: #65746B; }
+.legend-swatch, .chart-income-line, .chart-income-point { background: var(--emerald); stroke: var(--emerald); fill: var(--emerald); }
+.expense-swatch, .chart-expense-line, .chart-expense-point { background: var(--sage); stroke: #85B49B; fill: #85B49B; }
+.chart-income-line, .chart-expense-line { fill: none; }
+.chart-income-area { fill: rgba(8, 118, 83, .11); }
+.chart-expense-area { fill: rgba(167, 207, 192, .22); }
+.chart-grid-line { stroke: #E8EDE8; }
+.chart-axis-label { fill: #7A877F; }
+.chart-point:focus { stroke: var(--forest); }
+.chart-surface .chart-error { color: #90454E; }
+.chart-retry, .category-retry { border-color: #D4E3D8; color: var(--emerald); }
+.chart-retry:hover, .category-retry:hover { background: #EEF5EF; }
+
+/* Budget cards retain clear alert colours for normal, warning and exceeded */
+.budgets-grid { gap: 15px; }
+.budget-card { border-color: #DFE7E0; background: #FFFFFF; box-shadow: 0 9px 25px rgba(24,53,44,.04); }
+.budget-status.status-normal { border-color: #D8E8DD; background: #EDF5EF; color: #397653; }
+.budget-status.status-warning { border-color: #E9DFC7; background: #F8F3E7; color: #806A35; }
+.budget-status.status-exceeded { border-color: #EBD8DA; background: #FBF0F1; color: #9E4D58; }
+.status-warning .budget-progress-heading strong { color: #806A35; }
+.status-exceeded .budget-progress-heading strong { color: #9E4D58; }
+.budget-progress-track { background: #E9EFEA; }
+.budget-progress-fill { background: var(--emerald); }
+.status-warning .budget-progress-fill { background: #B49A58; }
+.status-exceeded .budget-progress-fill { background: #B65E68; }
+.budget-detail-value { color: #43564B; }
+.budget-detail-value.is-negative, .budget-overage { color: var(--financial-negative); }
+
+/* Recent transactions use green for income and muted red for expenses */
+.transactions-list { border-color: #E1E7E1; background: #FFFFFF; }
+.transaction-row { border-color: #E9EEE9; }
+.transaction-avatar { border-color: #D9E7DE; background: #EDF4EF; color: var(--emerald); }
+.transaction-amount.amount-income { color: var(--emerald); }
+.transaction-amount.amount-expense { color: var(--financial-negative); }
+
+/* Empty dashboard state uses a light framed surface */
+.overview-canvas { border-color: #DDE7DE; background: linear-gradient(145deg, #FFFFFF, #F2F5F0 65%, #EAF1EB); box-shadow: 0 16px 42px rgba(24,53,44,.045), inset 0 1px #fff; }
+.overview-canvas::before { border-color: rgba(87,127,110,.12); box-shadow: 0 0 0 36px rgba(255,255,255,.24), 0 0 0 82px rgba(167,207,192,.1); }
+.canvas-mark { border-color: #DFE8E0; background: rgba(255,255,255,.82); box-shadow: 0 9px 24px rgba(24,53,44,.055); }
+.overview-canvas h3 { color: var(--forest); }
+.overview-canvas > p, .region-heading p { color: #718077; }
+.transaction-success { border-color: #D7E7DC; background: #F0F6F1; color: #346C50; }
+
+/* Modal and form overrides use the same neutral and emerald palette */
+.transaction-modal-backdrop { background: rgba(24,53,44,.25); }
+.transaction-dialog { border-color: #E2EAE3; background: rgba(255,255,253,.98); box-shadow: 0 26px 76px rgba(24,53,44,.2), inset 0 1px #fff; }
+.transaction-dialog-header h2 { color: var(--forest); }
+.transaction-modal-close { border-color: #DDE6DE; color: #53645A; }
+.transaction-modal-close:hover { border-color: #BBD2C2; color: var(--emerald); }
+.transaction-field label { color: #43564B; }
+.transaction-field input, .transaction-field select, .amount-input-wrap { border-color: #DCE5DD; background: #FFFFFF; color: var(--ink); }
+.transaction-field input:focus, .transaction-field select:focus, .amount-input-wrap:focus-within { border-color: #65A081; outline-color: rgba(8,118,83,.14); }
+.transaction-field input:disabled, .transaction-field select:disabled { background: #F1F4F1; }
+.transaction-form-error { border-color: rgba(182,94,104,.24); background: #FBF1F1; color: #8E4650; }
+.transaction-dialog-actions { border-top-color: #E6ECE6; }
+.transaction-cancel-button { border-color: #DCE5DD; background: #FAFBF9; color: #5F6E64; }
+.transaction-cancel-button:hover { background: #EFF4EF; }
+.app-scrim:not([hidden]) { background: rgba(24,53,44,.25); }
+
+/* Mobile dashboard keeps the sidebar and header consistent with the theme */
+@media (max-width: 760px) {
+  .mobile-app-header { border-bottom-color: #DFE5DF; background: rgba(248,249,245,.92); }
+  .sidebar-toggle { border-color: #D9E3DB; background: #FFFFFF; color: var(--forest); }
+  .sidebar-toggle:hover { border-color: #B9D2C1; }
+  .app-sidebar { border-right-color: #DDE5DE; background: rgba(255,255,253,.98); }
+  .app-scrim:not([hidden]) { background: rgba(24,53,44,.24); }
+  .app-main { background: transparent; }
+}
+
+/* Disable the sculpture animation when reduced motion is preferred */
+@media (prefers-reduced-motion: reduce) {
+  .pearl-sculpture { animation: none; }
+}

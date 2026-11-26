@@ -1,0 +1,163 @@
+/* Shared layout and controls for authenticated data-management screens. */
+.management-body { color: var(--ink); }
+.management-header { min-height: 116px; align-items: center; }
+
+/* Each management page uses the same spacing and heading treatment */
+.management-section { margin-top: clamp(30px, 4vw, 48px); }
+.management-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
+.management-section-heading h2 { margin: 0; color: var(--forest); font: 650 21px/1.25 var(--heading); letter-spacing: -.04em; }
+.management-section-heading p { margin: 6px 0 0; color: #748178; font-size: 12px; line-height: 1.55; }
+
+/* Shared message surfaces cover loading, success, error and empty states */
+.management-feedback, .management-status, .management-error, .management-empty { margin: 18px 0 0; padding: 15px 17px; border: 1px solid #DFE7E0; background: rgba(255,255,255,.82); color: #68766E; font-size: 12px; line-height: 1.6; }
+.management-feedback { border-color: #D7E7DC; background: #F0F6F1; color: #346C50; }
+.management-feedback[data-kind="error"], .management-error { border-color: #EBD8DA; background: #FBF1F1; color: #8E4650; }
+.management-feedback[hidden], .management-status[hidden], .management-error[hidden], .management-empty[hidden], .table-shell[hidden], .category-groups[hidden], .budget-management-grid[hidden] { display: none; }
+.management-error { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.management-empty h3 { margin: 0; color: var(--forest); font: 650 16px/1.4 var(--heading); }
+.management-empty p { margin: 7px 0 16px; color: #748178; }
+
+/* Primary, secondary and destructive actions share one button system */
+.management-button { display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; border: 1px solid var(--emerald); background: var(--emerald); color: #fff; font: 650 11px var(--body); cursor: pointer; text-decoration: none; }
+.management-button[hidden] { display: none; }
+.management-button:hover:not(:disabled) { border-color: var(--forest); background: var(--forest); }
+.management-button.secondary { border-color: #D9E3DB; background: #fff; color: #53645A; }
+.management-button.secondary:hover:not(:disabled) { border-color: #C0D1C4; background: #F0F5F0; color: var(--forest); }
+.management-button.danger { border-color: #E9D4D7; background: #FBF1F1; color: #994F59; }
+.management-button.danger:hover:not(:disabled) { border-color: #B65E68; background: #B65E68; color: #fff; }
+
+/* Keep keyboard focus visible on buttons, filters and form fields */
+.management-button:focus-visible, .period-selector:focus-within, .filter-panel input:focus-visible, .filter-panel select:focus-visible, .form-field input:focus-visible, .form-field select:focus-visible { outline: 2px solid rgba(8,118,83,.55); outline-offset: 2px; }
+.management-button:disabled { cursor: progress; opacity: .62; }
+
+/* Transaction filters use a flexible grid that can collapse on smaller screens */
+.filter-panel { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)) auto; align-items: end; gap: 12px; padding: 17px; border: 1px solid #E1E7E1; background: #FFFFFF; box-shadow: 0 8px 24px rgba(24,53,44,.035); }
+.transaction-list-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; color: #748178; font-size: 10px; }
+.transaction-list-toolbar[hidden], .transaction-pagination[hidden] { display: none; }
+.transaction-list-toolbar label { display: inline-flex; align-items: center; gap: 9px; }
+.transaction-list-toolbar select { min-height: 36px; padding: 0 30px 0 10px; border: 1px solid #DCE5DD; border-radius: 0; background: #fff; color: #40554A; font: 550 10px var(--body); }
+.transaction-list-toolbar select:focus-visible { outline: 2px solid rgba(8,118,83,.55); outline-offset: 2px; }
+.transaction-list-toolbar p { margin: 0; font-variant-numeric: tabular-nums; }
+.transaction-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+.transaction-pagination span { min-width: 88px; color: #748178; font-size: 10px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Form fields share consistent sizing and labels across management pages */
+.filter-field, .form-field { display: grid; min-width: 0; gap: 6px; }
+.filter-field label, .form-field label { color: #516259; font-size: 10px; font-weight: 650; }
+.filter-field input, .filter-field select, .form-field input, .form-field select { width: 100%; min-width: 0; min-height: 40px; padding: 0 10px; border: 1px solid #DCE5DD; border-radius: 0; background: #FDFEFC; color: #34483C; font: 500 11px var(--body); }
+.filter-actions { display: flex; gap: 7px; }
+
+/* Transaction table uses horizontal scrolling if it cannot fit its content */
+.table-shell { margin-top: 18px; overflow-x: auto; border: 1px solid #E1E7E1; background: #FFFFFF; box-shadow: 0 10px 28px rgba(24,53,44,.035); }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; }
+.data-table th { padding: 13px 15px; border-bottom: 1px solid #E5EBE5; color: #758178; background: #F8FAF7; font-size: 9px; font-weight: 700; letter-spacing: .045em; text-transform: uppercase; }
+.data-table td { padding: 14px 15px; border-bottom: 1px solid #EDF1ED; color: #526158; font-size: 11px; vertical-align: middle; }
+.data-table tr:last-child td { border-bottom: 0; }
+.data-table td:first-child { color: var(--forest); font-weight: 650; }
+.data-table .number-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table .note-cell { max-width: 240px; overflow-wrap: anywhere; color: #7D8981; }
+
+/* Income and expense labels use separate colours for quick scanning */
+.data-table .type-label { display: inline-block; padding: 4px 7px; border: 1px solid #D8E8DD; background: #EDF5EF; color: #397653; font-size: 8px; font-weight: 750; letter-spacing: .05em; }
+.data-table .type-label.expense { border-color: #EBD8DA; background: #FBF0F1; color: #9E4D58; }
+.amount-income { color: #087653 !important; font-weight: 700; }
+.amount-expense { color: #B65E68 !important; font-weight: 700; }
+.row-actions { display: flex; justify-content: flex-end; gap: 6px; white-space: nowrap; }
+.row-actions .management-button { min-height: 31px; padding-inline: 9px; font-size: 9px; }
+
+/* Category management groups income and expense categories separately */
+.category-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
+.category-groups .management-section { min-width: 0; margin-top: 27px; }
+.category-list { display: grid; gap: 9px; }
+.category-item { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 16px; border: 1px solid #E1E7E1; background: #FFFFFF; box-shadow: 0 7px 20px rgba(24,53,44,.03); }
+.category-item h3 { overflow-wrap: anywhere; margin: 0; color: var(--forest); font: 600 13px/1.4 var(--heading); }
+.category-kind { margin: 4px 0 0; color: #7A877F; font-size: 9px; }
+.category-empty, .group-empty { margin: 0; padding: 16px; border: 1px dashed #D9E3DB; color: #7A877F; font-size: 11px; }
+
+/* Budget cards show category totals, progress and alert status */
+.budget-management-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.management-budget-card { min-width: 0; padding: 20px; border: 1px solid #DFE7E0; background: #FFFFFF; box-shadow: 0 9px 25px rgba(24,53,44,.04); }
+.management-budget-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.management-budget-top h3 { overflow-wrap: anywhere; margin: 0; color: var(--forest); font: 650 15px/1.4 var(--heading); }
+.management-budget-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+.management-budget-actions .management-button { min-height: 31px; padding-inline: 9px; font-size: 9px; }
+.management-budget-meta { display: flex; justify-content: space-between; gap: 14px; margin-top: 16px; color: #748178; font-size: 10px; }
+.management-budget-meta strong { color: #40554A; font-variant-numeric: tabular-nums; }
+.management-budget-meta .over-budget { color: var(--financial-negative); }
+.management-budget-progress { height: 7px; overflow: hidden; margin-top: 10px; background: #E9EFEA; }
+.management-budget-progress span { display: block; height: 100%; background: var(--emerald); }
+.management-budget-card.warning .management-budget-progress span { background: #B49A58; }
+.management-budget-card.exceeded .management-budget-progress span { background: var(--financial-negative); }
+.management-budget-status { display: inline-flex; margin-top: 15px; padding: 5px 8px; border: 1px solid #D8E8DD; background: #EDF5EF; color: #397653; font-size: 8px; font-weight: 750; letter-spacing: .055em; }
+.management-budget-status.warning { border-color: #E9DFC7; background: #F8F3E7; color: #806A35; }
+.management-budget-status.exceeded { border-color: #EBD8DA; background: #FBF0F1; color: #9E4D58; }
+.management-overage { margin: 10px 0 0; color: var(--financial-negative); font-size: 10px; font-weight: 600; }
+
+/* Dialog backdrop and form layout for adding or editing records */
+.management-dialog { width: min(580px, calc(100vw - 28px)); max-width: none; max-height: min(90svh, 800px); overflow: auto; padding: 0; border: 1px solid #DCE6DE; background: #FFFEFC; color: var(--ink); box-shadow: 0 26px 76px rgba(24,53,44,.2); }
+.management-dialog::backdrop { background: rgba(24,53,44,.28); backdrop-filter: blur(5px); }
+.management-dialog form { padding: clamp(20px, 4vw, 30px); }
+.dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.dialog-header h2 { margin: 0; color: var(--forest); font: 650 22px/1.25 var(--heading); letter-spacing: -.035em; }
+.dialog-header p { margin: 6px 0 0; color: #748178; font-size: 11px; line-height: 1.55; }
+.dialog-close { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid #DCE5DD; background: #fff; color: #53645A; font: 300 23px/1 var(--body); cursor: pointer; }
+.dialog-close:hover { border-color: #BBD2C2; color: var(--emerald); }
+.dialog-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form-field-wide { grid-column: 1 / -1; }
+.form-field label span { color: #87938B; font-weight: 450; }
+
+/* Inline field messages and form-level errors */
+.field-message { min-height: 0; color: #A54D57; font-size: 9px; line-height: 1.45; }
+.category-load-retry { margin-top: 8px; }
+.field-message:empty { display: none; }
+.form-field [aria-invalid="true"] { border-color: #B65E68; }
+.dialog-feedback { margin: 16px 0 0; padding: 10px 12px; border: 1px solid #EBD8DA; background: #FBF1F1; color: #8E4650; font-size: 10px; line-height: 1.55; }
+.dialog-feedback[hidden] { display: none; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 22px; padding-top: 17px; border-top: 1px solid #E6ECE6; }
+
+/* Keep helper text available to screen readers without showing it visually */
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; clip-path: inset(50%) !important; }
+
+/* Tablet layout: reduce the number of filter columns */
+@media (max-width: 1100px) {
+  .filter-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Mobile layout: stack grouped content and turn table rows into cards */
+@media (max-width: 760px) {
+  .management-header { min-height: 0; align-items: flex-start; }
+  .management-header .overview-controls { width: 100%; }
+  .category-groups { grid-template-columns: 1fr; gap: 0; }
+  .budget-management-grid { grid-template-columns: 1fr; }
+  .filter-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-actions { grid-column: 1 / -1; }
+  .transaction-list-toolbar { align-items: flex-start; flex-direction: column; }
+
+  /* Hide table headers and show each transaction as a labelled row */
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+  .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .data-table tbody { display: grid; gap: 10px; padding: 10px; }
+  .data-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding: 8px 12px; border: 1px solid #E8EEE8; }
+  .data-table td { display: flex; min-width: 0; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 0; font-size: 10px; }
+  .data-table td::before { flex: 0 0 auto; color: #87938B; content: attr(data-label); font-size: 8px; font-weight: 650; }
+  .data-table td.note-cell { grid-column: 1 / -1; max-width: none; overflow-wrap: anywhere; }
+  .data-table td.actions-cell { grid-column: 1 / -1; justify-content: flex-end; }
+  .management-budget-top { flex-wrap: wrap; }
+}
+
+/* Narrow phones: use one column and allow action buttons to wrap naturally */
+@media (max-width: 440px) {
+  .filter-panel { grid-template-columns: minmax(0, 1fr); }
+  .filter-actions { grid-column: auto; }
+  .management-error { align-items: flex-start; flex-direction: column; }
+  .category-item { align-items: flex-start; flex-direction: column; }
+  .management-budget-meta { font-size: 9px; }
+  .data-table tr { grid-template-columns: minmax(0, 1fr); }
+  .data-table td.note-cell, .data-table td.actions-cell { grid-column: 1; }
+  .data-table td.actions-cell { justify-content: flex-start; }
+}
+
+/* Avoid animating budget progress for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .management-budget-progress span { transition: none; }
+}
