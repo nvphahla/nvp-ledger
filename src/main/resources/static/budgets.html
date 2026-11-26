@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Browser settings and the page title -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F1">
+  <title>Budgets — NVP LEDGER</title>
+
+  <!-- Load the fonts and brand mark used across the app -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+
+  <!-- Shared styles come before the page-specific management styles -->
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/emerald-theme.css">
+  <link rel="stylesheet" href="/css/management.css">
+
+  <!-- The shared helper handles authenticated requests; management.js runs this page -->
+  <script src="/js/auth-api.js" defer></script>
+  <script src="/js/management.js" defer></script>
+</head>
+<body class="app-body management-body" data-management-page="budgets">
+  <!-- Lets keyboard users skip the sidebar and go straight to budgets -->
+  <a class="skip-link" href="#management-main">Skip to budgets</a>
+
+  <!-- Compact header and menu button for smaller screens -->
+  <header class="mobile-app-header">
+    <a class="brand app-brand" href="/app.html" aria-label="NVP LEDGER overview">
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+    <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false"
+            aria-controls="app-sidebar" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Closes the mobile sidebar when the user taps outside it -->
+  <button class="app-scrim" id="app-scrim" type="button" aria-label="Close navigation" hidden></button>
+
+  <!-- Shared navigation; the active class marks the current page -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Application sidebar" data-open="false">
+    <a class="brand app-brand sidebar-brand" href="/app.html" aria-label="NVP LEDGER overview">
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+
+    <nav class="app-navigation" aria-label="Main navigation">
+      <p class="sidebar-heading">Workspace</p>
+      <a class="app-nav-item" href="/app.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Overview</span></a>
+      <a class="app-nav-item" href="/transactions.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2"/></svg><span>Transactions</span></a>
+      <a class="app-nav-item is-active" href="/budgets.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M7 14h4"/></svg><span>Budgets</span></a>
+      <a class="app-nav-item" href="/categories.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span>Categories</span></a>
+      <a class="app-nav-item" href="/settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19 15 1.5 1-1.4 2.3-1.8-.6a7 7 0 0 1-1.4.8l-.3 1.8H13l-.3-1.8a7 7 0 0 1-1.4-.8l-1.8.6L8 16l1.4-1a7 7 0 0 1 0-1.8L8 12l1.4-2.3 1.8.6a7 7 0 0 1 1.4-.8l.3-1.8h2.6l.3 1.8a7 7 0 0 1 1.4.8l1.8-.6L20.4 12 19 13.2a7 7 0 0 1 0 1.8Z"/></svg><span>Settings</span></a>
+    </nav>
+
+    <!-- The shared script fills in the signed-in account details -->
+    <div class="sidebar-bottom">
+      <div class="account-summary" aria-label="Signed-in account">
+        <span class="account-avatar" id="account-avatar" aria-hidden="true">·</span>
+        <span class="account-copy">
+          <strong id="account-name">Loading account…</strong>
+          <span id="account-email"></span>
+        </span>
+      </div>
+      <button class="signout-button" type="button" data-signout>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M8 12h10"/></svg>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Budget page content -->
+  <main class="app-main" id="management-main" tabindex="-1">
+    <div class="app-content">
+      <!-- Page heading and controls for choosing a month or adding a budget -->
+      <header class="overview-header management-header">
+        <div class="welcome-copy">
+          <p class="welcome-tagline">A PLAN WITH ROOM TO MOVE</p>
+          <h1>Budgets</h1>
+          <p class="welcome-description">Set monthly limits and keep your spending in view.</p>
+        </div>
+        <div class="overview-controls">
+          <label class="period-selector" for="budget-period">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>
+            <span>Period</span>
+            <input id="budget-period" type="month" aria-label="Budget month">
+          </label>
+          <button class="add-transaction-button" id="open-record-form" type="button">Add budget</button>
+        </div>
+      </header>
+
+      <!-- management.js uses this area for success and action feedback -->
+      <p class="management-feedback" id="page-feedback" role="status" aria-live="polite" hidden></p>
+
+      <!-- Budgets are loaded for the month selected above -->
+      <section class="management-section" aria-labelledby="budget-list-title">
+        <div class="management-section-heading">
+          <div>
+            <h2 id="budget-list-title">Monthly budgets</h2>
+            <p id="budget-period-caption">Limits and spending for this month.</p>
+          </div>
+        </div>
+
+        <!-- Loading, error, populated and empty states are shown as needed -->
+        <div class="management-status" id="budgets-status" role="status" aria-live="polite">Loading budgets…</div>
+        <div class="management-error" id="budgets-error" role="alert" hidden>
+          <span id="budgets-error-message"></span>
+          <button class="management-button secondary" id="retry-budgets" type="button">Retry</button>
+        </div>
+        <div class="budget-management-grid" id="budget-management-grid" hidden></div>
+        <div class="management-empty" id="budgets-empty" hidden>
+          <h3>No budgets for this month</h3>
+          <p>Set a limit for an expense category to plan your spending.</p>
+          <button class="management-button" id="empty-add-budget" type="button">Add budget</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- management.js opens this dialog for adding or editing a monthly budget -->
+  <dialog class="management-dialog" id="budget-dialog" aria-labelledby="budget-dialog-title">
+    <form id="budget-form" novalidate>
+      <header class="dialog-header">
+        <div>
+          <h2 id="budget-dialog-title">Add budget</h2>
+          <p>Choose an expense category and monthly limit.</p>
+        </div>
+       <button class="dialog-close" type="button" data-close-dialog aria-label="Close budget form">×</button>
+      </header>
+
+      <!-- The form fields are validated and submitted by management.js -->
+      <div class="dialog-fields">
+        <div class="form-field form-field-wide">
+          <label for="budget-category">Expense category</label>
+          <select id="budget-category" name="categoryId" required>
+            <option value="">Choose an expense category</option>
+          </select>
+          <small class="field-message" id="budget-category-error" data-error-for="categoryId"></small>
+        </div>
+        <div class="form-field">
+          <label for="budget-limit">Monthly limit (ZAR)</label>
+          <input id="budget-limit" name="monthlyLimit" type="number" min="0.01"
+                 max="9999999999.99" step="0.01" inputmode="decimal" required>
+          <small class="field-message" id="budget-limit-error" data-error-for="monthlyLimit"></small>
+        </div>
+        <div class="form-field">
+          <label for="budget-form-period">Budget month</label>
+          <input id="budget-form-period" name="budgetPeriod" type="month" required>
+          <small class="field-message" id="budget-period-error" data-error-for="budgetPeriod"></small>
+        </div>
+      </div>
+
+      <!-- Validation and API errors appear here without closing the form -->
+      <p class="dialog-feedback" id="budget-form-feedback" role="alert" aria-live="assertive" hidden></p>
+      <footer class="dialog-actions">
+        <button class="management-button secondary" type="button" data-close-dialog>Cancel</button>
+        <button class="management-button" id="save-budget" type="submit">Save budget</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

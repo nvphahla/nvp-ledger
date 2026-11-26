@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F1">
+  <meta name="description" content="Your personal NVP LEDGER financial space.">
+  <title>Overview — NVP LEDGER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/emerald-theme.css">
+  <script src="/js/auth-api.js" defer></script>
+  <script src="/js/app.js" defer></script>
+  <script src="/js/notifications.js" defer></script>
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#app-main">Skip to overview</a>
+
+  <header class="mobile-app-header">
+    <a class="brand app-brand" href="/app.html" aria-label="NVP LEDGER overview">
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+    <button class="sidebar-toggle" id="sidebar-toggle" type="button"
+            aria-expanded="false" aria-controls="app-sidebar" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <button class="app-scrim" id="app-scrim" type="button" aria-label="Close navigation" hidden></button>
+
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Application sidebar" data-open="false">
+    <a class="brand app-brand sidebar-brand" href="/app.html" aria-label="NVP LEDGER overview">
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+
+    <nav class="app-navigation" aria-label="Main navigation">
+      <p class="sidebar-heading">Workspace</p>
+      <a class="app-nav-item is-active" href="/app.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>
+        <span>Overview</span>
+      </a>
+      <a class="app-nav-item" href="/transactions.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2"/></svg>
+        <span>Transactions</span>
+      </a>
+      <a class="app-nav-item" href="/budgets.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M7 14h4"/></svg>
+        <span>Budgets</span>
+      </a>
+      <a class="app-nav-item" href="/categories.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>
+        <span>Categories</span>
+      </a>
+      <a class="app-nav-item" href="/settings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.3 1-1.3 2.2-1.6-.6a7.8 7.8 0 0 1-1.5.9l-.3 1.7h-2.6l-.3-1.7a7.8 7.8 0 0 1-1.5-.9l-1.6.6-1.3-2.2 1.3-1a7.7 7.7 0 0 1 0-1.8l-1.3-1 1.3-2.2 1.6.6a7.8 7.8 0 0 1 1.5-.9l.3-1.7h2.6l.3 1.7a7.8 7.8 0 0 1 1.5.9l1.6-.6 1.3 2.2-1.3 1a7.7 7.7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="account-summary" aria-label="Signed-in account">
+        <span class="account-avatar" id="account-avatar" aria-hidden="true">·</span>
+        <span class="account-copy">
+          <strong id="account-name">Loading account…</strong>
+          <span id="account-email"> </span>
+        </span>
+      </div>
+      <button class="signout-button" type="button" data-signout>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M8 12h10"/></svg>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="app-main" id="app-main" tabindex="-1">
+    <div class="app-content">
+      <header class="overview-header">
+        <div class="welcome-copy">
+          <p class="welcome-tagline">Know your money. Own your decisions.</p>
+          <h1>Welcome back, <span id="welcome-name">loading your account</span></h1>
+          <p class="welcome-description">Your personal financial space, ready when you are.</p>
+        </div>
+        <div class="overview-controls" aria-label="Dashboard controls">
+          <label class="period-selector" for="period-select">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>
+            <span>Period</span>
+            <input id="period-select" type="month" aria-label="Financial summary month">
+          </label>
+          <button class="notification-placeholder" id="notification-toggle" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notification-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <span class="notification-count" id="notification-count" hidden></span>
+          </button>
+          <button class="add-transaction-button" id="open-transaction-modal" type="button">Add transaction</button>
+        </div>
+      </header>
+      <p class="transaction-success" id="transaction-success" role="status" aria-live="polite" hidden></p>
+
+      <section class="summary-section" aria-labelledby="summary-title">
+        <div class="summary-heading">
+          <div>
+            <h2 id="summary-title">Monthly financial summary</h2>
+            <p id="summary-period">Your selected month at a glance.</p>
+          </div>
+        </div>
+
+        <div class="summary-status" id="summary-status" role="status" aria-live="polite">
+          Loading your financial overview…
+        </div>
+
+        <div class="summary-grid" id="summary-grid" hidden>
+          <article class="summary-metric">
+            <h3>Total income</h3>
+            <p class="metric-value is-positive" id="income-total">—</p>
+          </article>
+          <article class="summary-metric">
+            <h3>Total expenses</h3>
+            <p class="metric-value is-outflow" id="expense-total">—</p>
+          </article>
+          <article class="summary-metric">
+            <h3>Net cash flow</h3>
+            <p class="metric-value" id="net-cash-flow">—</p>
+          </article>
+          <article class="summary-metric">
+            <h3>Budget remaining</h3>
+            <p class="metric-value" id="budget-remaining">—</p>
+          </article>
+        </div>
+
+        <p class="empty-summary" id="empty-summary" role="status" hidden>
+          No income or expense activity is recorded for this period yet.
+        </p>
+        <p class="budget-definition">
+          Budget remaining reflects budget limits less spending. It is not a bank account balance.
+        </p>
+        <p class="app-feedback" id="app-feedback" role="alert" aria-live="assertive" hidden></p>
+        <button class="retry-button" id="identity-retry" type="button" hidden>Try loading your overview again</button>
+      </section>
+
+      <section class="chart-section" aria-labelledby="chart-title">
+        <header class="chart-header">
+          <div>
+            <h2 id="chart-title">Income and expenses</h2>
+            <p id="chart-period">Daily activity across this month.</p>
+          </div>
+          <div class="chart-view-controls" role="group" aria-label="Chart period">
+            <button type="button" class="chart-view-button is-active" data-chart-view="MONTHLY" aria-pressed="true">
+              Monthly
+            </button>
+            <button type="button" class="chart-view-button" data-chart-view="WEEKLY" aria-pressed="false">
+              Weekly
+            </button>
+            <button type="button" class="chart-view-button" data-chart-view="YEARLY" aria-pressed="false">
+              Yearly
+            </button>
+          </div>
+        </header>
+        <div class="chart-surface">
+          <div class="chart-status" id="chart-status" role="status" aria-live="polite" hidden></div>
+          <div class="chart-error" id="chart-error" role="alert" hidden>
+            <span id="chart-error-message">The chart could not be loaded.</span>
+            <button class="chart-retry" id="chart-retry" type="button">Retry</button>
+          </div>
+          <div class="chart-legend" aria-label="Chart legend">
+            <span><i class="legend-swatch income-swatch" aria-hidden="true"></i>Income</span>
+            <span><i class="legend-swatch expense-swatch" aria-hidden="true"></i>Expenses</span>
+          </div>
+          <div class="chart-plot" id="chart-plot" hidden>
+            <svg id="income-expense-chart" viewBox="0 0 960 360" role="img" aria-labelledby="chart-svg-title chart-svg-description" preserveAspectRatio="xMidYMid meet">
+              <title id="chart-svg-title">Income and expenses over time</title>
+              <desc id="chart-svg-description">Chart values are loading.</desc>
+              <g id="chart-grid-lines" aria-hidden="true"></g>
+              <g id="chart-axis-labels" aria-hidden="true"></g>
+              <g id="chart-series"></g>
+            </svg>
+          </div>
+          <p class="chart-empty" id="chart-empty" hidden>
+            No income or expenses were recorded in this period. The zero values are shown for each date.
+          </p>
+        </div>
+      </section>
+
+      <section class="budgets-section" aria-labelledby="budgets-title">
+        <header class="budgets-header">
+          <div>
+            <h2 id="budgets-title">Budget overview</h2>
+            <p id="budgets-period">Your monthly limits and spending.</p>
+          </div>
+        </header>
+        <div class="budgets-status" id="budgets-status" role="status" aria-live="polite">
+          Loading your budgets…
+        </div>
+        <div class="budgets-grid" id="budgets-grid" hidden></div>
+        <div class="budgets-empty" id="budgets-empty" hidden>
+          <h3>No budgets for this month</h3>
+          <p>When you set monthly limits for your spending categories, they will appear here.</p>
+        </div>
+      </section>
+
+      <section class="transactions-section" aria-labelledby="transactions-title">
+        <header class="transactions-header">
+          <div>
+            <h2 id="transactions-title">Recent transactions</h2>
+            <p>Latest activity in your account.</p>
+          </div>
+        </header>
+        <div class="transactions-status" id="transactions-status" role="status" aria-live="polite">
+          Loading recent transactions…
+        </div>
+        <ul class="transactions-list" id="transactions-list" aria-label="Recent transactions" hidden></ul>
+        <div class="transactions-empty" id="transactions-empty" hidden>
+          <h3>No transactions yet</h3>
+          <p>Your recent income and expenses will appear here.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="notification-panel" id="notification-panel" role="dialog"
+           aria-labelledby="notification-panel-title" aria-modal="false" hidden tabindex="-1">
+    <header class="notification-panel-header">
+      <div>
+        <h2 id="notification-panel-title">Notifications</h2>
+        <p id="notification-summary">Your latest account activity.</p>
+      </div>
+      <button id="notification-close" type="button" class="notification-close"
+              aria-label="Close notifications">×</button>
+    </header>
+    <div id="notification-status" class="notification-status" role="status" aria-live="polite" hidden></div>
+    <div id="notification-error" class="notification-error" role="alert" hidden>
+      <span id="notification-error-text">Notifications could not be loaded.</span>
+      <button id="notification-retry" type="button">Retry</button>
+    </div>
+    <div id="notification-empty" class="notification-empty" hidden>
+      <h3>You’re all caught up</h3>
+      <p>New account activity will appear here.</p>
+    </div>
+    <ul id="notification-list" class="notification-list" aria-label="Recent notifications" hidden></ul>
+    <footer class="notification-panel-footer">
+      <button id="notification-mark-all" type="button" disabled>Mark all as read</button>
+    </footer>
+  </section>
+
+  <div class="transaction-modal-backdrop" id="transaction-modal" hidden>
+    <section class="transaction-dialog" role="dialog" aria-modal="true" aria-labelledby="transaction-modal-title"
+             aria-describedby="transaction-modal-description" tabindex="-1">
+      <header class="transaction-dialog-header">
+        <div>
+          <h2 id="transaction-modal-title">Add transaction</h2>
+          <p id="transaction-modal-description">Record income or an expense in your ledger.</p>
+        </div>
+        <button class="transaction-modal-close" id="close-transaction-modal" type="button"
+                aria-label="Close add transaction dialog">×</button>
+      </header>
+
+      <form id="transaction-form" novalidate>
+        <div class="transaction-form-grid">
+          <div class="transaction-field">
+            <label for="transaction-type">Transaction type</label>
+            <select id="transaction-type" name="type" required aria-describedby="transaction-type-error">
+              <option value="EXPENSE">Expense</option>
+              <option value="INCOME">Income</option>
+            </select>
+            <span class="transaction-field-error" id="transaction-type-error" aria-live="polite"></span>
+          </div>
+          <div class="transaction-field">
+            <label for="transaction-amount">Amount</label>
+            <div class="amount-input-wrap">
+              <span aria-hidden="true">R</span>
+              <input id="transaction-amount" name="amount" type="number" min="0.01"
+                     max="9999999999.99" step="0.01" inputmode="decimal" placeholder="0.00" required
+                     aria-describedby="transaction-amount-error">
+            </div>
+            <span class="transaction-field-error" id="transaction-amount-error" aria-live="polite"></span>
+          </div>
+          <div class="transaction-field">
+            <label for="transaction-category">Category</label>
+            <select id="transaction-category" name="categoryId" required disabled
+                    aria-describedby="category-status transaction-category-error">
+              <option value="">Choose a category</option>
+            </select>
+            <span class="category-status" id="category-status" role="status" aria-live="polite">Loading categories…</span>
+            <button class="category-retry" id="category-retry" type="button" hidden>Retry category loading</button>
+            <span class="transaction-field-error" id="transaction-category-error" aria-live="polite"></span>
+          </div>
+          <div class="transaction-field">
+            <label for="transaction-date">Transaction date</label>
+            <input id="transaction-date" name="transactionDate" type="date" required aria-describedby="transaction-date-error">
+            <span class="transaction-field-error" id="transaction-date-error" aria-live="polite"></span>
+          </div>
+          <div class="transaction-field transaction-note-field">
+            <label for="transaction-note">Note <span>(optional)</span></label>
+            <input id="transaction-note" name="note" type="text" maxlength="255"
+                   placeholder="Add a short note" aria-describedby="transaction-note-error">
+            <span class="transaction-field-error" id="transaction-note-error" aria-live="polite"></span>
+          </div>
+        </div>
+        <p class="transaction-form-error" id="transaction-form-error" role="alert"
+           aria-live="assertive" hidden></p>
+        <div class="transaction-dialog-actions">
+          <button class="transaction-cancel-button" id="cancel-transaction" type="button">Cancel</button>
+          <button class="transaction-submit-button" id="submit-transaction" type="submit" disabled>
+            Save transaction
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

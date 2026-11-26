@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Browser settings and page details -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F1">
+  <meta name="description" content="Sign in to your NVP LEDGER account.">
+  <title>Log in — NVP LEDGER</title>
+
+  <!-- Load the fonts and brand mark used across the authentication pages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+
+  <!-- Shared styles are followed by authentication-specific and theme styles -->
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="stylesheet" href="/css/emerald-theme.css">
+
+  <!-- These scripts provide the auth API helper and login form behaviour -->
+  <script src="/js/auth-api.js" defer></script>
+  <script src="/js/auth-pages.js" defer></script>
+</head>
+<body class="auth-body">
+  <!-- Lets keyboard users skip to the sign-in form -->
+  <a class="skip-link" href="#main-content">Skip to sign in</a>
+
+  <main class="auth-page" id="main-content">
+    <div class="auth-shell">
+      <!-- Brand story and artwork sit beside the sign-in panel -->
+      <section class="auth-story" aria-labelledby="story-title">
+        <a class="brand auth-brand" href="/" aria-label="NVP LEDGER home">
+          <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+          <span>NVP <strong>LEDGER</strong></span>
+        </a>
+
+        <div class="story-copy">
+          <p class="auth-eyebrow">Know your money. Own your decisions.</p>
+          <h1 id="story-title">A clearer view<br><em>starts with you.</em></h1>
+          <p>Return to your financial picture with the calm, considered space it deserves.</p>
+        </div>
+
+        <!-- Decorative artwork; the text content above carries the message -->
+        <div class="auth-art" aria-hidden="true">
+          <span class="auth-art-glow"></span>
+          <img src="/assets/pearl-sculpture.svg" width="520" height="520" alt="">
+        </div>
+
+        <a class="auth-home-link" href="/">Back to NVP LEDGER</a>
+      </section>
+
+      <!-- Login form and feedback from auth-pages.js -->
+      <section class="auth-panel" aria-labelledby="form-title">
+        <div class="auth-card">
+          <p class="auth-card-kicker">Your space, in balance</p>
+          <h2 id="form-title">Welcome back.</h2>
+          <p class="auth-intro">Sign in to continue with your money, your way.</p>
+
+          <!-- Displays validation and sign-in messages accessibly -->
+          <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
+
+          <!-- auth-pages.js submits these fields to the existing login flow -->
+          <form id="login-form" data-auth-form="login" novalidate>
+            <div class="auth-field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="150" required aria-describedby="email-error">
+              <small class="field-error" id="email-error" hidden></small>
+            </div>
+
+            <div class="auth-field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" required aria-describedby="password-error">
+              <small class="field-error" id="password-error" hidden></small>
+            </div>
+
+            <button class="button auth-submit" type="submit">Log in</button>
+          </form>
+
+          <p class="auth-switch">New to NVP LEDGER? <a href="/register.html">Create an account</a></p>
+          <p class="auth-legal-note">Your account is protected by secure, session-based sign in.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

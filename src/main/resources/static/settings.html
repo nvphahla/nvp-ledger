@@ -1,0 +1,223 @@
+<!doctype html>
+<!-- settings page, account details, password change, notification and display preferences -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F1">
+  <title>Settings — NVP LEDGER</title>
+
+  <!-- google fonts, preconnect gets the connection ready before the css asks for it -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+
+  <!-- order matters, later files override earlier ones, settings.css only styles this page -->
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/emerald-theme.css">
+  <link rel="stylesheet" href="/css/management.css">
+  <link rel="stylesheet" href="/css/settings.css">
+
+  <!-- defer runs them after the page is parsed, in this order, so auth-api.js loads before management.js -->
+  <script src="/js/auth-api.js" defer></script>
+  <script src="/js/management.js" defer></script>
+</head>
+<body class="app-body management-body settings-body" data-management-page="settings"> <!-- marks this page for management.js -->
+
+  <!-- lets keyboard users jump straight past the sidebar -->
+  <a class="skip-link" href="#management-main">Skip to settings</a>
+
+  <!-- mobile top bar, brand and the button that opens the sidebar -->
+  <header class="mobile-app-header">
+    <a class="brand app-brand" href="/app.html" aria-label="NVP LEDGER overview">
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+    <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false"
+            aria-controls="app-sidebar" aria-label="Open navigation">
+      <span></span><span></span><span></span> <!-- the three burger lines -->
+    </button>
+  </header>
+
+  <!-- dark overlay behind the open sidebar on mobile, clicking it closes the menu -->
+  <button class="app-scrim" id="app-scrim" type="button" aria-label="Close navigation" hidden></button>
+
+  <!-- sidebar -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Application sidebar" data-open="false">
+    <a class="brand app-brand sidebar-brand" href="/app.html" aria-label="NVP LEDGER overview">
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+
+    <nav class="app-navigation" aria-label="Main navigation">
+      <p class="sidebar-heading">Workspace</p>
+
+      <a class="app-nav-item" href="/app.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Overview</span>
+      </a>
+
+      <a class="app-nav-item" href="/transactions.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2"/></svg><span>Transactions</span>
+      </a>
+
+      <a class="app-nav-item" href="/budgets.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M7 14h4"/></svg><span>Budgets</span>
+      </a>
+
+      <a class="app-nav-item" href="/categories.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span>Categories</span>
+      </a>
+
+      <!-- current page, is-active styles it and aria-current tells screen readers -->
+      <a class="app-nav-item is-active" href="/settings.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.3 1-1.3 2.2-1.6-.6a7.8 7.8 0 0 1-1.5.9l-.3 1.7h-2.6l-.3-1.7a7.8 7.8 0 0 1-1.5-.9l-1.6.6-1.3-2.2 1.3-1a7.7 7.7 0 0 1 0-1.8l-1.3-1 1.3-2.2 1.6.6a7.8 7.8 0 0 1 1.5-.9l.3-1.7h2.6l.3 1.7a7.8 7.8 0 0 1 1.5.9l1.6-.6 1.3 2.2-1.3 1a7.7 7.7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)"/></svg><span>Settings</span> <!-- transform nudges and scales this gear to match the other icons -->
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <!-- name and email start as placeholders, the script fills them in -->
+      <div class="account-summary" aria-label="Signed-in account">
+        <span class="account-avatar" id="account-avatar" aria-hidden="true">·</span>
+        <span class="account-copy">
+          <strong id="account-name">Loading account…</strong>
+          <span id="account-email"></span>
+        </span>
+      </div>
+
+      <button class="signout-button" type="button" data-signout>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M8 12h10"/></svg>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- main content, tabindex lets the skip link move focus here -->
+  <main class="app-main" id="management-main" tabindex="-1">
+    <div class="app-content">
+
+      <!-- page heading -->
+      <header class="overview-header management-header">
+        <div class="welcome-copy">
+          <p class="welcome-tagline">YOUR ACCOUNT, YOUR WAY</p>
+          <h1>Settings</h1>
+          <p class="welcome-description">Manage your account details, security and preferences.</p>
+        </div>
+      </header>
+
+      <!-- page level message and a retry button, both hidden until the script needs them -->
+      <p class="management-feedback" id="page-feedback" role="status" aria-live="polite" hidden></p>
+      <button class="management-button secondary settings-retry" id="settings-retry" type="button" hidden>Reload account settings</button>
+
+      <div class="settings-layout">
+
+        <!-- jump links to the sections below -->
+        <nav class="settings-index" aria-label="Settings sections">
+          <a href="#account-settings">Account</a>
+          <a href="#security-settings">Security</a>
+          <a href="#notification-settings">Notifications</a>
+          <a href="#preference-settings">Preferences</a>
+        </nav>
+
+        <div class="settings-sections">
+
+          <!-- account details, only the name can be edited -->
+          <section class="settings-section" id="account-settings" aria-labelledby="account-settings-title">
+            <header>
+              <h2 id="account-settings-title">Account information</h2>
+              <p>Update the name shown across your NVP LEDGER account.</p>
+            </header>
+            <form id="profile-settings-form" class="settings-form" novalidate> <!-- novalidate so the script shows its own messages -->
+              <div class="form-field">
+                <label for="profile-full-name">Full name</label>
+                <input id="profile-full-name" name="fullName" type="text" maxlength="100" autocomplete="name" required> <!-- 100 matches the FullName column -->
+                <small data-error-for="fullName" id="profile-name-error"></small>
+              </div>
+              <div class="form-field">
+                <label for="profile-email">Email address</label>
+                <input id="profile-email" type="email" readonly aria-describedby="email-note"> <!-- readonly, the email is the login -->
+                <small id="email-note">Email is used for sign-in and cannot be changed here.</small>
+              </div>
+              <p class="settings-form-feedback" id="profile-feedback" role="status" aria-live="polite" hidden></p>
+              <button class="management-button" type="submit">Save account details</button>
+            </form>
+          </section>
+
+          <!-- password change, needs the current password first -->
+          <section class="settings-section" id="security-settings" aria-labelledby="security-settings-title">
+            <header>
+              <h2 id="security-settings-title">Password and security</h2>
+              <p>Confirm your current password before choosing a new one.</p>
+            </header>
+            <form id="password-settings-form" class="settings-form" novalidate>
+              <div class="form-field">
+                <label for="current-password">Current password</label>
+                <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="form-field">
+                <label for="new-password">New password</label>
+                <!-- 8 to 72 matches the registration rule, bcrypt only reads the first 72 bytes -->
+                <input id="new-password" name="newPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                <small>Use 8 to 72 characters.</small>
+              </div>
+              <div class="form-field">
+                <label for="confirm-password">Confirm new password</label>
+                <input id="confirm-password" name="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+              </div>
+              <p class="settings-form-feedback" id="password-feedback" role="status" aria-live="polite" hidden></p>
+              <button class="management-button" type="submit">Update password</button>
+            </form>
+          </section>
+
+          <!-- notification toggles -->
+          <section class="settings-section" id="notification-settings" aria-labelledby="notification-settings-title">
+            <header>
+              <h2 id="notification-settings-title">Notification preferences</h2>
+              <p>Choose which account events appear in your notification inbox.</p>
+            </header>
+            <form id="notification-settings-form" class="settings-form" novalidate>
+              <label class="settings-toggle" for="budget-alerts"> <!-- the whole row is clickable -->
+                <span><strong>Budget alerts</strong><small>Notify me when spending reaches budget thresholds.</small></span>
+                <input id="budget-alerts" name="budgetAlertsEnabled" type="checkbox">
+              </label>
+              <label class="settings-toggle" for="transaction-alerts">
+                <span><strong>Transaction activity</strong><small>Notify me when transactions are created, updated or deleted.</small></span>
+                <input id="transaction-alerts" name="transactionAlertsEnabled" type="checkbox">
+              </label>
+              <p class="settings-form-feedback" id="notifications-feedback" role="status" aria-live="polite" hidden></p>
+              <button class="management-button" type="submit">Save notification preferences</button>
+            </form>
+          </section>
+
+          <!-- display preferences, currency is fixed and only the date format can change -->
+          <section class="settings-section" id="preference-settings" aria-labelledby="preference-settings-title">
+            <header>
+              <h2 id="preference-settings-title">Display preferences</h2>
+              <p>Set how dates are shown in account activity.</p>
+            </header>
+            <form id="display-settings-form" class="settings-form" novalidate>
+              <div class="form-field">
+                <label for="currency-code">Currency</label>
+                <input id="currency-code" value="ZAR — South African Rand" readonly aria-describedby="currency-note">
+                <small id="currency-note">Financial calculations and API values remain in South African Rand.</small>
+              </div>
+              <div class="form-field">
+                <label for="date-format">Date format</label>
+                <select id="date-format" name="dateFormat"> <!-- the value is the pattern the script formats dates with -->
+                  <option value="DD MMM YYYY">25 Nov 2026</option>
+                  <option value="DD/MM/YYYY">25/11/2026</option>
+                  <option value="YYYY-MM-DD">2026-11-25</option>
+                </select>
+              </div>
+              <p class="settings-form-feedback" id="display-feedback" role="status" aria-live="polite" hidden></p>
+              <button class="management-button" type="submit">Save display preferences</button>
+            </form>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

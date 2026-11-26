@@ -1,0 +1,257 @@
+<<!doctype html>
+<!-- transactions page, list with filters and sorting, plus a dialog for adding a transaction -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F1">
+  <title>Transactions — NVP LEDGER</title>
+
+  <!-- google fonts, preconnect gets the connection ready before the css asks for it -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+
+  <!-- order matters, later files override earlier ones -->
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/emerald-theme.css">
+  <link rel="stylesheet" href="/css/management.css">
+
+  <!-- defer runs them after the page is parsed, in this order, so auth-api.js loads before management.js -->
+  <script src="/js/auth-api.js" defer></script>
+  <script src="/js/management.js" defer></script>
+</head>
+<body class="app-body management-body" data-management-page="transactions"> <!-- marks this page for management.js -->
+
+  <!-- lets keyboard users jump straight past the sidebar -->
+  <a class="skip-link" href="#management-main">Skip to transactions</a>
+
+  <!-- mobile top bar, brand and the button that opens the sidebar -->
+  <header class="mobile-app-header">
+    <a class="brand app-brand" href="/app.html" aria-label="NVP LEDGER overview">
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+    <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false"
+            aria-controls="app-sidebar" aria-label="Open navigation">
+      <span></span><span></span><span></span> <!-- the three burger lines -->
+    </button>
+  </header>
+
+  <!-- dark overlay behind the open sidebar on mobile, clicking it closes the menu -->
+  <button class="app-scrim" id="app-scrim" type="button" aria-label="Close navigation" hidden></button>
+
+  <!-- sidebar -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Application sidebar" data-open="false">
+    <a class="brand app-brand sidebar-brand" href="/app.html" aria-label="NVP LEDGER overview">
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+
+    <nav class="app-navigation" aria-label="Main navigation">
+      <p class="sidebar-heading">Workspace</p>
+
+      <a class="app-nav-item" href="/app.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Overview</span>
+      </a>
+
+      <!-- current page, is-active styles it and aria-current tells screen readers -->
+      <a class="app-nav-item is-active" href="/transactions.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2"/></svg><span>Transactions</span>
+      </a>
+
+      <a class="app-nav-item" href="/budgets.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M7 14h4"/></svg><span>Budgets</span>
+      </a>
+
+      <a class="app-nav-item" href="/categories.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span>Categories</span>
+      </a>
+
+      <a class="app-nav-item" href="/settings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19 15 1.5 1-1.4 2.3-1.8-.6a7 7 0 0 1-1.4.8l-.3 1.8H13l-.3-1.8a7 7 0 0 1-1.4-.8l-1.8.6L8 16l1.5-1a7 7 0 0 1 0-1.8L8 12l1.4-2.3 1.8.6a7 7 0 0 1 1.4-.8l.3-1.8h2.6l.3 1.8a7 7 0 0 1 1.4.8l1.8-.6L20.4 12 19 13.2a7 7 0 0 1 0 1.8Z"/></svg><span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <!-- name and email start as placeholders, the script fills them in -->
+      <div class="account-summary" aria-label="Signed-in account">
+        <span class="account-avatar" id="account-avatar" aria-hidden="true">·</span>
+        <span class="account-copy">
+          <strong id="account-name">Loading account…</strong>
+          <span id="account-email"></span>
+        </span>
+      </div>
+
+      <button class="signout-button" type="button" data-signout>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M8 12h10"/></svg>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- main content, tabindex lets the skip link move focus here -->
+  <main class="app-main" id="management-main" tabindex="-1">
+    <div class="app-content">
+
+      <!-- page heading and the main add button -->
+      <header class="overview-header management-header">
+        <div class="welcome-copy">
+          <p class="welcome-tagline">YOUR ACTIVITY</p>
+          <h1>Transactions</h1>
+          <p class="welcome-description">Review and organise the money moving through your account.</p>
+        </div>
+        <div class="overview-controls">
+          <button class="add-transaction-button" id="open-record-form" type="button">Add transaction</button>
+        </div>
+      </header>
+
+      <!-- page level message, hidden until there is something to say -->
+      <p class="management-feedback" id="page-feedback" role="status" aria-live="polite" hidden></p>
+
+      <section class="management-section" aria-labelledby="transaction-list-title">
+        <div class="management-section-heading">
+          <div>
+            <h2 id="transaction-list-title">Your transactions</h2>
+            <p>Filter using dates, category and amount.</p>
+          </div>
+        </div>
+
+        <!-- filters, the name attributes match the search parameters the api takes -->
+        <form class="filter-panel" id="transaction-filters">
+          <div class="filter-field">
+            <label for="filter-start">From</label>
+            <input id="filter-start" name="startDate" type="date">
+          </div>
+          <div class="filter-field">
+            <label for="filter-end">To</label>
+            <input id="filter-end" name="endDate" type="date">
+          </div>
+          <div class="filter-field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" name="categoryId">
+              <option value="">All categories</option> <!-- the rest are added by the script -->
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-min">Minimum amount</label>
+            <input id="filter-min" name="minAmount" type="number" min="0" step="0.01" inputmode="decimal">
+          </div>
+          <div class="filter-field">
+            <label for="filter-max">Maximum amount</label>
+            <input id="filter-max" name="maxAmount" type="number" min="0" step="0.01" inputmode="decimal">
+          </div>
+          <div class="filter-actions">
+            <button class="management-button" type="submit">Apply filters</button>
+            <button class="management-button secondary" id="clear-filters" type="button">Clear</button>
+          </div>
+        </form>
+
+        <!-- loading and error states, only one of these shows at a time -->
+        <p class="management-status" id="transactions-status" role="status" aria-live="polite">Loading transactions…</p>
+        <div class="management-error" id="transactions-error" role="alert" hidden>
+          <span id="transactions-error-message"></span>
+          <button class="management-button secondary" id="retry-transactions" type="button">Retry</button>
+        </div>
+
+        <!-- sort dropdown and result count, hidden until there is a list -->
+        <div class="transaction-list-toolbar" id="transaction-list-toolbar" hidden>
+          <label for="transaction-sort">Sort by
+            <select id="transaction-sort">
+              <option value="date-desc">Newest first</option>
+              <option value="date-asc">Oldest first</option>
+              <option value="amount-desc">Amount: high to low</option>
+              <option value="amount-asc">Amount: low to high</option>
+              <option value="category-asc">Category: A to Z</option>
+            </select>
+          </label>
+          <p id="transaction-count" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- results table, the script fills the tbody -->
+        <div class="table-shell" id="transactions-table-shell" hidden>
+          <table class="data-table">
+            <caption class="visually-hidden">Transactions matching the selected filters</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Type</th>
+                <th scope="col">Date</th>
+                <th scope="col">Note</th>
+                <th scope="col" class="number-cell">Amount</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th> <!-- edit and delete buttons, header hidden visually -->
+              </tr>
+            </thead>
+            <tbody id="transactions-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- page buttons -->
+        <nav class="transaction-pagination" id="transaction-pagination" aria-label="Transaction pages" hidden>
+          <button class="management-button secondary" id="transactions-previous" type="button">Previous</button>
+          <span id="transaction-page-label"></span>
+          <button class="management-button secondary" id="transactions-next" type="button">Next</button>
+        </nav>
+
+        <!-- shown when nothing matches or there are no transactions yet -->
+        <div class="management-empty" id="transactions-empty" hidden>
+          <h3>No transactions found</h3>
+          <p>Try adjusting your filters or add a transaction to get started.</p>
+          <button class="management-button" id="empty-add-transaction" type="button">Add transaction</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- add transaction dialog, opened by the two add buttons above -->
+  <dialog class="management-dialog" id="transaction-dialog" aria-labelledby="transaction-dialog-title">
+    <form id="transaction-form" novalidate> <!-- novalidate so the script shows its own messages -->
+      <header class="dialog-header">
+        <div>
+          <h2 id="transaction-dialog-title">Add transaction</h2>
+          <p>Record income or an expense in your ledger.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close transaction form">×</button>
+      </header>
+
+      <div class="dialog-fields">
+        <div class="form-field">
+          <label for="transaction-type">Type</label>
+          <select id="transaction-type" name="type" required>
+            <option value="EXPENSE">Expense</option>
+            <option value="INCOME">Income</option>
+          </select>
+          <small class="field-message" id="transaction-type-error" data-error-for="type"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="transaction-amount">Amount (ZAR)</label>
+          <!-- limits match the DECIMAL(12,2) column, 10 whole digits and 2 decimals -->
+          <input id="transaction-amount" name="amount" type="number" min="0.01"
+                 max="9999999999.99" step="0.01" required inputmode="decimal">
+          <small class="field-message" id="transaction-amount-error" data-error-for="amount"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="transaction-category">Category</label>
+          <!-- starts disabled while the categories load -->
+          <select id="transaction-category" name="categoryId" required disabled>
+            <option value="">Loading categories…</option>
+          </select>
+          <small class="field-message" id="transaction-category-error" data-error-for="categoryId"></small>
+          <button class="management-button secondary category-load-retry" id="retry-transaction-categories"
+                  type="button" hidden>Retry category loading</button>
+        </div>
+
+        <div class="form-field">
+          <label for="transaction-date">Date</label>
+          <input id="transaction-date" name="transactionDate" type="date" required>
+          <small class="field-message" id="transaction-date-error" data-error-for="transactionDate"></small>
+        </div>
+
+        <div class="form-field form-field-wide">
+          <label for="transaction-note">Note <span>(optional)</span></label>
+          <input id="transaction-note" name="note" type="text" maxlength="255"> <!-- same limit as the column -->
+          <small class="field-message" id="transaction-note-error"

@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- register page, split layout with a brand story on one side and the sign up form on the other -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F1">
+  <meta name="description" content="Create your NVP LEDGER account and begin building a clearer financial picture.">
+  <title>Create an account — NVP LEDGER</title>
+
+  <!-- google fonts, preconnect gets the connection ready before the css asks for it -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+
+  <!-- order matters, later files override earlier ones, auth.css is shared with the login page -->
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="stylesheet" href="/css/emerald-theme.css">
+
+  <!-- defer runs them after the page is parsed, in this order, so auth-api.js loads before auth-pages.js -->
+  <script src="/js/auth-api.js" defer></script>
+  <script src="/js/auth-pages.js" defer></script>
+</head>
+<body class="auth-body">
+
+  <!-- lets keyboard users jump straight to the form -->
+  <a class="skip-link" href="#main-content">Skip to registration</a>
+
+  <main class="auth-page" id="main-content">
+    <div class="auth-shell auth-shell-register">
+
+      <!-- left side, brand and tagline -->
+      <section class="auth-story" aria-labelledby="story-title">
+        <a class="brand auth-brand" href="/" aria-label="NVP LEDGER home">
+          <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+          <span>NVP <strong>LEDGER</strong></span>
+        </a>
+
+        <div class="story-copy">
+          <p class="auth-eyebrow">Know your money. Own your decisions.</p>
+          <h1 id="story-title">Make space<br><em>for clarity.</em></h1>
+          <p>A thoughtful financial picture begins with the details that matter to you.</p>
+        </div>
+
+        <!-- decorative only, hidden from screen readers -->
+        <div class="auth-art" aria-hidden="true">
+          <span class="auth-art-glow"></span>
+          <img src="/assets/pearl-sculpture.svg" width="520" height="520" alt="">
+        </div>
+
+        <a class="auth-home-link" href="/">Back to NVP LEDGER</a>
+      </section>
+
+      <!-- right side, the form -->
+      <section class="auth-panel" aria-labelledby="form-title">
+        <div class="auth-card">
+          <p class="auth-card-kicker">A personal view of your money</p>
+          <h2 id="form-title">Create your account.</h2>
+          <p class="auth-intro">Start with the essentials. You can shape your financial space as you go.</p>
+
+          <!-- server messages show here, hidden until the script needs it -->
+          <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
+
+          <!-- novalidate so the script shows its own messages, data-auth-form picks the behaviour in auth-pages.js -->
+          <form id="register-form" data-auth-form="register" novalidate>
+
+            <div class="auth-field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="100" required aria-describedby="fullName-error"> <!-- 100 matches the FullName column -->
+              <small class="field-error" id="fullName-error" hidden></small>
+            </div>
+
+            <div class="auth-field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="150" required aria-describedby="email-error"> <!-- 150 matches the Email column -->
+              <small class="field-error" id="email-error" hidden></small>
+            </div>
+
+            <div class="auth-field">
+              <label for="password">Password</label>
+              <!-- 8 to 72 matches the backend rule, bcrypt only reads the first 72 bytes -->
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="password-help password-error">
+              <small class="field-help" id="password-help">Use 8 to 72 characters.</small>
+              <small class="field-error" id="password-error" hidden></small>
+            </div>
+
+            <div class="auth-field">
+              <label for="confirmPassword">Confirm password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="confirmPassword-error"> <!-- only checked in the browser, the api has no such field -->
+              <small class="field-error" id="confirmPassword-error" hidden></small>
+            </div>
+
+            <button class="button auth-submit" type="submit">Create account</button>
+          </form>
+
+          <p class="auth-switch">Already have an account? <a href="/login.html">Log in</a></p>
+          <p class="auth-legal-note">Creating your account won’t sign you in. After registration, continue from the sign-in screen.</p> <!-- the api returns 201 without starting a session -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>
