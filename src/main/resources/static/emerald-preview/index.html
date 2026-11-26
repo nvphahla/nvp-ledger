@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F1">
+  <meta name="description" content="An isolated Deep Emerald dashboard concept for NVP LEDGER.">
+  <title>Overview — NVP LEDGER Deep Emerald Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/emerald-preview/preview.css">
+  <script src="/js/auth-api.js" defer></script>
+  <script src="/emerald-preview/preview.js" defer></script>
+</head>
+<body class="emerald-body">
+  <a class="ep-skip-link" href="#ep-main">Skip to dashboard</a>
+
+  <header class="ep-mobile-header">
+    <a class="ep-brand" href="/emerald-preview/" aria-label="NVP LEDGER Deep Emerald Preview">
+      <img src="/assets/brand-mark.svg" alt="" width="36" height="36">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+    <button class="ep-menu-toggle" id="ep-menu-toggle" type="button" aria-expanded="false" aria-controls="ep-sidebar" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <button class="ep-scrim" id="ep-scrim" type="button" aria-label="Close navigation" hidden></button>
+
+  <aside class="ep-sidebar" id="ep-sidebar" aria-label="Application sidebar" data-open="false">
+    <a class="ep-brand" href="/emerald-preview/" aria-label="NVP LEDGER overview">
+      <img src="/assets/brand-mark.svg" alt="" width="40" height="40">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+
+    <nav class="ep-navigation" aria-label="Main navigation">
+      <a class="ep-nav-link is-active" href="/emerald-preview/" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg><span>Overview</span>
+      </a>
+      <button class="ep-nav-link ep-nav-disabled" type="button" disabled aria-label="Transactions, preview only">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2"/></svg><span>Transactions</span>
+      </button>
+      <button class="ep-nav-link ep-nav-disabled" type="button" disabled aria-label="Budgets, preview only">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14"/><path d="M3.5 9h17M7 14h4"/></svg><span>Budgets</span>
+      </button>
+      <button class="ep-nav-link ep-nav-disabled" type="button" disabled aria-label="Categories, preview only">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span>Categories</span>
+      </button>
+      <button class="ep-nav-link ep-nav-disabled" type="button" disabled aria-label="Settings, preview only">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.3 15 .2.1 1.2 1-1.3 2.2-1.6-.6a7.8 7.8 0 0 1-1.5.9l-.3 1.7h-2.6l-.3-1.7a7.8 7.8 0 0 1-1.5-.9l-1.6.6-1.3-2.2 1.3-1a7.7 7.7 0 0 1 0-1.8l-1.3-1 1.3-2.2 1.6.6a7.8 7.8 0 0 1 1.5-.9l.3-1.7h2.6l.3 1.7a7.8 7.8 0 0 1 1.5.9l1.6-.6 1.3 2.2-1.3 1a7.7 7.7 0 0 1 0 1.7Z"/></svg><span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="ep-sidebar-bottom">
+      <div class="ep-account" aria-label="Signed-in account">
+        <span class="ep-avatar" id="ep-avatar" aria-hidden="true">·</span>
+        <span class="ep-account-copy"><strong id="ep-user-name">Loading account…</strong><span id="ep-user-email"></span></span>
+      </div>
+      <button class="ep-signout" id="ep-signout" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M8 12h10"/></svg><span>Sign out</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="ep-main" id="ep-main" tabindex="-1">
+    <div class="ep-content">
+      <header class="ep-page-header" id="ep-overview">
+        <div class="ep-welcome">
+          <p class="ep-kicker">NVP LEDGER</p>
+          <h1>Welcome back, <span id="ep-welcome-name">…</span></h1>
+          <p>A clear view of where you are, and what comes next.</p>
+        </div>
+        <div class="ep-header-actions">
+          <div class="ep-period" aria-label="Selected financial month">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>
+            <span id="ep-period-label">Current month</span>
+          </div>
+          <button class="ep-add-button" type="button" disabled aria-disabled="true" title="Transaction entry is not included in this visual preview">Add transaction</button>
+        </div>
+      </header>
+
+      <div class="ep-page-message" id="ep-page-message" role="status" aria-live="polite">Loading your financial overview…</div>
+      <div class="ep-page-error" id="ep-page-error" role="alert" aria-live="assertive" hidden>
+        <span id="ep-page-error-text"></span><button id="ep-retry" type="button">Retry</button>
+      </div>
+      <p class="ep-success" id="ep-success" role="status" aria-live="polite" hidden></p>
+
+      <section class="ep-summary-grid" id="ep-summary" aria-label="Monthly financial summary" hidden>
+        <article class="ep-summary-card">
+          <div class="ep-summary-heading"><span>Total income</span><span class="ep-summary-indicator ep-indicator-income" aria-hidden="true">↗</span></div>
+          <p class="ep-summary-value ep-positive" id="ep-income-total">—</p>
+          <p class="ep-summary-footnote">Money received this month</p>
+        </article>
+        <article class="ep-summary-card">
+          <div class="ep-summary-heading"><span>Total expenses</span><span class="ep-summary-indicator ep-indicator-expense" aria-hidden="true">↘</span></div>
+          <p class="ep-summary-value ep-negative" id="ep-expense-total">—</p>
+          <p class="ep-summary-footnote">Money spent this month</p>
+        </article>
+        <article class="ep-summary-card">
+          <div class="ep-summary-heading"><span>Net cash flow</span><span class="ep-summary-indicator ep-indicator-neutral" aria-hidden="true">↗</span></div>
+          <p class="ep-summary-value" id="ep-net-cash-flow">—</p>
+          <p class="ep-summary-footnote">Income less expenses</p>
+        </article>
+        <article class="ep-summary-card ep-budget-total-card">
+          <div class="ep-summary-heading"><span>Budget remaining</span><span class="ep-summary-indicator ep-indicator-neutral" aria-hidden="true">◌</span></div>
+          <p class="ep-summary-value" id="ep-budget-remaining">—</p>
+          <p class="ep-summary-footnote">Limits less spending · not a bank balance</p>
+        </article>
+      </section>
+
+      <div class="ep-dashboard-grid">
+        <section class="ep-panel ep-chart-panel" aria-labelledby="ep-chart-title">
+          <header class="ep-panel-header ep-chart-header">
+            <div><h2 id="ep-chart-title">Income and expenses</h2><p id="ep-chart-subtitle">Activity across the selected month</p></div>
+            <div class="ep-chart-controls" role="group" aria-label="Chart time period">
+              <button type="button" class="is-active" data-ep-chart-view="MONTHLY" aria-pressed="true" disabled>Monthly</button>
+              <button type="button" data-ep-chart-view="WEEKLY" aria-pressed="false" disabled>Weekly</button>
+              <button type="button" data-ep-chart-view="YEARLY" aria-pressed="false" disabled>Yearly</button>
+            </div>
+          </header>
+          <div class="ep-chart-status" id="ep-chart-status" role="status" aria-live="polite" hidden></div>
+          <div class="ep-chart-error" id="ep-chart-error" role="alert" hidden><span id="ep-chart-error-text"></span><button id="ep-chart-retry" type="button">Retry chart</button></div>
+          <div class="ep-legend" aria-label="Chart legend"><span><i class="ep-legend-line ep-income-line" aria-hidden="true"></i>Income</span><span><i class="ep-legend-line ep-expense-line" aria-hidden="true"></i>Expenses</span></div>
+          <div class="ep-chart-empty" id="ep-chart-empty" hidden>No income or expenses in this period. Zero-value dates are shown.</div>
+          <div class="ep-chart-wrap" id="ep-chart-wrap" hidden>
+            <svg class="ep-chart" id="ep-chart" viewBox="0 0 860 330" role="img" aria-labelledby="ep-chart-svg-title ep-chart-svg-desc" preserveAspectRatio="xMidYMid meet">
+              <title id="ep-chart-svg-title">Income and expenses over time</title>
+              <desc id="ep-chart-svg-desc">Chart data is loading.</desc>
+              <g id="ep-chart-grid" aria-hidden="true"></g>
+              <g id="ep-chart-labels" aria-hidden="true"></g>
+              <g id="ep-chart-lines"></g>
+            </svg>
+          </div>
+        </section>
+
+        <section class="ep-panel ep-budget-panel" aria-labelledby="ep-budgets-title">
+          <header class="ep-panel-header"><div><h2 id="ep-budgets-title">Budget overview</h2><p id="ep-budget-period">Monthly spending against your limits</p></div></header>
+          <div class="ep-budget-list" id="ep-budget-list" hidden></div>
+          <div class="ep-panel-status" id="ep-budget-status" role="status" aria-live="polite">Loading budgets…</div>
+          <div class="ep-empty-state" id="ep-budget-empty" hidden><span class="ep-empty-mark" aria-hidden="true">○</span><h3>No budgets for this month</h3><p>Your monthly category limits will appear here.</p></div>
+        </section>
+
+        <section class="ep-panel ep-transactions-panel" aria-labelledby="ep-transactions-title">
+          <header class="ep-panel-header"><div><h2 id="ep-transactions-title">Recent transactions</h2><p>Your latest account activity</p></div></header>
+          <div class="ep-transaction-list" id="ep-transactions" hidden></div>
+          <div class="ep-panel-status" id="ep-transactions-status" role="status" aria-live="polite">Loading transactions…</div>
+          <div class="ep-empty-state ep-empty-compact" id="ep-transactions-empty" hidden><h3>No transactions yet</h3><p>When activity is recorded, it will appear here.</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
