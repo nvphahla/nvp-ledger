@@ -17,14 +17,24 @@ BEGIN TRY
         ALTER TABLE dbo.Users ADD DateFormat VARCHAR(20) NOT NULL
             CONSTRAINT DF_Users_DateFormat DEFAULT ('DD MMM YYYY') WITH VALUES;
 
-    IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = 'CK_Users_DateFormat')
+    IF NOT EXISTS (
+        SELECT 1
+        FROM sys.check_constraints
+        WHERE name = 'CK_Users_DateFormat'
+          AND parent_object_id = OBJECT_ID('dbo.Users', 'U')
+    )
         EXEC sys.sp_executesql N'ALTER TABLE dbo.Users ADD CONSTRAINT CK_Users_DateFormat
             CHECK (DateFormat IN (''DD MMM YYYY'', ''DD/MM/YYYY'', ''YYYY-MM-DD''));';
 
     IF COL_LENGTH('dbo.Budgets', 'LastAlertStatus') IS NULL
         ALTER TABLE dbo.Budgets ADD LastAlertStatus VARCHAR(20) NOT NULL
             CONSTRAINT DF_Budgets_LastAlertStatus DEFAULT ('NORMAL') WITH VALUES;
-    IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = 'CK_Budgets_LastAlertStatus')
+    IF NOT EXISTS (
+        SELECT 1
+        FROM sys.check_constraints
+        WHERE name = 'CK_Budgets_LastAlertStatus'
+          AND parent_object_id = OBJECT_ID('dbo.Budgets', 'U')
+    )
         EXEC sys.sp_executesql N'ALTER TABLE dbo.Budgets ADD CONSTRAINT CK_Budgets_LastAlertStatus
             CHECK (LastAlertStatus IN (''NORMAL'', ''WARNING'', ''EXCEEDED''));';
 
