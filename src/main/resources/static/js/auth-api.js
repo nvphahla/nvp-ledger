@@ -24,8 +24,11 @@
         ? await response.json().catch(() => null)
         : await response.text().catch(() => "");
 
-    const redirectedToLogin = response.redirected
-      && new URL(response.url, window.location.href).pathname.endsWith("/login.html");
+    const redirectedLoginUrl = response.redirected
+      ? new URL(response.url, window.location.href)
+      : null;
+    const redirectedToLogin = redirectedLoginUrl?.origin === window.location.origin
+      && redirectedLoginUrl.pathname.endsWith("/login.html");
 
     // Only protected requests redirect on an expired session; login 401 means bad credentials
     if (redirectOnSessionExpiry && (response.status === 401 || redirectedToLogin)) {
@@ -33,7 +36,16 @@
       error.status = 401;
       error.code = "SESSION_EXPIRED";
       error.details = body;
-      window.location.replace("/login.html");
+      if (redirectedToLogin) {
+        // Preserve the server's reason so the login page can explain why the session ended
+        if (!redirectedLoginUrl.searchParams.has("passwordChanged")
+            && !redirectedLoginUrl.searchParams.has("sessionExpired")) {
+          redirectedLoginUrl.searchParams.set("sessionExpired", "1");
+        }
+        window.location.replace(`${redirectedLoginUrl.pathname}${redirectedLoginUrl.search}`);
+      } else {
+        window.location.replace("/login.html?sessionExpired=1");
+      }
       throw error;
     }
 
@@ -140,6 +152,17 @@
     return parseResponse(response, { redirectOnSessionExpiry: true });
   }
 
+  // A lightweight role check for showing admin-only navigation without fetching account data
+  async function canAccessAdmin() {
+    try {
+      await request("/api/admin/users", { method: "HEAD" });
+      return true;
+    } catch (error) {
+      if (error.status === 403) return false;
+      throw error;
+    }
+  }
+
   // Registration sends the existing registration fields as JSON
   async function register(details) {
     return postWithCsrf("/api/auth/register", {
@@ -193,6 +216,7 @@
   window.NvpAuthApi = Object.freeze({
     refreshCsrf,
     request,
+    canAccessAdmin,
     register,
     login,
     logout

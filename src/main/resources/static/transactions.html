@@ -73,6 +73,9 @@
       <a class="app-nav-item" href="/settings.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19 15 1.5 1-1.4 2.3-1.8-.6a7 7 0 0 1-1.4.8l-.3 1.8H13l-.3-1.8a7 7 0 0 1-1.4-.8l-1.8.6L8 16l1.5-1a7 7 0 0 1 0-1.8L8 12l1.4-2.3 1.8.6a7 7 0 0 1 1.4-.8l.3-1.8h2.6l.3 1.8a7 7 0 0 1 1.4.8l1.8-.6L20.4 12 19 13.2a7 7 0 0 1 0 1.8Z"/></svg><span>Settings</span>
       </a>
+      <a class="app-nav-item admin-nav-item" id="admin-nav" href="/admin.html" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19M16 5.5a3 3 0 0 1 0 5.8M17 13.2a4.4 4.4 0 0 1 3.5 4.3V19"/></svg><span>Admin management</span>
+      </a>
     </nav>
 
     <div class="sidebar-bottom">
@@ -254,4 +257,18 @@
         <div class="form-field form-field-wide">
           <label for="transaction-note">Note <span>(optional)</span></label>
           <input id="transaction-note" name="note" type="text" maxlength="255"> <!-- same limit as the column -->
-          <small class="field-message" id="transaction-note-error"
+          <small class="field-message" id="transaction-note-error" data-error-for="note"></small>
+        </div>
+      </div>
+
+      <!-- Validation and API messages stay in the dialog until the user can correct the issue -->
+      <p class="dialog-feedback" role="alert" aria-live="assertive" hidden></p>
+
+      <footer class="dialog-actions">
+        <button class="management-button secondary" type="button" data-close-dialog>Cancel</button>
+        <button class="management-button" id="save-transaction" type="submit">Save transaction</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

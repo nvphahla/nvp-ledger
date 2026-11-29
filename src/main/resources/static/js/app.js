@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---- elements ----
   const sidebar = document.getElementById("app-sidebar");
+  const adminNav = document.getElementById("admin-nav");
   const mobileHeader = document.querySelector(".mobile-app-header");
   const mainContent = document.getElementById("app-main");
   const menuButton = document.getElementById("sidebar-toggle");
@@ -12,7 +13,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const accountEmail = document.getElementById("account-email");
   const avatar = document.getElementById("account-avatar");
   const welcomeName = document.getElementById("welcome-name");
-  const periodInput = document.getElementById("period-select"); // month picker
+  const periodControl = document.getElementById("period-control");
+  const periodToggle = document.getElementById("period-select"); // opens the month and year popover
+  const periodLabel = document.getElementById("period-label");
+  const periodPopover = document.getElementById("period-popover");
+  const periodYearLabel = document.getElementById("period-picker-year");
+  const previousYearButton = document.getElementById("period-previous-year");
+  const nextYearButton = document.getElementById("period-next-year");
+  const periodMonthButtons = [...document.querySelectorAll("[data-period-month]")];
   const summaryPeriod = document.getElementById("summary-period");
   const summaryStatus = document.getElementById("summary-status");
   const summaryGrid = document.getElementById("summary-grid");
@@ -68,11 +76,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const feedback = document.getElementById("app-feedback");
   const retryButton = document.getElementById("identity-retry");
   const signoutButton = document.querySelector("[data-signout]");
-  const mobileViewport = window.matchMedia("(max-width: 760px)"); // same breakpoint as the css
+  const mobileViewport = window.matchMedia("(max-width: 767px)"); // same breakpoint as the css
+
+  // Reveal the admin link only after the backend confirms this session's role
+  window.NvpAuthApi.canAccessAdmin().then((allowed) => {
+    if (adminNav) adminNav.hidden = !allowed;
+  }).catch(() => { if (adminNav) adminNav.hidden = true; });
 
   // ---- state ----
   const pendingDashboardRequests = new Map(); // query string to running request, so identical requests share one call
   let selectedPeriodData = null; // { month, year } of the dashboard that is on screen
+  let pickerYear = new Date().getFullYear();
   let selectedChartView = "MONTHLY";
   let preferredDateFormat = "DD MMM YYYY"; // replaced by the saved preference once it loads
   let chartRequestSequence = 0; // these sequence counters let a slow older response be ignored
@@ -152,6 +166,9 @@ document.addEventListener("DOMContentLoaded", () => {
       trapModalFocus(event);
     } else if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
       closeMenu({ restoreFocus: true });
+    } else if (event.key === "Escape" && !periodPopover.hidden) {
+      event.preventDefault();
+      closePeriodPicker({ restoreFocus: true });
     }
   });
   mobileViewport.addEventListener("change", syncNavigation);
@@ -457,6 +474,60 @@ document.addEventListener("DOMContentLoaded", () => {
   function formatPeriod(month, year) {
     return new Intl.DateTimeFormat("en-ZA", { month: "long", year: "numeric", timeZone: "UTC" })
       .format(new Date(Date.UTC(year, month - 1, 1)));
+  }
+
+  // Keep the trigger and month states in sync with the dashboard period
+  function renderPeriodPicker() {
+    const now = new Date();
+    const currentMonth = now.getMonth() + 1;
+    const currentYear = now.getFullYear();
+    const displayedPeriod = selectedPeriodData || { month: currentMonth, year: currentYear };
+    periodLabel.textContent = formatPeriod(displayedPeriod.month, displayedPeriod.year);
+    periodToggle.setAttribute("aria-label", `Choose financial summary month, ${periodLabel.textContent}`);
+    periodYearLabel.textContent = String(pickerYear);
+    previousYearButton.disabled = periodToggle.disabled || pickerYear <= 1;
+    nextYearButton.disabled = periodToggle.disabled || pickerYear >= 9999;
+
+    periodMonthButtons.forEach((button) => {
+      const month = Number(button.dataset.periodMonth);
+      const selected = selectedPeriodData?.year === pickerYear && selectedPeriodData.month === month;
+      const current = currentYear === pickerYear && currentMonth === month;
+      button.classList.toggle("is-selected", selected);
+      button.classList.toggle("is-current", current);
+      button.setAttribute("aria-pressed", String(selected));
+      if (current) button.setAttribute("aria-current", "date");
+      else button.removeAttribute("aria-current");
+      button.disabled = periodToggle.disabled;
+    });
+  }
+
+  function closePeriodPicker({ restoreFocus = false } = {}) {
+    periodPopover.hidden = true;
+    periodToggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) periodToggle.focus();
+  }
+
+  function openPeriodPicker() {
+    if (periodToggle.disabled) return;
+    pickerYear = selectedPeriodData?.year ?? new Date().getFullYear();
+    renderPeriodPicker();
+    periodPopover.hidden = false;
+    periodToggle.setAttribute("aria-expanded", "true");
+    const selectedButton = periodMonthButtons.find((button) => button.getAttribute("aria-pressed") === "true");
+    (selectedButton || periodMonthButtons[0]).focus();
+  }
+
+  // Reuse the dashboard request path so the summary and dependent sections stay aligned
+  async function choosePeriod(month, year) {
+    closePeriodPicker({ restoreFocus: true });
+    if (selectedPeriodData?.month === month && selectedPeriodData?.year === year) return;
+
+    const previousPeriod = selectedPeriodData;
+    const loaded = await loadDashboard({
+      preserveChartView: true,
+      targetPeriod: { month, year }
+    });
+    if (!loaded && selectedPeriodData === previousPeriod) renderPeriodPicker();
   }
 
   // creates an svg element with its attributes, optional text content
@@ -883,7 +954,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const periodText = formatPeriod(month, year);
-    periodInput.value = `${year}-${String(month).padStart(2, "0")}`;
+    renderPeriodPicker();
     summaryPeriod.textContent = `${periodText} at a glance.`;
     setMetric(metricElements.incomeTotal, summary.incomeTotal, "positive");
     setMetric(metricElements.expenseTotal, summary.expenseTotal, "neutral");
@@ -904,7 +975,8 @@ document.addEventListener("DOMContentLoaded", () => {
     setChartLoading();
     chartRequestSequence += 1; // cancels any chart request still running
     chartButtons.forEach((button) => { button.disabled = true; });
-    periodInput.disabled = true;
+    periodToggle.disabled = true;
+    renderPeriodPicker();
     retryButton.hidden = true;
     retryButton.disabled = true;
     try {
@@ -933,6 +1005,8 @@ document.addEventListener("DOMContentLoaded", () => {
         month: Number(dashboard.selectedMonth.month),
         year: Number(dashboard.selectedMonth.year)
       };
+      pickerYear = selectedPeriodData.year;
+      renderPeriodPicker();
       renderDashboard(dashboard);
       renderBudgets(dashboard.budgets);
       selectedChartView = preserveChartView && ["MONTHLY", "WEEKLY", "YEARLY"].includes(selectedChartView)
@@ -972,23 +1046,34 @@ document.addEventListener("DOMContentLoaded", () => {
     } finally {
       if (sequence === dashboardLoadSequence) {
         retryButton.disabled = false;
-        periodInput.disabled = false;
+        periodToggle.disabled = false;
+        renderPeriodPicker();
       }
     }
   }
 
   // ---- wiring ----
 
-  // a new month reloads the dashboard, and if that fails the picker goes back to the month on screen
-  periodInput.addEventListener("change", () => {
-    const match = /^(\d{4})-(\d{2})$/.exec(periodInput.value);
-    if (!match) return;
-    const previousPeriod = selectedPeriodData;
-    const requestedPeriod = { year: Number(match[1]), month: Number(match[2]) };
-    loadDashboard({ preserveChartView: true, targetPeriod: requestedPeriod }).then((loaded) => {
-      if (!loaded && selectedPeriodData === previousPeriod && previousPeriod) {
-        periodInput.value = `${previousPeriod.year}-${String(previousPeriod.month).padStart(2, "0")}`;
-      }
+  // Month and year controls keep their selected state when a dashboard request fails
+  periodToggle.addEventListener("click", () => {
+    if (periodPopover.hidden) openPeriodPicker();
+    else closePeriodPicker();
+  });
+  previousYearButton.addEventListener("click", () => {
+    if (pickerYear > 1) { pickerYear -= 1; renderPeriodPicker(); }
+  });
+  nextYearButton.addEventListener("click", () => {
+    if (pickerYear < 9999) { pickerYear += 1; renderPeriodPicker(); }
+  });
+  periodMonthButtons.forEach((button) => {
+    button.addEventListener("click", () => choosePeriod(Number(button.dataset.periodMonth), pickerYear));
+  });
+  document.addEventListener("click", (event) => {
+    if (!periodPopover.hidden && !periodControl.contains(event.target)) closePeriodPicker();
+  });
+  periodControl.addEventListener("focusout", () => {
+    window.requestAnimationFrame(() => {
+      if (!periodPopover.hidden && !periodControl.contains(document.activeElement)) closePeriodPicker();
     });
   });
   retryButton.addEventListener("click", () => loadDashboard({

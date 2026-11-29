@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---- shared elements and state ----
   const page = document.body.dataset.managementPage; // transactions, categories, budgets or settings
   const sidebar = document.getElementById("app-sidebar");
+  const adminNav = document.getElementById("admin-nav");
   const main = document.getElementById("management-main");
   const mobileHeader = document.querySelector(".mobile-app-header");
   const menuButton = document.getElementById("sidebar-toggle");
@@ -14,7 +15,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const email = document.getElementById("account-email");
   const avatar = document.getElementById("account-avatar");
   const signout = document.querySelector("[data-signout]");
-  const mobileViewport = window.matchMedia("(max-width: 760px)"); // same breakpoint as the css
+  const mobileViewport = window.matchMedia("(max-width: 767px)"); // same breakpoint as the css
+
+  // Reveal the admin link only after the backend confirms this session's role
+  window.NvpAuthApi.canAccessAdmin().then((allowed) => {
+    if (adminNav) adminNav.hidden = !allowed;
+  }).catch(() => { if (adminNav) adminNav.hidden = true; });
   const money = new Intl.NumberFormat("en-ZA", {
     style: "currency",
     currency: "ZAR",
@@ -307,6 +313,30 @@ document.addEventListener("DOMContentLoaded", () => {
     const submitButtons = [profileForm, passwordForm, notificationForm, displayForm]
       .map((form) => form.querySelector("button[type='submit']")); // 0 profile, 1 password, 2 notifications, 3 display
     const retrySettings = document.getElementById("settings-retry");
+    const passwordVisibilityButtons = [...passwordForm.querySelectorAll("[data-password-toggle]")];
+
+    // Each eye button controls only its own field and never reads or stores the password value
+    function setPasswordVisibility(button, input, visible) {
+      input.type = visible ? "text" : "password";
+      button.setAttribute("aria-pressed", String(visible));
+      button.setAttribute("aria-label", `${visible ? "Hide" : "Show"} ${button.dataset.passwordLabel}`);
+      button.querySelector("[data-eye-visible]").hidden = visible;
+      button.querySelector("[data-eye-hidden]").hidden = !visible;
+    }
+
+    passwordVisibilityButtons.forEach((button) => {
+      const input = document.getElementById(button.dataset.passwordToggle);
+      button.addEventListener("click", () => setPasswordVisibility(button, input, input.type === "password"));
+    });
+
+    // Successful form reset also returns every password field to its hidden state
+    passwordForm.addEventListener("reset", () => {
+      passwordVisibilityButtons.forEach((button) => {
+        const input = document.getElementById(button.dataset.passwordToggle);
+        setPasswordVisibility(button, input, false);
+      });
+    });
+
     submitButtons.forEach((button) => { button.disabled = true; }); // stay off until the settings have loaded
     retrySettings.addEventListener("click", () => window.location.reload());
     let loadedPreferences = { budgetAlertsEnabled: true, transactionAlertsEnabled: true, dateFormat: "DD MMM YYYY" };
@@ -398,8 +428,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const currentPassword = passwordForm.elements.currentPassword.value;
       const newPassword = passwordForm.elements.newPassword.value;
       const confirmPassword = passwordForm.elements.confirmPassword.value;
-      if (newPassword.length < 8 || newPassword.length > 72) {
-        feedbackFor(passwordFeedback, "New password must contain 8 to 72 characters.", "error");
+      if (newPassword.length < 8 || newPassword.length > 72
+          || new TextEncoder().encode(newPassword).length > 72) {
+        feedbackFor(passwordFeedback, "New password must contain 8 to 72 characters and no more than 72 UTF-8 bytes.", "error");
         return;
       }
       if (newPassword !== confirmPassword) {
@@ -413,8 +444,11 @@ document.addEventListener("DOMContentLoaded", () => {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ currentPassword, newPassword })
         }),
-        "Password updated. Your current session remains active.").then(({ ok }) => {
-          if (ok) passwordForm.reset(); // clears the three password boxes
+        "Password updated. Please sign in again with your new password.").then(({ ok }) => {
+          if (ok) {
+            passwordForm.reset(); // clear the password fields before leaving the page
+            window.location.replace("/login.html?passwordChanged=1");
+          }
         });
     });
 

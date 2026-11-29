@@ -124,7 +124,7 @@
 }
 
 /* Mobile layout: stack grouped content and turn table rows into cards */
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .management-header { min-height: 0; align-items: flex-start; }
   .management-header .overview-controls { width: 100%; }
   .category-groups { grid-template-columns: 1fr; gap: 0; }
@@ -147,6 +147,7 @@
 
 /* Narrow phones: use one column and allow action buttons to wrap naturally */
 @media (max-width: 440px) {
+  .dialog-fields { grid-template-columns: minmax(0, 1fr); }
   .filter-panel { grid-template-columns: minmax(0, 1fr); }
   .filter-actions { grid-column: auto; }
   .management-error { align-items: flex-start; flex-direction: column; }

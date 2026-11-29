@@ -74,6 +74,9 @@
       <a class="app-nav-item is-active" href="/settings.html" aria-current="page">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.3 1-1.3 2.2-1.6-.6a7.8 7.8 0 0 1-1.5.9l-.3 1.7h-2.6l-.3-1.7a7.8 7.8 0 0 1-1.5-.9l-1.6.6-1.3-2.2 1.3-1a7.7 7.7 0 0 1 0-1.8l-1.3-1 1.3-2.2 1.6.6a7.8 7.8 0 0 1 1.5-.9l.3-1.7h2.6l.3 1.7a7.8 7.8 0 0 1 1.5.9l1.6-.6 1.3 2.2-1.3 1a7.7 7.7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)"/></svg><span>Settings</span> <!-- transform nudges and scales this gear to match the other icons -->
       </a>
+      <a class="app-nav-item admin-nav-item" id="admin-nav" href="/admin.html" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19M16 5.5a3 3 0 0 1 0 5.8M17 13.2a4.4 4.4 0 0 1 3.5 4.3V19"/></svg><span>Admin management</span>
+      </a>
     </nav>
 
     <div class="sidebar-bottom">
@@ -153,17 +156,35 @@
             <form id="password-settings-form" class="settings-form" novalidate>
               <div class="form-field">
                 <label for="current-password">Current password</label>
-                <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+                <div class="password-input-wrap">
+                  <input class="password-input" id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+                  <button class="password-visibility-toggle" type="button" data-password-toggle="current-password" data-password-label="current password" aria-label="Show current password" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-visible><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-hidden hidden><path d="M3 3 21 21M10.6 6.2A10.9 10.9 0 0 1 12 6c6.3 0 9.5 6 9.5 6a15.6 15.6 0 0 1-3 3.6M6.2 6.2C3.8 7.7 2.5 12 2.5 12s3.2 6 9.5 6c1.4 0 2.6-.3 3.7-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                  </button>
+                </div>
               </div>
               <div class="form-field">
                 <label for="new-password">New password</label>
                 <!-- 8 to 72 matches the registration rule, bcrypt only reads the first 72 bytes -->
-                <input id="new-password" name="newPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                <div class="password-input-wrap">
+                  <input class="password-input" id="new-password" name="newPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                  <button class="password-visibility-toggle" type="button" data-password-toggle="new-password" data-password-label="new password" aria-label="Show new password" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-visible><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-hidden hidden><path d="M3 3 21 21M10.6 6.2A10.9 10.9 0 0 1 12 6c6.3 0 9.5 6 9.5 6a15.6 15.6 0 0 1-3 3.6M6.2 6.2C3.8 7.7 2.5 12 2.5 12s3.2 6 9.5 6c1.4 0 2.6-.3 3.7-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                  </button>
+                </div>
                 <small>Use 8 to 72 characters.</small>
               </div>
               <div class="form-field">
                 <label for="confirm-password">Confirm new password</label>
-                <input id="confirm-password" name="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                <div class="password-input-wrap">
+                  <input class="password-input" id="confirm-password" name="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                  <button class="password-visibility-toggle" type="button" data-password-toggle="confirm-password" data-password-label="confirmation password" aria-label="Show confirmation password" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-visible><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-hidden hidden><path d="M3 3 21 21M10.6 6.2A10.9 10.9 0 0 1 12 6c6.3 0 9.5 6 9.5 6a15.6 15.6 0 0 1-3 3.6M6.2 6.2C3.8 7.7 2.5 12 2.5 12s3.2 6 9.5 6c1.4 0 2.6-.3 3.7-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                  </button>
+                </div>
               </div>
               <p class="settings-form-feedback" id="password-feedback" role="status" aria-live="polite" hidden></p>
               <button class="management-button" type="submit">Update password</button>

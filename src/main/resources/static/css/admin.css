@@ -1,0 +1,103 @@
+/* Account directory styling layered over the shared Deep Emerald application shell */
+.admin-content { max-width: 1120px; } /* stops the page stretching too wide on big screens */
+
+/* page title area, flex puts the heading on the left and the retry button on the right */
+.admin-page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--hairline); } /* hairline is a colour variable from the theme css */
+.admin-kicker { margin: 0 0 8px; color: var(--emerald); font-size: 9px; font-weight: 700; letter-spacing: .12em; } /* small NVP LEDGER label above the title */
+.admin-page-header h1 { margin: 0; color: var(--forest); font: 700 clamp(26px, 3vw, 36px)/1.2 var(--heading); letter-spacing: -.05em; } /* clamp lets the size grow with the screen between 26px and 36px */
+.admin-page-header > div > p:last-child { margin: 9px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.6; } /* the description under the h1, > only picks direct children */
+
+/* retry button, only visible when loading fails */
+.admin-retry { min-height: 40px; padding: 0 15px; border: 1px solid var(--emerald); background: var(--emerald); color: #fff; font: 600 11px var(--body); cursor: pointer; }
+.admin-retry:hover { background: var(--forest); } /* darkens on hover */
+/* display grid would override the hidden attribute, so this puts display none back */
+.admin-retry[hidden], .admin-stat-grid[hidden] { display: none; }
+
+/* the three total cards across the top */
+.admin-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-top: 28px; } /* three equal columns, minmax 0 stops long content breaking the grid */
+.admin-stat { display: grid; min-height: 104px; align-content: center; gap: 9px; padding: 18px 21px; border: 1px solid var(--hairline); border-radius: 12px; background: #fff; box-shadow: 0 10px 28px rgba(24, 53, 44, .045); } /* white card with a very soft shadow */
+.admin-stat span { color: var(--quiet); font-size: 10px; font-weight: 550; } /* the label like Registered accounts */
+.admin-stat strong { color: var(--forest); font: 700 26px/1 var(--heading); font-variant-numeric: tabular-nums; } /* tabular-nums makes every digit the same width so numbers line up */
+
+/* the big white box holding the filters and the table */
+.admin-directory { margin-top: 28px; padding: clamp(18px, 3vw, 27px); border: 1px solid var(--hairline); border-radius: 13px; background: #fff; box-shadow: 0 12px 34px rgba(24, 53, 44, .045); }
+.directory-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; padding-bottom: 19px; border-bottom: 1px solid #E9EEE9; } /* title on the left, filters on the right */
+.directory-header h2 { margin: 0; color: var(--forest); font: 700 17px/1.35 var(--heading); letter-spacing: -.03em; }
+.directory-header p { margin: 6px 0 0; color: var(--quiet); font-size: 10px; line-height: 1.6; }
+
+/* filters are a 4 column grid in this order: label, search box, label, dropdown */
+.directory-filters { display: grid; grid-template-columns: auto minmax(170px, 245px) auto 120px; align-items: center; gap: 8px; }
+.directory-filters label { color: var(--ink-soft); font-size: 10px; font-weight: 600; }
+.directory-filters input, .directory-filters select { width: 100%; min-height: 39px; padding: 0 10px; border: 1px solid #DCE5DD; border-radius: 6px; background: #fff; color: var(--ink); font: 11px var(--body); }
+.directory-filters input:focus-visible, .directory-filters select:focus-visible { outline: 2px solid rgba(8, 118, 83, .4); outline-offset: 2px; } /* green ring when you tab onto it, only for keyboard users */
+.directory-filters input:disabled, .directory-filters select:disabled { background: #F4F6F3; color: #89938C; } /* greyed out while the accounts are still loading */
+
+/* loading text and error box share the base rule, then the error gets its own look below */
+.admin-status, .admin-error { margin: 0; padding: 19px 0; color: var(--quiet); font-size: 11px; line-height: 1.6; }
+/* same hidden fix as above, any of these with display set needs it to actually disappear */
+.admin-status[hidden], .admin-error[hidden], .admin-empty[hidden], .admin-table-wrap[hidden], .admin-result-count[hidden] { display: none; }
+.admin-error { margin-top: 17px; padding: 13px 15px; border: 1px solid #EBD6D9; border-radius: 6px; background: #FBF1F2; color: #914B55; } /* soft red box, comes after the shared rule so it wins */
+
+/* empty states, used for no accounts and for no search results */
+.admin-empty { margin-top: 18px; padding: 25px; border: 1px solid #E2E9E2; border-radius: 7px; background: #F8FAF7; }
+.admin-empty h3 { margin: 0; color: var(--forest); font: 650 13px var(--heading); }
+.admin-empty p { margin: 7px 0 0; color: var(--quiet); font-size: 10px; line-height: 1.6; }
+
+/* the table itself */
+.admin-table-wrap { width: 100%; overflow-x: auto; } /* lets the table scroll sideways instead of breaking the page */
+.admin-table { width: 100%; border-collapse: collapse; text-align: left; } /* collapse removes the gaps between cell borders */
+.admin-table th { padding: 13px 12px; color: #758178; background: #F7F9F6; font-size: 9px; font-weight: 700; letter-spacing: .045em; }
+.admin-table td { padding: 15px 12px; border-top: 1px solid #EDF1ED; color: #43534A; font-size: 10px; vertical-align: middle; } /* border-top gives a line between rows */
+.admin-table tbody tr:hover { background: #FBFCFA; } /* row lights up slightly on hover */
+.admin-table td:first-child { color: #718078; font-variant-numeric: tabular-nums; } /* user id, muted and lined up */
+.admin-table td:nth-child(2) { color: var(--forest); font-weight: 600; } /* full name stands out */
+.admin-table td:nth-child(3) { overflow-wrap: anywhere; } /* long emails wrap instead of pushing the table wider */
+
+/* role pill, the js adds role-admin to the admin ones */
+.admin-role-badge { display: inline-flex; padding: 5px 8px; border: 1px solid #D7E6DD; border-radius: 999px; background: #EFF6F1; color: var(--emerald); font-size: 8px; font-weight: 700; letter-spacing: .04em; } /* 999px radius makes it a full pill shape */
+.admin-role-badge.role-admin { border-color: #C9D9D0; background: #E7F0EA; color: var(--forest); } /* slightly darker so admins are easy to spot */
+.admin-result-count { margin: 13px 0 0; color: var(--quiet); font-size: 9px; }
+
+/* previous and next buttons */
+.admin-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 16px; color: var(--quiet); font-size: 10px; } /* pushed to the right */
+.admin-pagination[hidden] { display: none; }
+.admin-page-button { min-height: 36px; padding: 0 12px; border: 1px solid var(--hairline); border-radius: 5px; background: #fff; color: var(--forest); font: 600 10px var(--body); cursor: pointer; }
+.admin-page-button:hover:not(:disabled) { border-color: var(--emerald); color: var(--emerald); } /* :not(:disabled) so the hover doesn't show on a button you can't click */
+.admin-page-button:disabled { color: #9AA39C; cursor: not-allowed; } /* greyed out on the first or last page */
+.admin-body :focus-visible { outline: 2px solid rgba(8, 118, 83, .58); outline-offset: 2px; } /* keyboard focus ring for everything on this page */
+
+/* tablet and below, header stacks and filters take the full width */
+@media (max-width: 1023px) {
+  .directory-header { align-items: flex-start; flex-direction: column; }
+  .directory-filters { width: 100%; grid-template-columns: auto minmax(140px, 1fr) auto minmax(110px, 150px); } /* inputs can stretch now */
+}
+
+/* phones, the table turns into stacked cards because 5 columns won't fit */
+@media (max-width: 767px) {
+  .admin-page-header { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .admin-stat-grid { gap: 10px; margin-top: 19px; }
+  .admin-stat { min-height: 88px; padding: 14px; }
+  .admin-stat strong { font-size: 22px; }
+  .admin-directory { margin-top: 19px; }
+  .directory-filters { grid-template-columns: minmax(0, 1fr) minmax(110px, .65fr); } /* two columns, search and role side by side */
+  .admin-search-label, .admin-role-label { grid-row: 1; } /* both labels sit on the first row above their inputs */
+  .admin-table-wrap { overflow: visible; } /* no sideways scroll needed now */
+  .admin-table, .admin-table tbody { display: block; width: 100%; } /* stops the table acting like a table so rows can be cards */
+  /* header row is hidden but still readable by screen readers, the usual visually hidden trick */
+  .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .admin-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; padding: 8px 12px; border-top: 1px solid #EDF1ED; } /* each row is a two column card */
+  .admin-table td { display: grid; min-width: 0; gap: 4px; padding: 8px 0; border: 0; overflow-wrap: anywhere; }
+  /* the headers are gone so each cell shows its own label, the js needs to set data-label on every td for this to work */
+  .admin-table td::before { content: attr(data-label); color: #879188; font-size: 8px; font-weight: 650; }
+  .admin-table td:nth-child(2), .admin-table td:nth-child(3) { grid-column: 1 / -1; } /* name and email take the full width of the card */
+}
+
+/* small phones, everything goes to one column */
+@media (max-width: 420px) {
+  .admin-stat-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-stat { min-height: 70px; }
+  .directory-filters { grid-template-columns: minmax(0, 1fr); }
+  .admin-search-label, .admin-role-label { grid-row: auto; } /* undoes the row 1 rule from above so labels sit above their own input */
+  .admin-table tr { grid-template-columns: minmax(0, 1fr); }
+  .admin-table td:nth-child(2), .admin-table td:nth-child(3) { grid-column: auto; } /* no need to span anymore with one column */
+}

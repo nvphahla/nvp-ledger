@@ -1,0 +1,148 @@
+<!doctype html> <!-- missing the < at the start, should be <!doctype html> -->
+<html lang="en"> <!-- lang helps screen readers pick the right voice -->
+<head>
+  <meta charset="utf-8"> <!-- so special characters like the em dash show properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- makes it scale properly on phones -->
+  <meta name="theme-color" content="#F5F5F1"> <!-- colours the browser bar on mobile -->
+  <meta name="description" content="Admin account management for NVP LEDGER."> <!-- shows up in search results -->
+  <title>Admin Management — NVP LEDGER</title> <!-- text on the browser tab -->
+
+  <!-- connects to the google fonts servers early so the fonts load faster -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- crossorigin is needed for the font files themselves -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"> <!-- Inter for body, Manrope for headings -->
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml"> <!-- tab icon -->
+
+  <!-- css files load in order, later ones can override earlier ones -->
+  <link rel="stylesheet" href="/css/site.css"> <!-- shared base styles -->
+  <link rel="stylesheet" href="/css/app.css"> <!-- layout for the signed-in pages -->
+  <link rel="stylesheet" href="/css/emerald-theme.css"> <!-- the deep emerald colours -->
+  <link rel="stylesheet" href="/css/admin.css"> <!-- admin page only -->
+
+  <!-- defer means the scripts wait until the html has finished loading -->
+  <script src="/js/auth-api.js" defer></script> <!-- login and session helpers -->
+  <script src="/js/admin.js" defer></script> <!-- fetches and draws the accounts -->
+</head>
+<body class="app-body admin-body">
+  <!-- hidden until you tab to it, lets keyboard users jump past the sidebar -->
+  <a class="skip-link" href="#admin-main">Skip to admin management</a>
+
+  <!-- top bar that only shows on small screens -->
+  <header class="mobile-app-header">
+    <a class="brand app-brand" href="/app.html" aria-label="NVP LEDGER overview"> <!-- logo links back to the dashboard -->
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt=""> <!-- empty alt because the link already has a label -->
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+    <!-- hamburger button, the js flips aria-expanded when the menu opens -->
+    <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false"
+            aria-controls="app-sidebar" aria-label="Open navigation">
+      <span></span><span></span><span></span> <!-- the three lines of the hamburger icon -->
+    </button>
+  </header>
+
+  <!-- dark overlay behind the open mobile menu, clicking it closes the menu -->
+  <button class="app-scrim" id="app-scrim" type="button" aria-label="Close navigation" hidden></button>
+
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Application sidebar" data-open="false"> <!-- data-open gets toggled by js on mobile -->
+    <a class="brand app-brand sidebar-brand" href="/app.html" aria-label="NVP LEDGER overview">
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+      <span>NVP <strong>LEDGER</strong></span>
+    </a>
+
+    <nav class="app-navigation" aria-label="Main navigation">
+      <p class="sidebar-heading">Workspace</p> <!-- small label above the links -->
+
+      <!-- each link has an inline svg icon, aria-hidden so screen readers only read the text -->
+      <a class="app-nav-item" href="/app.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Overview</span></a> <!-- four squares icon -->
+      <a class="app-nav-item" href="/transactions.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2"/></svg><span>Transactions</span></a> <!-- list icon -->
+      <a class="app-nav-item" href="/budgets.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M7 14h4"/></svg><span>Budgets</span></a> <!-- card icon -->
+      <a class="app-nav-item" href="/categories.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span>Categories</span></a> <!-- four dots icon -->
+      <a class="app-nav-item" href="/settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19 15 1.5 1-1.4 2.3-1.8-.6a7 7 0 0 1-1.4.8l-.3 1.8H13l-.3-1.8a7 7 0 0 1-1.4-.8l-1.8.6L8 16l1.5-1a7 7 0 0 1 0-1.8L8 12l1.4-2.3 1.8.6a7 7 0 0 1 1.4-.8l.3-1.8h2.6l.3 1.8a7 7 0 0 1 1.4.8l1.8-.6 1.4 2.3-1.4 1.2a7 7 0 0 1 0 1.8Z"/></svg><span>Settings</span></a> <!-- cog icon -->
+
+      <!-- this is the current page, so is-active highlights it and aria-current tells screen readers -->
+      <a class="app-nav-item admin-nav-item is-active" id="admin-nav" href="/admin.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19M16 5.5a3 3 0 0 1 0 5.8M17 13.2a4.4 4.4 0 0 1 3.5 4.3V19"/></svg><span>Admin management</span></a>
+    </nav>
+
+    <div class="sidebar-bottom"> <!-- pinned to the bottom of the sidebar -->
+      <div class="account-summary" aria-label="Signed-in account">
+        <span class="account-avatar" id="account-avatar" aria-hidden="true">·</span> <!-- js swaps the dot for the user's initial -->
+        <span class="account-copy"><strong id="account-name">Loading account…</strong><span id="account-email"></span></span> <!-- js fills in the name and email -->
+      </div>
+      <button class="signout-button" id="admin-signout" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M8 12h10"/></svg> <!-- door with arrow icon -->
+        <span>Sign out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- tabindex -1 lets the skip link focus this area without it being a tab stop -->
+  <main class="app-main" id="admin-main" tabindex="-1">
+    <div class="app-content admin-content">
+      <header class="admin-page-header">
+        <div>
+          <p class="admin-kicker">NVP LEDGER</p> <!-- small label above the title -->
+          <h1>Admin management</h1>
+          <p>Review registered accounts and their assigned access roles.</p>
+        </div>
+        <!-- only appears if loading the accounts fails -->
+        <button class="admin-retry" id="admin-retry" type="button" hidden>Retry loading accounts</button>
+      </header>
+
+      <!-- the three totals at the top, the dashes get replaced once the data loads -->
+      <section class="admin-stat-grid" aria-label="Account totals">
+        <article class="admin-stat"><span>Registered accounts</span><strong id="total-accounts">—</strong></article>
+        <article class="admin-stat"><span>Admin accounts</span><strong id="admin-accounts">—</strong></article>
+        <article class="admin-stat"><span>User accounts</span><strong id="user-accounts">—</strong></article>
+      </section>
+
+      <section class="admin-directory" aria-labelledby="directory-title"> <!-- labelled by the h2 below -->
+        <header class="directory-header">
+          <div>
+            <h2 id="directory-title">Registered accounts</h2>
+            <p>Account identity and access role only. Financial records are not shown.</p> <!-- reminds the admin what they can't see -->
+          </div>
+          <div class="directory-filters">
+            <label class="admin-search-label" for="account-search">Search accounts</label> <!-- probably visually hidden in the css -->
+            <input id="account-search" type="search" placeholder="Name or email" autocomplete="off" disabled> <!-- disabled until the accounts have loaded -->
+            <label class="admin-role-label" for="role-filter">Role</label>
+            <select id="role-filter" disabled> <!-- also disabled until data is ready -->
+              <option value="ALL">All roles</option>
+              <option value="ADMIN">Admin</option>
+              <option value="USER">User</option>
+            </select>
+          </div>
+        </header>
+
+        <!-- role=status and aria-live make screen readers announce changes to this text -->
+        <p class="admin-status" id="admin-status" role="status" aria-live="polite">Loading registered accounts…</p>
+        <!-- role=alert is more urgent, it interrupts the screen reader straight away -->
+        <div class="admin-error" id="admin-error" role="alert" hidden></div>
+
+        <!-- two different empty states, js shows whichever one applies -->
+        <div class="admin-empty" id="admin-empty" hidden> <!-- database has no accounts at all -->
+          <h3>No accounts have been registered yet</h3>
+          <p>Registered account summaries will appear here.</p>
+        </div>
+        <div class="admin-empty" id="admin-no-results" hidden> <!-- accounts exist but the search or filter matched nothing -->
+          <h3>No matching accounts</h3>
+          <p>Try another name, email address or role filter.</p>
+        </div>
+
+        <div class="admin-table-wrap" id="admin-table-wrap" hidden> <!-- wrapper so the table can scroll sideways on small screens -->
+          <table class="admin-table">
+            <!-- scope=col tells screen readers each th is a column heading -->
+            <thead><tr><th scope="col">User ID</th><th scope="col">Full name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Registration date</th></tr></thead>
+            <tbody id="account-rows"></tbody> <!-- empty on purpose, js adds a row per account -->
+          </table>
+        </div>
+        <p class="admin-result-count" id="admin-result-count" hidden></p> <!-- something like showing 1 to 10 of 25 -->
+        <nav class="admin-pagination" id="admin-pagination" aria-label="Account pages" hidden>
+          <button class="admin-page-button" id="admin-previous" type="button">Previous</button>
+          <span id="admin-page-label" aria-live="polite"></span> <!-- page x of y, announced when it changes -->
+          <button class="admin-page-button" id="admin-next" type="button">Next</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

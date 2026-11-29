@@ -34,6 +34,7 @@
 .app-nav-item.is-active svg { color: var(--cobalt); }
 .nav-unavailable { cursor: not-allowed; opacity: .58; }
 .nav-unavailable:disabled { color: #77869a; }
+.app-nav-item[hidden] { display: none; }
 
 /* Keep account details and sign-out pinned to the bottom of the sidebar */
 .sidebar-bottom { display: grid; gap: 9px; margin-top: auto; }
@@ -150,7 +151,7 @@
 .budget-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 19px; padding-top: 14px; border-top: 1px solid #edf0f4; }
 .budget-detail { display: grid; min-width: 0; gap: 6px; }
 .budget-detail-label { color: #8a96a5; font-size: 9px; }
-.budget-detail-value { overflow: hidden; color: #43546a; font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.budget-detail-value { color: #43546a; font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; white-space: normal; }
 .budget-detail-value.is-negative { color: #9b5260; }
 .budget-overage { margin: 12px 0 0; color: #9b5260; font-size: 10px; font-weight: 600; }
 .budgets-empty { padding: 25px 24px; border: 1px solid rgba(216, 225, 237, .84); background: rgba(255, 255, 255, .62); }
@@ -186,14 +187,34 @@
 .welcome-copy h1 { margin: 0; color: var(--ink); font-size: clamp(27px, 3.1vw, 39px); font-weight: 570; letter-spacing: -.055em; line-height: 1.2; }
 .welcome-copy h1 span { color: #5f80ad; }
 .welcome-description { margin: 10px 0 0; color: var(--ink-soft); font-size: 12px; }
-.overview-controls { display: flex; align-items: center; gap: 10px; padding-top: 5px; }
+.overview-controls { position: relative; display: flex; align-items: center; gap: 10px; padding-top: 5px; }
+.period-control { position: relative; z-index: 35; }
 .period-selector, .notification-placeholder { display: inline-flex; min-height: 42px; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid rgba(213, 223, 235, .9); background: rgba(255, 255, 255, .66); color: #718198; font: 550 10px var(--body); }
 .period-selector { white-space: nowrap; }
-.period-selector svg, .notification-placeholder svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
-.period-selector input { width: 126px; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: 600 10px var(--body); }
-.period-selector input:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
-.period-selector input:disabled { cursor: progress; opacity: .7; }
+.period-selector > svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
 .period-selector > span { color: #89958c; }
+.period-trigger { display: inline-flex; min-width: 126px; align-items: center; justify-content: space-between; gap: 9px; padding: 0; border: 0; background: transparent; color: var(--forest); font: 650 10px var(--body); text-align: left; cursor: pointer; }
+.period-trigger > svg { width: 14px; height: 14px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.period-trigger:hover:not(:disabled) { color: var(--emerald); }
+.period-trigger:focus-visible { outline: 2px solid var(--emerald); outline-offset: 4px; }
+.period-trigger:disabled { cursor: progress; opacity: .65; }
+.period-popover { position: absolute; z-index: 55; top: calc(100% + 8px); right: 0; width: 320px; padding: 15px; border: 1px solid #DCE5DD; border-radius: 10px; background: rgba(255, 255, 253, .98); box-shadow: 0 18px 44px rgba(24, 53, 44, .16); backdrop-filter: blur(14px); }
+.period-popover[hidden] { display: none; }
+.period-picker-heading { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; gap: 8px; margin-bottom: 13px; }
+.period-picker-heading h2 { margin: 0; color: var(--forest); font: 700 16px/1.2 var(--heading); text-align: center; font-variant-numeric: tabular-nums; }
+.period-year-button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #E0E8E1; border-radius: 7px; background: #fff; color: #617268; cursor: pointer; }
+.period-year-button:hover:not(:disabled) { border-color: #C8D9CC; background: #F1F6F1; color: var(--emerald); }
+.period-year-button:focus-visible, .period-month-grid button:focus-visible, .period-picker-footer button:focus-visible { outline: 2px solid rgba(8, 118, 83, .6); outline-offset: 2px; }
+.period-year-button:disabled { cursor: not-allowed; opacity: .45; }
+.period-year-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.period-month-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.period-month-grid button { position: relative; min-width: 0; min-height: 38px; padding: 5px 3px; border: 1px solid transparent; border-radius: 7px; background: #F7F8F5; color: #53645A; font: 550 10px var(--body); cursor: pointer; }
+.period-month-grid button:hover:not(:disabled) { border-color: #D9E6DC; background: #EDF4EE; color: var(--forest); }
+.period-month-grid button.is-selected { border-color: var(--emerald); background: var(--emerald); color: #fff; font-weight: 700; }
+.period-month-grid button.is-current:not(.is-selected)::after { position: absolute; right: 6px; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--emerald); content: ""; }
+.period-month-grid button.is-selected.is-current::after { background: #D8EADF; }
+.period-month-grid button:disabled { cursor: progress; opacity: .62; }
+.notification-placeholder svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
 .notification-placeholder { width: 42px; justify-content: center; padding: 0; }
 
 /* Notification count sits over the bell without changing its button size */
@@ -291,7 +312,7 @@
 }
 
 /* Mobile layout: show the top bar and slide the sidebar in when opened */
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .app-body { background: radial-gradient(ellipse at 85% 5%, rgba(224, 230, 246, .38), transparent 24rem), var(--pearl); }
   .mobile-app-header { position: sticky; z-index: 25; top: 0; display: flex; min-height: 68px; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid rgba(213, 222, 233, .8); background: rgba(250, 251, 253, .88); backdrop-filter: blur(18px); }
   .sidebar-brand { display: none; }
@@ -304,6 +325,7 @@
   .app-main { min-height: calc(100svh - 68px); margin-left: 0; padding: 33px clamp(20px, 5.5vw, 40px) 45px; }
   .overview-header { min-height: 0; flex-direction: column; padding-bottom: 26px; }
   .overview-controls { padding-top: 0; }
+  .period-popover { left: 0; right: auto; width: min(320px, calc(100vw - 34px)); }
   .add-transaction-button { min-height: 40px; }
   .overview-canvas { min-height: 380px; }
   .summary-section { padding-top: 29px; }
@@ -332,7 +354,8 @@
   .summary-heading h2 { font-size: 18px; }
   .summary-heading p { font-size: 10px; }
   .summary-metric h3 { font-size: 10px; }
-  .metric-value { margin-top: 20px; font-size: clamp(17px, 5.3vw, 22px); }
+  .metric-value { margin-top: 20px; font-size: clamp(15px, 4.2vw, 18px); white-space: normal; overflow-wrap: anywhere; }
+  .budget-details { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .transaction-modal-backdrop { padding: 10px; }
   .transaction-dialog { width: 100%; max-height: 94svh; padding: 21px 17px 17px; }
   .transaction-dialog-header { margin-bottom: 19px; }
@@ -349,10 +372,10 @@
 }
 
 /* Very narrow screens use a single summary column to keep amounts readable */
-@media (max-width: 350px) {
+@media (max-width: 380px) {
   .summary-grid { grid-template-columns: 1fr; }
   .summary-metric { min-height: 104px; }
-  .metric-value { margin-top: 14px; font-size: 23px; }
+  .metric-value { margin-top: 14px; font-size: clamp(20px, 6vw, 23px); }
 }
 
 /* Disable sidebar motion when the user prefers reduced animation */
@@ -360,8 +383,8 @@
   .app-sidebar { transition: none; }
 }
 
-/* Notifications float beside the bell without changing dashboard layout */
-.notification-panel { position: fixed; z-index: 30; top: 78px; right: clamp(18px, 4vw, 64px); width: min(420px, calc(100vw - 32px)); max-height: min(620px, calc(100svh - 100px)); overflow: auto; border: 1px solid #DCE5DD; background: rgba(255,255,253,.98); box-shadow: 0 24px 64px rgba(24,53,44,.17); }
+/* Keep the panel anchored to the toolbar so it follows the controls while scrolling */
+.notification-panel { position: absolute; z-index: 60; top: calc(100% + 10px); right: 0; width: min(420px, calc(100vw - 32px)); max-height: min(620px, calc(100svh - 100px)); overflow: auto; border: 1px solid #DCE5DD; background: rgba(255,255,253,.98); box-shadow: 0 24px 64px rgba(24,53,44,.17); }
 .notification-panel[hidden] { display: none; }
 .notification-panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 20px 15px; border-bottom: 1px solid #E8EDE8; }
 .notification-panel-header h2 { margin: 0; color: var(--forest); font: 700 17px/1.3 var(--heading); letter-spacing: -.03em; }
@@ -393,8 +416,9 @@
 .notification-panel :focus-visible { outline: 2px solid rgba(8,118,83,.55); outline-offset: 2px; }
 
 /* Keep the notification panel within the viewport on mobile */
-@media (max-width: 760px) {
-  .notification-panel { top: 72px; right: 12px; width: min(420px, calc(100vw - 24px)); max-height: calc(100svh - 86px); }
+@media (max-width: 767px) {
+  .overview-controls { width: 100%; }
+  .notification-panel { right: 0; width: min(420px, 100%); max-height: calc(100svh - 100px); }
 }
 
 /* Remove the notification button transition for reduced-motion users */

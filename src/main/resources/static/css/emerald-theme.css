@@ -265,7 +265,7 @@ body { color: var(--ink); background-color: var(--warm-neutral); }
 .app-scrim:not([hidden]) { background: rgba(24,53,44,.25); }
 
 /* Mobile dashboard keeps the sidebar and header consistent with the theme */
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .mobile-app-header { border-bottom-color: #DFE5DF; background: rgba(248,249,245,.92); }
   .sidebar-toggle { border-color: #D9E3DB; background: #FFFFFF; color: var(--forest); }
   .sidebar-toggle:hover { border-color: #B9D2C1; }

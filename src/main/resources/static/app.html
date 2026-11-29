@@ -1,36 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"> <!-- lang helps screen readers pick the right voice -->
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F5F5F1">
-  <meta name="description" content="Your personal NVP LEDGER financial space.">
-  <title>Overview — NVP LEDGER</title>
+  <meta charset="utf-8"> <!-- so the em dash and curly apostrophes show properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- makes it scale properly on phones -->
+  <meta name="theme-color" content="#F5F5F1"> <!-- colours the browser bar on mobile -->
+  <meta name="description" content="Your personal NVP LEDGER financial space."> <!-- shows up in search results -->
+  <title>Overview — NVP LEDGER</title> <!-- text on the browser tab -->
+
+  <!-- connects to the google fonts servers early so the fonts load faster -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/site.css">
-  <link rel="stylesheet" href="/css/app.css">
-  <link rel="stylesheet" href="/css/emerald-theme.css">
-  <script src="/js/auth-api.js" defer></script>
-  <script src="/js/app.js" defer></script>
-  <script src="/js/notifications.js" defer></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- crossorigin is needed for the font files themselves -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"> <!-- Inter for body, Manrope for headings -->
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml"> <!-- tab icon -->
+
+  <!-- css files load in order so later ones can override earlier ones -->
+  <link rel="stylesheet" href="/css/site.css"> <!-- shared base styles -->
+  <link rel="stylesheet" href="/css/app.css"> <!-- layout for the signed in pages -->
+  <link rel="stylesheet" href="/css/emerald-theme.css"> <!-- the deep emerald colours -->
+
+  <!-- defer makes the scripts wait until the html has finished loading -->
+  <script src="/js/auth-api.js" defer></script> <!-- login and session helpers, loads first on purpose -->
+  <script src="/js/app.js" defer></script> <!-- dashboard logic, summary and chart and budgets -->
+  <script src="/js/notifications.js" defer></script> <!-- bell and notification panel -->
 </head>
 <body class="app-body">
+  <!-- hidden until you tab to it, lets keyboard users jump past the sidebar -->
   <a class="skip-link" href="#app-main">Skip to overview</a>
 
+  <!-- top bar that only shows on small screens -->
   <header class="mobile-app-header">
-    <a class="brand app-brand" href="/app.html" aria-label="NVP LEDGER overview">
-      <img src="/assets/brand-mark.svg" width="42" height="42" alt="">
+    <a class="brand app-brand" href="/app.html" aria-label="NVP LEDGER overview"> <!-- logo links back to the dashboard -->
+      <img src="/assets/brand-mark.svg" width="42" height="42" alt=""> <!-- empty alt because the link already has a label -->
       <span>NVP <strong>LEDGER</strong></span>
     </a>
+    <!-- hamburger button, the js flips aria-expanded when the menu opens -->
     <button class="sidebar-toggle" id="sidebar-toggle" type="button"
             aria-expanded="false" aria-controls="app-sidebar" aria-label="Open navigation">
-      <span></span><span></span><span></span>
+      <span></span><span></span><span></span> <!-- the three lines of the hamburger -->
     </button>
   </header>
 
+  <!-- dark overlay behind the open mobile menu, clicking it closes the menu -->
   <button class="app-scrim" id="app-scrim" type="button" aria-label="Close navigation" hidden></button>
 
   <aside class="app-sidebar" id="app-sidebar" aria-label="Application sidebar" data-open="false">
@@ -40,72 +50,149 @@
     </a>
 
     <nav class="app-navigation" aria-label="Main navigation">
-      <p class="sidebar-heading">Workspace</p>
+      <p class="sidebar-heading">Workspace</p> <!-- small label above the links -->
+
+      <!-- each link has an inline svg icon, aria-hidden so screen readers only read the text -->
+      <!-- this is the current page so is-active highlights it and aria-current tells screen readers -->
       <a class="app-nav-item is-active" href="/app.html" aria-current="page">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg> <!-- four squares icon -->
         <span>Overview</span>
       </a>
       <a class="app-nav-item" href="/transactions.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2"/></svg> <!-- list icon -->
         <span>Transactions</span>
       </a>
       <a class="app-nav-item" href="/budgets.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M7 14h4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M7 14h4"/></svg> <!-- card icon -->
         <span>Budgets</span>
       </a>
       <a class="app-nav-item" href="/categories.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg> <!-- four dots icon -->
         <span>Categories</span>
       </a>
       <a class="app-nav-item" href="/settings.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.3 1-1.3 2.2-1.6-.6a7.8 7.8 0 0 1-1.5.9l-.3 1.7h-2.6l-.3-1.7a7.8 7.8 0 0 1-1.5-.9l-1.6.6-1.3-2.2 1.3-1a7.7 7.7 0 0 1 0-1.8l-1.3-1 1.3-2.2 1.6.6a7.8 7.8 0 0 1 1.5-.9l.3-1.7h2.6l.3 1.7a7.8 7.8 0 0 1 1.5.9l1.6-.6 1.3 2.2-1.3 1a7.7 7.7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.3 1-1.3 2.2-1.6-.6a7.8 7.8 0 0 1-1.5.9l-.3 1.7h-2.6l-.3-1.7a7.8 7.8 0 0 1-1.5-.9l-1.6.6-1.3-2.2 1.3-1a7.7 7.7 0 0 1 0-1.8l-1.3-1 1.3-2.2 1.6.6a7.8 7.8 0 0 1 1.5-.9l.3-1.7h2.6l.3 1.7a7.8 7.8 0 0 1 1.5.9l1.6-.6 1.3 2.2-1.3 1a7.7 7.7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)"/></svg> <!-- cog icon, transform nudges and scales it to sit in the box -->
         <span>Settings</span>
+      </a>
+      <!-- hidden for everyone by default, the js should unhide it only if the user is an ADMIN -->
+      <a class="app-nav-item admin-nav-item" id="admin-nav" href="/admin.html" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19M16 5.5a3 3 0 0 1 0 5.8M17 13.2a4.4 4.4 0 0 1 3.5 4.3V19"/></svg> <!-- two people icon -->
+        <span>Admin management</span>
       </a>
     </nav>
 
-    <div class="sidebar-bottom">
+    <div class="sidebar-bottom"> <!-- pinned to the bottom of the sidebar -->
       <div class="account-summary" aria-label="Signed-in account">
-        <span class="account-avatar" id="account-avatar" aria-hidden="true">·</span>
+        <span class="account-avatar" id="account-avatar" aria-hidden="true">·</span> <!-- js swaps the dot for the user's initial -->
         <span class="account-copy">
-          <strong id="account-name">Loading account…</strong>
-          <span id="account-email"> </span>
+          <strong id="account-name">Loading account…</strong> <!-- js fills in the name -->
+          <span id="account-email"> </span> <!-- and the email -->
         </span>
       </div>
-      <button class="signout-button" type="button" data-signout>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M8 12h10"/></svg>
+      <button class="signout-button" type="button" data-signout> <!-- data-signout is how the js finds this button -->
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 8l4 4-4 4M8 12h10"/></svg> <!-- door with arrow icon -->
         <span>Sign out</span>
       </button>
     </div>
   </aside>
 
+  <!-- tabindex -1 lets the skip link focus this area without it being a tab stop -->
   <main class="app-main" id="app-main" tabindex="-1">
     <div class="app-content">
       <header class="overview-header">
         <div class="welcome-copy">
           <p class="welcome-tagline">Know your money. Own your decisions.</p>
-          <h1>Welcome back, <span id="welcome-name">loading your account</span></h1>
+          <h1>Welcome back, <span id="welcome-name">loading your account</span></h1> <!-- js swaps in the user's name -->
           <p class="welcome-description">Your personal financial space, ready when you are.</p>
         </div>
-        <div class="overview-controls" aria-label="Dashboard controls">
-          <label class="period-selector" for="period-select">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>
-            <span>Period</span>
-            <input id="period-select" type="month" aria-label="Financial summary month">
-          </label>
+
+        <div class="overview-controls" role="group" aria-label="Dashboard controls"> <!-- groups the period picker and the bell and the add button -->
+
+          <!-- month and year picker, the popover below opens when you click the trigger -->
+          <div class="period-control" id="period-control">
+            <div class="period-selector">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg> <!-- calendar icon -->
+              <span>Period</span>
+              <!-- aria-haspopup and aria-expanded tell screen readers this opens a popup -->
+              <button class="period-trigger" id="period-select" type="button" aria-haspopup="dialog"
+                      aria-expanded="false" aria-controls="period-popover" aria-label="Choose financial summary month">
+                <span id="period-label">Loading period</span> <!-- shows the chosen month once loaded -->
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg> <!-- little down arrow -->
+              </button>
+            </div>
+
+            <div class="period-popover" id="period-popover" role="dialog" aria-label="Choose month and year" hidden>
+              <div class="period-picker-heading">
+                <button class="period-year-button" id="period-previous-year" type="button" aria-label="Previous year">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg> <!-- left arrow -->
+                </button>
+                <h2 id="period-picker-year" aria-live="polite"></h2> <!-- the year, js fills it and screen readers announce changes -->
+                <button class="period-year-button" id="period-next-year" type="button" aria-label="Next year">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg> <!-- right arrow -->
+                </button>
+              </div>
+              <!-- data-period-month holds the month number so the js knows which one was clicked -->
+              <div class="period-month-grid" role="group" aria-label="Choose a month">
+                <button type="button" data-period-month="1">January</button>
+                <button type="button" data-period-month="2">February</button>
+                <button type="button" data-period-month="3">March</button>
+                <button type="button" data-period-month="4">April</button>
+                <button type="button" data-period-month="5">May</button>
+                <button type="button" data-period-month="6">June</button>
+                <button type="button" data-period-month="7">July</button>
+                <button type="button" data-period-month="8">August</button>
+                <button type="button" data-period-month="9">September</button>
+                <button type="button" data-period-month="10">October</button>
+                <button type="button" data-period-month="11">November</button>
+                <button type="button" data-period-month="12">December</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- the bell, class still says placeholder from before it did anything -->
           <button class="notification-placeholder" id="notification-toggle" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notification-panel">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-            <span class="notification-count" id="notification-count" hidden></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg> <!-- bell icon -->
+            <span class="notification-count" id="notification-count" hidden></span> <!-- unread badge, only shows when there are some -->
           </button>
-          <button class="add-transaction-button" id="open-transaction-modal" type="button">Add transaction</button>
+          <button class="add-transaction-button" id="open-transaction-modal" type="button">Add transaction</button> <!-- opens the modal at the bottom of the page -->
+
+          <!-- dropdown panel for notifications, aria-modal is false because you can still use the page behind it -->
+          <section class="notification-panel" id="notification-panel" role="dialog"
+                   aria-labelledby="notification-panel-title" aria-modal="false" hidden tabindex="-1">
+            <header class="notification-panel-header">
+              <div>
+                <h2 id="notification-panel-title">Notifications</h2>
+                <p id="notification-summary">Your latest account activity.</p> <!-- js can change this to show the unread count -->
+              </div>
+              <button id="notification-close" type="button" class="notification-close"
+                      aria-label="Close notifications">×</button>
+            </header>
+            <div id="notification-status" class="notification-status" role="status" aria-live="polite" hidden></div> <!-- loading messages -->
+            <div id="notification-error" class="notification-error" role="alert" hidden> <!-- shows if the fetch fails -->
+              <span id="notification-error-text">Notifications could not be loaded.</span>
+              <button id="notification-retry" type="button">Retry</button>
+            </div>
+            <div id="notification-empty" class="notification-empty" hidden> <!-- nothing to show yet -->
+              <h3>You’re all caught up</h3>
+              <p>New account activity will appear here.</p>
+            </div>
+            <ul id="notification-list" class="notification-list" aria-label="Recent notifications" hidden></ul> <!-- js builds the list items -->
+            <footer class="notification-panel-footer">
+              <button id="notification-mark-all" type="button" disabled>Mark all as read</button> <!-- disabled until there's something unread -->
+            </footer>
+          </section>
         </div>
       </header>
+
+      <!-- message after a transaction saves -->
       <p class="transaction-success" id="transaction-success" role="status" aria-live="polite" hidden></p>
 
-      <section class="summary-section" aria-labelledby="summary-title">
+      <!-- four totals for the selected month -->
+      <section class="summary-section" aria-labelledby="summary-title"> <!-- labelled by the h2 below -->
         <div class="summary-heading">
           <div>
             <h2 id="summary-title">Monthly financial summary</h2>
-            <p id="summary-period">Your selected month at a glance.</p>
+            <p id="summary-period">Your selected month at a glance.</p> <!-- js changes this to the real month -->
           </div>
         </div>
 
@@ -113,18 +200,18 @@
           Loading your financial overview…
         </div>
 
-        <div class="summary-grid" id="summary-grid" hidden>
+        <div class="summary-grid" id="summary-grid" hidden> <!-- stays hidden until the numbers arrive -->
           <article class="summary-metric">
             <h3>Total income</h3>
-            <p class="metric-value is-positive" id="income-total">—</p>
+            <p class="metric-value is-positive" id="income-total">—</p> <!-- is-positive probably makes it green -->
           </article>
           <article class="summary-metric">
             <h3>Total expenses</h3>
-            <p class="metric-value is-outflow" id="expense-total">—</p>
+            <p class="metric-value is-outflow" id="expense-total">—</p> <!-- is-outflow is for money going out -->
           </article>
           <article class="summary-metric">
             <h3>Net cash flow</h3>
-            <p class="metric-value" id="net-cash-flow">—</p>
+            <p class="metric-value" id="net-cash-flow">—</p> <!-- no colour class here so the js can add one depending on the sign -->
           </article>
           <article class="summary-metric">
             <h3>Budget remaining</h3>
@@ -132,24 +219,27 @@
           </article>
         </div>
 
-        <p class="empty-summary" id="empty-summary" role="status" hidden>
+        <p class="empty-summary" id="empty-summary" role="status" hidden> <!-- shown when the month has no transactions -->
           No income or expense activity is recorded for this period yet.
         </p>
+        <!-- clears up that this isn't a bank balance -->
         <p class="budget-definition">
           Budget remaining reflects budget limits less spending. It is not a bank account balance.
         </p>
-        <p class="app-feedback" id="app-feedback" role="alert" aria-live="assertive" hidden></p>
-        <button class="retry-button" id="identity-retry" type="button" hidden>Try loading your overview again</button>
+        <p class="app-feedback" id="app-feedback" role="alert" aria-live="assertive" hidden></p> <!-- general error message -->
+        <button class="retry-button" id="identity-retry" type="button" hidden>Try loading your overview again</button> <!-- only appears if the first load fails -->
       </section>
 
+      <!-- income vs expenses chart -->
       <section class="chart-section" aria-labelledby="chart-title">
         <header class="chart-header">
           <div>
             <h2 id="chart-title">Income and expenses</h2>
-            <p id="chart-period">Daily activity across this month.</p>
+            <p id="chart-period">Daily activity across this month.</p> <!-- text changes with the view -->
           </div>
+          <!-- toggle buttons, aria-pressed tells screen readers which one is on -->
           <div class="chart-view-controls" role="group" aria-label="Chart period">
-            <button type="button" class="chart-view-button is-active" data-chart-view="MONTHLY" aria-pressed="true">
+            <button type="button" class="chart-view-button is-active" data-chart-view="MONTHLY" aria-pressed="true"> <!-- monthly is the default view -->
               Monthly
             </button>
             <button type="button" class="chart-view-button" data-chart-view="WEEKLY" aria-pressed="false">
@@ -167,24 +257,26 @@
             <button class="chart-retry" id="chart-retry" type="button">Retry</button>
           </div>
           <div class="chart-legend" aria-label="Chart legend">
-            <span><i class="legend-swatch income-swatch" aria-hidden="true"></i>Income</span>
+            <span><i class="legend-swatch income-swatch" aria-hidden="true"></i>Income</span> <!-- coloured square next to the label -->
             <span><i class="legend-swatch expense-swatch" aria-hidden="true"></i>Expenses</span>
           </div>
           <div class="chart-plot" id="chart-plot" hidden>
+            <!-- the chart is drawn as svg by the js, viewBox keeps the proportions when it resizes -->
             <svg id="income-expense-chart" viewBox="0 0 960 360" role="img" aria-labelledby="chart-svg-title chart-svg-description" preserveAspectRatio="xMidYMid meet">
-              <title id="chart-svg-title">Income and expenses over time</title>
-              <desc id="chart-svg-description">Chart values are loading.</desc>
-              <g id="chart-grid-lines" aria-hidden="true"></g>
-              <g id="chart-axis-labels" aria-hidden="true"></g>
-              <g id="chart-series"></g>
+              <title id="chart-svg-title">Income and expenses over time</title> <!-- short name for screen readers -->
+              <desc id="chart-svg-description">Chart values are loading.</desc> <!-- js replaces this with a proper description -->
+              <g id="chart-grid-lines" aria-hidden="true"></g> <!-- horizontal guide lines -->
+              <g id="chart-axis-labels" aria-hidden="true"></g> <!-- dates and amounts along the edges -->
+              <g id="chart-series"></g> <!-- the actual income and expense lines or bars -->
             </svg>
           </div>
-          <p class="chart-empty" id="chart-empty" hidden>
+          <p class="chart-empty" id="chart-empty" hidden> <!-- when everything is zero -->
             No income or expenses were recorded in this period. The zero values are shown for each date.
           </p>
         </div>
       </section>
 
+      <!-- budget cards -->
       <section class="budgets-section" aria-labelledby="budgets-title">
         <header class="budgets-header">
           <div>
@@ -195,13 +287,14 @@
         <div class="budgets-status" id="budgets-status" role="status" aria-live="polite">
           Loading your budgets…
         </div>
-        <div class="budgets-grid" id="budgets-grid" hidden></div>
-        <div class="budgets-empty" id="budgets-empty" hidden>
+        <div class="budgets-grid" id="budgets-grid" hidden></div> <!-- js adds a card per budget -->
+        <div class="budgets-empty" id="budgets-empty" hidden> <!-- no budgets set for this month -->
           <h3>No budgets for this month</h3>
           <p>When you set monthly limits for your spending categories, they will appear here.</p>
         </div>
       </section>
 
+      <!-- latest three transactions -->
       <section class="transactions-section" aria-labelledby="transactions-title">
         <header class="transactions-header">
           <div>
@@ -212,8 +305,8 @@
         <div class="transactions-status" id="transactions-status" role="status" aria-live="polite">
           Loading recent transactions…
         </div>
-        <ul class="transactions-list" id="transactions-list" aria-label="Recent transactions" hidden></ul>
-        <div class="transactions-empty" id="transactions-empty" hidden>
+        <ul class="transactions-list" id="transactions-list" aria-label="Recent transactions" hidden></ul> <!-- js adds the list items -->
+        <div class="transactions-empty" id="transactions-empty" hidden> <!-- no transactions at all -->
           <h3>No transactions yet</h3>
           <p>Your recent income and expenses will appear here.</p>
         </div>
@@ -221,32 +314,9 @@
     </div>
   </main>
 
-  <section class="notification-panel" id="notification-panel" role="dialog"
-           aria-labelledby="notification-panel-title" aria-modal="false" hidden tabindex="-1">
-    <header class="notification-panel-header">
-      <div>
-        <h2 id="notification-panel-title">Notifications</h2>
-        <p id="notification-summary">Your latest account activity.</p>
-      </div>
-      <button id="notification-close" type="button" class="notification-close"
-              aria-label="Close notifications">×</button>
-    </header>
-    <div id="notification-status" class="notification-status" role="status" aria-live="polite" hidden></div>
-    <div id="notification-error" class="notification-error" role="alert" hidden>
-      <span id="notification-error-text">Notifications could not be loaded.</span>
-      <button id="notification-retry" type="button">Retry</button>
-    </div>
-    <div id="notification-empty" class="notification-empty" hidden>
-      <h3>You’re all caught up</h3>
-      <p>New account activity will appear here.</p>
-    </div>
-    <ul id="notification-list" class="notification-list" aria-label="Recent notifications" hidden></ul>
-    <footer class="notification-panel-footer">
-      <button id="notification-mark-all" type="button" disabled>Mark all as read</button>
-    </footer>
-  </section>
-
+  <!-- add transaction popup, the backdrop is the dark layer behind it -->
   <div class="transaction-modal-backdrop" id="transaction-modal" hidden>
+    <!-- aria-modal true tells screen readers to ignore the page behind while it's open -->
     <section class="transaction-dialog" role="dialog" aria-modal="true" aria-labelledby="transaction-modal-title"
              aria-describedby="transaction-modal-description" tabindex="-1">
       <header class="transaction-dialog-header">
@@ -258,52 +328,57 @@
                 aria-label="Close add transaction dialog">×</button>
       </header>
 
+      <!-- novalidate turns off the browser's own popups so the js can show its own error messages -->
       <form id="transaction-form" novalidate>
         <div class="transaction-form-grid">
           <div class="transaction-field">
             <label for="transaction-type">Transaction type</label>
             <select id="transaction-type" name="type" required aria-describedby="transaction-type-error">
-              <option value="EXPENSE">Expense</option>
+              <option value="EXPENSE">Expense</option> <!-- first option so it's the default -->
               <option value="INCOME">Income</option>
             </select>
-            <span class="transaction-field-error" id="transaction-type-error" aria-live="polite"></span>
+            <span class="transaction-field-error" id="transaction-type-error" aria-live="polite"></span> <!-- every field has its own error spot like this -->
           </div>
           <div class="transaction-field">
             <label for="transaction-amount">Amount</label>
             <div class="amount-input-wrap">
-              <span aria-hidden="true">R</span>
+              <span aria-hidden="true">R</span> <!-- rand sign sits next to the input -->
+              <!-- min 0.01 blocks zero and negatives, max matches the DECIMAL(12,2) column in the database -->
               <input id="transaction-amount" name="amount" type="number" min="0.01"
                      max="9999999999.99" step="0.01" inputmode="decimal" placeholder="0.00" required
-                     aria-describedby="transaction-amount-error">
+                     aria-describedby="transaction-amount-error"> <!-- inputmode decimal gives a number keypad on phones -->
             </div>
             <span class="transaction-field-error" id="transaction-amount-error" aria-live="polite"></span>
           </div>
           <div class="transaction-field">
             <label for="transaction-category">Category</label>
+            <!-- disabled until the categories load, then the js fills it based on the type picked -->
             <select id="transaction-category" name="categoryId" required disabled
                     aria-describedby="category-status transaction-category-error">
-              <option value="">Choose a category</option>
+              <option value="">Choose a category</option> <!-- empty value so required catches it if nothing is picked -->
             </select>
             <span class="category-status" id="category-status" role="status" aria-live="polite">Loading categories…</span>
-            <button class="category-retry" id="category-retry" type="button" hidden>Retry category loading</button>
+            <button class="category-retry" id="category-retry" type="button" hidden>Retry category loading</button> <!-- only if the categories fail to load -->
             <span class="transaction-field-error" id="transaction-category-error" aria-live="polite"></span>
           </div>
           <div class="transaction-field">
             <label for="transaction-date">Transaction date</label>
-            <input id="transaction-date" name="transactionDate" type="date" required aria-describedby="transaction-date-error">
+            <input id="transaction-date" name="transactionDate" type="date" required aria-describedby="transaction-date-error"> <!-- js sets today as the default -->
             <span class="transaction-field-error" id="transaction-date-error" aria-live="polite"></span>
           </div>
           <div class="transaction-field transaction-note-field">
             <label for="transaction-note">Note <span>(optional)</span></label>
             <input id="transaction-note" name="note" type="text" maxlength="255"
-                   placeholder="Add a short note" aria-describedby="transaction-note-error">
+                   placeholder="Add a short note" aria-describedby="transaction-note-error"> <!-- 255 matches the Note column in the database -->
             <span class="transaction-field-error" id="transaction-note-error" aria-live="polite"></span>
           </div>
         </div>
+        <!-- form level error, for things like the server rejecting the save -->
         <p class="transaction-form-error" id="transaction-form-error" role="alert"
            aria-live="assertive" hidden></p>
         <div class="transaction-dialog-actions">
           <button class="transaction-cancel-button" id="cancel-transaction" type="button">Cancel</button>
+          <!-- disabled until the form is ready, probably once the categories have loaded -->
           <button class="transaction-submit-button" id="submit-transaction" type="submit" disabled>
             Save transaction
           </button>
