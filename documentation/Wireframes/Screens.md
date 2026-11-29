@@ -1,997 +1,616 @@
-# NVP LEDGER — UI Wireframes & Screen Layouts
+NVP LEDGER: UI Wireframes & Screen Layouts
 
-**Project:** NVP LEDGER  
-**Document:** UI Wireframes and Screen Layouts  
-**Status:** Proposed Design  
+Project: NVP LEDGER
+Document: UI wireframes and screen layouts
+Status: Final screen reference, with proposal-only ideas clearly flagged
 
----
+1. What This Document Is
 
-## 1. Document Purpose
+This is the screen-by-screen reference for the delivered NVP LEDGER app: the public landing page, the login and registration screens, the signed-in financial pages and the admin account directory. It also keeps a few wireframe ideas from the original proposal. Anything that never made it into the build is labelled as proposed, so nothing here reads like a feature you can actually use when you can't.
 
-This document outlines the proposed user interface structure and screen layouts for NVP LEDGER, a personal budget tracking application.
+2. Design Direction
 
-It serves as a design reference for the development of the application's landing page, authentication screens, financial dashboard and supporting features.
+The app runs on the Deep Emerald look: a light grey canvas, white panels, deep emerald accents and muted greens in support. Red only shows up for negative values and warnings.
 
-The objective is to establish a consistent, intuitive and visually appealing user experience before implementation begins.
+2.1 Visual Identity
+Primary colour: deep emerald
+Supporting colours: light neutral grey, white, muted green
+Status colour: a restrained red, used for negatives and warnings only
+Typography: Manrope for headings, Inter for body text and financial figures
+Style: clean surfaces, rounded white panels, subtle shadows
+Brand symbol: the NVP geometric mark stays part of the identity
+2.2 Design Principles
+Clarity: financial info should make sense at a glance
+Simplicity: common actions take as few steps as possible
+Consistency: every screen speaks the same visual language
+Accessibility: text, figures and controls stay readable
+Responsiveness: it works on desktop, tablet and mobile
 
-## 2. Overall Design Direction
+Decoration is there to support the experience, never to pull attention away from the numbers.
 
-NVP LEDGER follows a soft, airy and sophisticated visual direction.
+3. Public Landing Page
+3.1 Purpose
 
-The interface combines a clean financial dashboard with a distinctive visual identity built around translucent glass effects, subtle gradients and carefully placed three-dimensional elements.
+The landing page introduces NVP LEDGER to visitors, explains why it's useful and nudges them to register or log in. It sets the visual tone before anyone sees a single feature.
 
-### 2.1 Visual Identity
+3.2 Desktop Layout
 
-- **Primary colour:** Muted blue.
-- **Accent colour:** Cobalt blue.
-- **Supporting colours:** Pearl white, soft lavender and cool grey.
-- **Typography:** Manrope for headings and Inter for body text and financial figures.
-- **Visual style:** Light glassmorphism and sculptural 3D minimalism.
-- **Brand symbol:** Three floating, layered geometric forms representing balance.
+A spacious, continuous page made up of these sections:
 
-### 2.2 Design Principles
+A. Navigation bar
 
-1. **Clarity:** Financial information must be easy to understand.
-2. **Simplicity:** Common actions should require as few steps as possible.
-3. **Consistency:** Screens should follow a unified visual language.
-4. **Accessibility:** Text, figures and controls must remain readable.
-5. **Responsiveness:** The interface must adapt to desktop, tablet and mobile screens.
+NVP LEDGER logo and wordmark
+Home, Features, How It Works, About
+Log In and Get Started buttons
 
-Decorative elements must support the experience without distracting users from their financial information.
----
+B. Hero section
+The left side has the eyebrow "Personal finance, made clearer", the heading "Find Your Financial Balance", a short description and links to sign up or jump to How It Works. The geometric sculpture and an illustrative financial snapshot sit on the right, so the message and artwork stay balanced.
 
-## 3. Public Landing Page
+C. Product preview
+A static preview of the dashboard. It's an illustration, not live data, showing a sample overview, an income and expense chart and monthly budget progress.
 
-### 3.1 Purpose
+D. Features
 
-The landing page introduces NVP LEDGER to visitors, communicates its value and encourages users to register or log in.
+Transaction tracking
+Monthly budget management
+Custom categories
+An income and expense chart on the dashboard
+Budget and transaction notifications
 
-It establishes the application's visual identity before introducing its financial management features.
+E. How it works
 
-### 3.2 Desktop Layout
+Create an account
+Record income and expenses
+Set monthly budgets
+Keep an eye on spending and progress
 
-The landing page will follow a spacious, continuous layout.
+F. Final call to action
+A closing section that pushes visitors to get started.
 
-#### A. Navigation Bar
+3.3 Layout Reference
+------------------------------------------------
+LOGO        HOME  FEATURES  HOW IT WORKS  ABOUT
+                                    LOG IN  START
+------------------------------------------------
 
-The navigation bar appears at the top of the page.
+PERSONAL FINANCE, MADE CLEARER
 
-Elements:
-- NVP LEDGER logo and wordmark.
-- Home.
-- Features.
-- How It Works.
-- About.
-- Log In button.
-- Get Started button.
+Find Your                     Geometric
+Financial Balance             Hero Sculpture
 
-#### B. Hero Section
+Supporting description        Illustrative financial snapshot
 
-The hero section introduces the product and its main purpose.
+[Get Started] [Discover how]
 
-Left side:
-- Short introductory label: Personal Finance.
-- Main heading: Find Your Financial Balance.
-- Supporting description.
-- Get Started button.
-- See How It Works button.
+------------------------------------------------
+PRODUCT PREVIEW
 
-Right side:
-- Large three-dimensional representation of the NVP LEDGER layered glass symbol.
-- Soft pearlescent lighting.
-- Subtle blue and lavender reflections.
+A clearer picture changes everything
 
-The hero must communicate the product's identity without overwhelming the introductory text.
+Financial Dashboard Preview
+------------------------------------------------
+FEATURES
+------------------------------------------------
+HOW IT WORKS
+------------------------------------------------
+ABOUT
+------------------------------------------------
+FINAL CALL TO ACTION
+FOOTER AND ACCOUNT LINKS
+------------------------------------------------
+3.4 Responsive Behaviour
+Nav links collapse into a mobile menu
+Hero text and sculpture stack vertically
+Buttons stay easy to tap
+Feature sections drop to a single column
+Text and visuals resize so nothing scrolls sideways
+4. Authentication Screens
+4.1 Purpose
 
-#### C. Product Preview
+These screens let people sign in or create an account. They use the same Deep Emerald colours and typography as the rest of the app.
 
-Introduces the NVP LEDGER financial dashboard.
+4.2 Login Screen
 
-The preview highlights:
-- Financial overview.
-- Income and expenses.
-- Monthly budget progress.
-- Spending charts.
-- Financial insights.
+Elements
 
-#### D. Features Section
+Logo and wordmark
+Welcome heading and a short intro
+Email and password fields
+Log In button
+Link to registration
 
-Highlights the main application capabilities:
+Layout: a split screen, with a brand-story panel (NVP mark and sculpture) next to the sign-in form. On narrow screens the panels adapt to the width available.
 
-1. Transaction Tracking
-2. Monthly Budget Management
-3. Custom Categories
-4. Spending Insights and Reports
-5. Budget Notifications
+BRAND STORY                 SIGN IN
+Logo and message            Email address
+Geometric artwork           Password
+Back to NVP LEDGER          [Log in]
+                            Create an account
+4.3 Registration Screen
 
-#### E. How It Works
+Elements
 
-Provides a simple explanation of the user journey:
+Logo and wordmark
+Create Account heading
+Full name, email, password and confirm password fields
+Create Account button
+Link back to login
 
-1. Create an account.
-2. Record income and expenses.
-3. Set monthly budgets.
-4. Monitor spending and financial progress.
+Layout: same split design, brand story on one side, the form on the other.
 
-#### F. Final Call to Action
+BRAND STORY                 CREATE ACCOUNT
+Logo and message            Full name
+Geometric artwork           Email address
+Back to NVP LEDGER          Password and confirmation
+                            [Create account]
+                            Log in
+4.4 Validation and Feedback
 
-A closing section encourages visitors to get started with NVP LEDGER.
+Users get a message when:
 
-### 3.3 Visual Layout Reference
+a required field is empty
+an email address is invalid
+an email is already registered
+a password doesn't meet the rules
+the password and confirmation don't match
+login credentials are wrong
 
-Desktop screen structure:
+Messages appear next to the form without shifting the layout around.
 
-    ------------------------------------------------
-    LOGO        HOME  FEATURES  HOW IT WORKS  ABOUT
-                                        LOG IN  START
-    ------------------------------------------------
+4.5 Security Considerations
+Passwords are hashed before they're stored
+Authentication is handled by the backend
+Access respects assigned roles
+Admin access can't be gained through normal registration
+4.6 Responsive Behaviour
+Forms stay centred and readable
+Fields and buttons scale down for smaller screens
+Layout supports desktop, tablet and mobile
+5. Main Financial Dashboard
+5.1 Purpose
 
-    PERSONAL FINANCE
+The dashboard is the signed-in user's home base. For a selected month it shows income, expenses, net cash flow, budget remaining, budget progress, a time-based income and expense chart and recent transactions. The layout is personal, clean and data-first.
 
-    Find Your                     Three-Layer
-    Financial Balance.            Glass Sculpture
+5.2 Welcome Area
 
-    Supporting description       3D Hero Visual
+The dashboard opens with a welcome heading using the user's name, plus a short supporting line. The selected month and year sit near the top, and the chart has its own separate view controls.
 
-    [Get Started] [See How It Works]
+The summary cards and budget overview follow the selected month. The chart can show daily buckets for the month, a Monday-to-Sunday week, or monthly buckets across a chosen year. Changing the chart view doesn't change the month driving the summary.
 
-    ------------------------------------------------
-    PRODUCT PREVIEW
+5.3 Financial Overview
 
-    Your Money, At a Glance.
+Four figures:
 
-    Financial Dashboard Preview
-    ------------------------------------------------
-    FEATURES
-    ------------------------------------------------
-    HOW IT WORKS
-    ------------------------------------------------
-    FINAL CALL TO ACTION
-    ------------------------------------------------
+Total income
+Total expenses
+Net cash flow
+Budget remaining
 
-### 3.4 Responsive Behaviour
+How they're calculated
+Net cash flow is monthly income minus monthly expenses. Budget remaining is the total of the monthly budget limits minus spending against those budgets. It is not a bank balance, and it's not an estimate of cash sitting in an account.
 
-On smaller screens:
+5.4 Monthly Budget Progress
 
-- Navigation links collapse into a mobile menu.
-- The hero content and 3D visual stack vertically.
-- Buttons remain easy to access.
-- Feature sections adapt to a single-column layout.
-- Text and visuals resize to prevent horizontal scrolling.
----
+An overview of the user's monthly budget allocations. Each budget card shows:
 
-## 4. Authentication Screens
+category
+amount spent
+monthly limit
+remaining amount
+percentage used
+alert status
+a visual progress bar
 
-### 4.1 Purpose
+Progress indicators use subtle colours.
 
-The authentication screens allow users to securely access NVP LEDGER or create a new account.
+5.5 Budget Notifications
 
-The interface will maintain the application's light, minimal and pearlescent visual identity.
+The notification bell opens an inbox panel for account activity, including budget alerts when they're switched on.
 
-### 4.2 Login Screen
+Thresholds
 
-The login screen allows registered users to access their accounts.
+Below 80%: normal
+80% to below 100%: warning
+100% or above: exceeded
 
-#### Layout Elements
+The panel shows unread status, notification details, loading and error feedback, an empty state, and actions to mark one or all notifications as read. It doesn't group budget alerts into a separate dashboard summary, and there's no dedicated notifications page.
 
-- NVP LEDGER logo and wordmark.
-- Welcome heading.
-- Short introductory message.
-- Email address field.
-- Password field.
-- Password visibility control.
-- Log In button.
-- Link to the registration screen.
+5.6 Insights (original proposal)
 
-#### Layout Reference
+The original proposal had a "Your Money Insights" feature. It was not delivered, either as a dashboard section or a standalone screen.
 
-    -----------------------------------------
-              NVP LEDGER LOGO
+The idea was for each insight to cover:
 
-              Welcome Back
+the observation
+the figures behind it
+why it matters
+an action the user could take
 
-        Sign in to access your finances.
+Example: "Your transport budget is nearing its limit"
 
-              Email Address
-        [________________________]
+The layout would have put one prominent insight on the dashboard with an option to explore more. Insights would have drawn on available financial data, offered guidance without judging or discouraging anyone, and only made comparisons when there was enough history. All of this stays a wireframe idea; no insight engine exists.
 
-              Password
-        [________________________]
+5.7 Financial Charts
 
-                 [Log In]
+The delivered dashboard has one chart: income vs expenses. A category spending chart was part of the original proposal only.
 
-          Don't have an account?
-                 Register
-    -----------------------------------------
+A. Income vs Expenses
+Compares recorded income and expenses across reporting periods.
 
-### 4.3 Registration Screen
+B. Spending by Category (proposed)
+A horizontal bar chart of spending by category was proposed but isn't in the delivered dashboard. The ordering and the link through to filtered transactions were proposal details and aren't implemented.
 
-The registration screen allows new users to create an account.
+5.8 Recent Activity
 
-#### Layout Elements
+The three most recent transactions, whatever reporting period is selected. Each one shows category, date, type and amount, plus a note when there is one. No category icon is needed.
 
-- NVP LEDGER logo and wordmark.
-- Create Account heading.
-- Full Name field.
-- Email Address field.
-- Password field.
-- Confirm Password field.
-- Create Account button.
-- Link to the login screen.
+There's no "View All" action in this section; users open the full list from Transactions in the navigation.
 
-#### Layout Reference
+5.9 Add Transaction Action
 
-    -----------------------------------------
-              NVP LEDGER LOGO
+Add Transaction is available on the dashboard and the Transactions page. On the dashboard it opens a centred modal; on the Transactions page it opens that page's own dialog.
 
-              Create Account
+The dialog contains
 
-        Start managing your money with NVP.
+Income or Expense toggle
+Amount
+Category
+Date (defaults to today)
+Optional note
+Save Transaction button
 
-              Full Name
-        [________________________]
+Categories change depending on whether Income or Expense is selected. On narrow screens the dialog adapts but keeps its controls and close behaviour.
 
-              Email Address
-        [________________________]
+5.10 Dashboard Navigation
 
-              Password
-        [________________________]
+Desktop uses a left sidebar:
 
-              Confirm Password
-        [________________________]
+Overview
+Transactions
+Budgets
+Categories
+Settings
+Admin Management (authorised admins only)
 
-              [Create Account]
+Add Transaction lives on the dashboard and Transactions page rather than on every screen. On smaller screens the sidebar becomes a collapsible menu.
 
-          Already registered?
-                 Log In
-    -----------------------------------------
+5.11 Visual Design
+Light grey background, white panels
+Deep emerald for primary actions and nav emphasis
+Muted greens in support, restrained red for negatives and warnings
+Subtle borders and shadows
+Clear type and readable figures
+NVP geometric mark in the sidebar
 
-### 4.4 Validation and User Feedback
+The financial info stays the main focus.
 
-The authentication screens must provide clear feedback when:
+5.12 Responsive Behaviour
+Summary cards rearrange for smaller screens
+Charts resize without losing readability
+Navigation turns mobile-friendly
+The Add Transaction dialog adapts to mobile widths
+Transaction info stays easy to scan
+6. Transactions Screen
+6.1 Purpose
 
-- A required field is empty.
-- An email address is invalid.
-- An email address is already registered.
-- Passwords do not meet the required rules.
-- The password and confirmation do not match.
-- Login credentials are incorrect.
+Where users manage all their recorded income and expenses: view, filter, add, edit and delete.
 
-Validation messages should be displayed clearly without disrupting the layout.
+6.2 Screen Layout
+Page heading: Transactions
+Short subtitle
+Add Transaction button
+Date range filters
+Category filter
+Minimum and maximum amount filters
+Sort controls and a paginated table
+6.3 Transaction Records
 
-### 4.5 Security Considerations
+Each row shows:
 
-- Passwords must be securely hashed before storage.
-- Authentication must be handled by the backend.
-- User access must respect the application's assigned roles.
-- Administrative access must not be available through ordinary user registration.
+type (Income or Expense)
+category
+date
+optional note
+amount
+edit and delete actions
 
-### 4.6 Responsive Behaviour
+Income and expenses need to look clearly different from each other.
 
-- Authentication forms should remain centred and readable.
-- Form fields and buttons must adapt to smaller screens.
-- The layout must support desktop, tablet and mobile devices.
+6.4 Filtering and Sorting
 
----
+Filters for date range, category, minimum amount and maximum amount can be combined. The list sorts by date, amount or category. Text search and a transaction-type filter aren't part of the delivered page. The Clear button resets everything to the unfiltered list.
 
-## 5. Main Financial Dashboard
+6.5 Add Transaction
 
-### 5.1 Purpose
+The button opens a modal with:
 
-The financial dashboard provides users with a central overview of their financial activity.
+Income or Expense toggle
+Amount
+Category
+Date
+Optional note
+Save Transaction button
 
-It allows users to monitor income, expenses, remaining money, available-to-spend estimates, monthly budgets and spending patterns.
+The type decides which categories are on offer.
 
-The dashboard follows a personalised, clean and data-focused layout.
+6.6 Edit Transaction
 
-### 5.2 Welcome Area
+Users pick an existing transaction and update its type, amount, category, date or note. Changes are validated before saving.
 
-The dashboard begins with a personalised greeting.
+6.7 Delete Transaction
 
-Example:
+A confirmation message appears first, to head off accidental deletes. After deletion the transaction list refreshes; dashboard data gets loaded from the dashboard endpoint the next time the dashboard is viewed.
 
-"Good evening, [First Name]."
+6.8 User Feedback
 
-"Here's where your money stands today."
+The screen gives feedback when:
 
-The selected reporting period is displayed near the top of the dashboard.
+a transaction is added, updated or deleted
+no transactions match the filters
+required fields are missing or invalid
+6.9 Responsive Behaviour
+Desktop: structured table
+Tablet: adapts to the space available
+Mobile: compact transaction list
+Filters and actions stay reachable on smaller screens
+7. Budgets Screen
+7.1 Purpose
 
-Available reporting periods:
-- Weekly
-- Monthly
-- Yearly
+Users create, edit, delete and monitor monthly spending limits for expense categories, then track spending against each allocation.
 
-Monthly is selected by default.
+7.2 Screen Layout
+Page heading: Budgets
+Selected budget month and year, with a month selector
+Add Budget button
+Budget cards showing limits, spending, remaining amounts, usage percentages and alert statuses
+7.3 Budget Category Display
 
-The reporting period updates relevant charts and spending insights. Monthly budget allocations remain tied to their selected budget month.
+Each budget shows:
 
-### 5.3 Financial Overview
+category name
+monthly limit
+amount spent
+remaining budget
+percentage used
+visual progress bar
 
-The financial overview displays four important figures:
+Cards use progress and status styling to separate normal, warning and exceeded budgets.
 
-1. Total Income
-2. Total Expenses
-3. Remaining Money
-4. Available to Spend
+7.4 Create Budget
 
-#### Financial Calculations
+Budgets can be created for an existing expense category. The form has:
 
-Remaining Money:
-Total recorded income minus total recorded expenses.
+expense category
+monthly limit
+month
+year
+Save Budget button
 
-Available to Spend:
-Remaining money minus unspent amounts allocated to budgets.
+Only expense categories can get budgets, and you can't create two budgets for the same category and month.
 
-Available-to-spend figures must be presented as estimates based on recorded financial activity and budget allocations, not as verified bank balances.
+7.5 Edit Budget
 
-### 5.4 Monthly Budget Progress
+Users can change an existing budget's monthly limit, with validation before saving.
 
-The dashboard displays an overview of the user's monthly budget allocations.
+7.6 Delete Budget
 
-Each budget category includes:
-- Category name.
-- Amount spent.
-- Monthly budget limit.
-- Remaining budget amount.
-- Visual progress indicator.
+A confirmation appears first. Deleting a budget doesn't delete the transactions tied to it.
 
-Budget progress indicators use subtle colours.
+7.7 Monitoring and Alerts
 
-### 5.5 Budget Notifications
+The app works out spending against each category's allocation and assigns a status.
 
-The dashboard displays notifications when users approach or exceed their monthly budget limits.
+Thresholds
 
-Notification thresholds:
-- 80% budget usage: Warning notification.
-- 100% budget usage: Budget limit reached or exceeded.
+Below 80%: normal
+At 80%: warning notification
+At 100% or above: exceeded
 
-When multiple budgets require attention, notifications should be grouped into one compact dashboard notification.
+Indicators
 
-Selecting the notification takes the user to the relevant budget details.
+Muted green for normal progress
+Amber when approaching the limit
+Red for reaching or exceeding it
 
-### 5.6 Your Money Insights
+The remaining amount always needs to be visible.
 
-Your Money Insights provides users with meaningful observations based on their recorded financial activity.
+7.8 Dashboard Integration
 
-Each insight should communicate:
-- The financial observation.
-- The figures supporting the observation.
-- Why the observation matters.
-- A relevant action the user can take.
+Budget info is shared with the dashboard, which shows the selected month's overview. Budget alerts can also land in the notification inbox when the preference is on. They aren't grouped into a separate dashboard notification, and the notification panel doesn't link straight to budget details.
 
-Example:
+7.9 Validation Rules
+Limits must be greater than zero
+Only expense categories can have budgets
+Months and years must be valid
+No duplicate budgets for the same category and month
+Users can only manage their own budgets
+7.10 Responsive Behaviour
+Desktop: budget cards or structured rows
+Tablet: adapts to available space
+Mobile: vertical layout
+Progress bars and remaining amounts stay readable
+8. Categories Screen
+8.1 Purpose
 
-"Your transport budget is nearing its limit."
+Users create, edit and delete their own income and expense categories. Categories are how transactions get classified and spending patterns get analysed.
 
-The system should display one prominent insight on the dashboard, with an option to explore additional insights.
+8.2 Screen Layout
+Page heading: Categories
+Short subtitle
+Separate Income and Expense sections
+Add Category button
+Category name, type and available actions
+8.3 Category Organisation
 
-Insights must be based on available financial data and should provide guidance without judging or discouraging users.
+Categories load for the signed-in account and sit in separate Income and Expense groups. Users make up their own names; the page doesn't depend on a fixed set of sample categories.
 
-Comparisons with previous periods should only appear when sufficient historical data is available.
+8.4 Create Category
 
-### 5.7 Financial Charts
+The form has:
 
-The dashboard includes at least two financial charts.
+category name
+type (Income or Expense)
+Save Category button
 
-#### A. Income vs Expenses
+The type decides which transactions can use the category.
 
-A chart comparing recorded income and expenses across reporting periods.
+8.5 Edit Category
 
-#### B. Spending by Category
+Users can rename a category. Its type has to stay consistent with its existing transactions, and changes are validated before saving.
 
-A horizontal bar chart showing the amount spent in each category.
+8.6 Delete Category
 
-Categories are arranged from highest to lowest spending.
+A confirmation appears first. Categories tied to existing transactions or budgets can't be removed in a way that would damage those records, and the page tells the user when a category can't be deleted because records depend on it.
 
-Each category displays its actual spending amount.
+8.7 Category Integration
 
-Selecting a category bar opens the Transactions screen with the selected category and reporting period applied as filters.
+Categories feed into:
 
-### 5.8 Recent Activity
+transaction recording
+category selection and filtering on transactions
+monthly budget allocation
+the dashboard budget overview
 
-The dashboard displays the three most recent recorded transactions.
+Types must stay consistent across the whole app.
 
-Each transaction includes:
-- Category icon.
-- Category or transaction name.
-- Transaction date.
-- Transaction amount.
-- Income or expense indicator.
+8.8 Validation Rules
+Names are required
+Type must be Income or Expense
+Users can only manage their own categories
+Income categories only go on income transactions
+Expense categories only go on expense transactions
+Only expense categories can get monthly budgets
+8.9 Responsive Behaviour
+Desktop: clearly separated sections
+Tablet: adapts to available space
+Mobile: compact vertical layout
+Actions stay reachable on smaller screens
+9. Reports and Financial Insights (original proposal)
+9.1 Purpose
 
-A "View All" option takes users to the full Transactions screen.
+The original wireframes proposed a standalone Reports screen with charts and insights. The delivered app has no Reports page and no nav item for one. The dashboard's income and expense chart covers the time-based overview, and everything in this section is proposal material.
 
-Recent activity always displays the latest three transactions, regardless of the selected reporting period.
+9.2 Proposed Layout
+Page heading: Reports and Insights
+Reporting period selector
+Income vs Expenses chart
+Spending by Category chart
+Financial summary
+Your Money Insights section
+9.3 Reporting Periods (proposed screen controls)
 
-### 5.9 Add Transaction Action
+Weekly, Monthly and Yearly. In the delivered app these controls live on the dashboard chart instead of a separate Reports screen, and switching chart views doesn't change the month used by the summary cards.
 
-An Add Transaction action remains easily accessible throughout the application.
+9.4 Income vs Expenses
 
-Selecting it opens a side panel from the right.
+On the dashboard, this chart compares recorded income and expenses over the chosen chart period. It helps users see:
 
-The panel contains:
-- Income or Expense selection.
-- Amount.
-- Category.
-- Date.
-- Optional note.
-- Save Transaction button.
+total income received
+total expenses recorded
+the gap between the two
+how activity changes over time
+9.5 Spending by Category
 
-The date defaults to the current date.
+A horizontal bar chart by expense category was proposed and not implemented. The idea included:
 
-Categories adjust according to whether the user selects Income or Expense.
+actual amounts beside each category
+categories ordered highest to lowest
+clear visual comparisons
+the ability to select a category and dig in
 
-On mobile devices, the side panel becomes a full-screen form.
+Selecting a category to open pre-filtered transactions isn't implemented.
 
-### 5.10 Dashboard Navigation
+9.6 Your Money Insights
 
-The desktop application uses a left-hand sidebar.
+Automated observations were proposed and aren't in the delivered app. Examples:
 
-Navigation items:
+categories nearing their monthly limits
+categories over their limits
+spending changes versus earlier periods
+categories with unusually high spending
 
-1. Overview
-2. Transactions
-3. Budgets
-4. Categories
-5. Reports
-6. Settings
+Each insight would have included the observation, supporting figures, why it matters and a relevant action. Guidance was meant to be evidence-based and non-judgmental, and comparisons would only appear with enough historical data.
 
-The Add Transaction action remains prominent and accessible throughout the application.
+9.7 Financial Summary
 
-On smaller screens, the sidebar becomes a compact mobile navigation menu.
+The proposed screen would have summarised:
 
-### 5.11 Visual Design
+total income
+total expenses
+net cash flow and budget remaining
+spending by category
 
-The dashboard follows the established NVP LEDGER visual identity:
+All figures would have been calculated from the user's recorded transactions.
 
-- Light pearl and soft blue backgrounds.
-- Muted blue as the primary brand colour.
-- Cobalt blue for important actions.
-- Subtle glass effects.
-- Minimal shadows and clean surfaces.
-- Clear typography and readable financial figures.
-- Selective three-dimensional visual accents.
+9.8 Data Presentation
 
-Financial information must remain the primary focus.
+Proposed charts and summaries were meant to follow the NVP LEDGER identity:
 
-### 5.12 Responsive Behaviour
+deep emerald and muted green chart elements
+restrained supporting colours
+clear labels and values
+clean typography
+minimal decoration
+9.9 Proposed Responsive Behaviour
+Charts adapt to screen size
+Values stay readable
+Category labels shouldn't get truncated unnecessarily
+Filters stay accessible on smaller screens
+Charts stay easy to read on mobile
+10. Settings and Account Management
+10.1 Purpose
 
-The dashboard must adapt to desktop, tablet and mobile screens.
+Users update their profile name, change their password, manage notification preferences and pick a date format.
 
-- Financial summary cards rearrange to fit smaller screens.
-- Charts resize without losing readability.
-- Navigation becomes mobile-friendly.
-- The Add Transaction panel becomes full-screen on mobile.
-- Transaction information remains easy to scan.
+10.2 Screen Layout
+Page heading: Settings
+Account information
+Password and security
+Notification preferences
+Date format preference
+10.3 Account Information
 
----
+Users can view their account details and edit their full name. The email address is shown read-only and can't be changed here. Changes are validated before saving.
 
-## 6. Transactions Screen
+10.4 Security Settings
 
-### 6.1 Purpose
+Users can change their password after confirming the current one. Passwords are never stored in plain text.
 
-The Transactions screen allows users to manage all their recorded income and expenses.
+10.5 Notification Preferences
 
-Users can view, search, filter, add, edit and delete transactions.
+Users manage preferences for budget alerts and transaction activity, and choose the date format used when dates are displayed.
 
-### 6.2 Screen Layout
+10.6 Account Access
+Users can only access and update their own account
+Roles are managed securely by the app
+Ordinary users can't give themselves admin privileges
+Logout securely ends the session
+10.7 Responsive Behaviour
 
-The screen contains:
+Settings adapts to desktop, tablet and mobile layouts.
 
-- Page heading: Transactions.
-- Short descriptive subtitle.
-- Add Transaction button.
-- Search field.
-- Transaction type filter.
-- Category filter.
-- Date range filter.
-- Amount filter.
-- Transaction list or table.
+11. Administrator Account Directory
+11.1 Purpose
 
-### 6.3 Transaction Records
+Admin Management is a read-only directory of registered accounts for authorised admins. It gives no aggregate financial data, no general usage stats and no access to anyone's financial records.
 
-Each transaction displays:
+11.2 Screen Layout
+Page heading: Admin management
+Totals for registered accounts, ADMIN accounts and USER accounts
+A searchable, role-filterable account directory
+Pagination for results
+11.3 Account Summary and Directory
 
-- Transaction description or category.
-- Transaction type (Income or Expense).
-- Category.
-- Transaction date.
-- Amount.
-- Available actions.
+Each row shows user ID, full name, email, assigned role and registration date. The summary counts describe accounts only, not how much the app is being used.
 
-Income and expenses must be visually distinguishable.
+11.4 Access Restrictions
+Only admins can reach the page and its API
+The backend enforces this, so hiding the nav item isn't the only line of defence
+The page never exposes users' financial records
+11.5 Visual Design
 
-### 6.4 Search and Filtering
+Follows the Deep Emerald identity, with the same typography, colour palette, spacing and navigation principles as the main app.
 
-Users must be able to search and filter transactions using:
+11.6 Responsive Behaviour
 
-- Transaction description or note.
-- Transaction type.
-- Category.
-- Date range.
-- Minimum and maximum amount.
-
-Users should be able to combine filters to narrow down their results.
-
-A clear filters option should restore the full transaction list.
-
-### 6.5 Add Transaction
-
-The Add Transaction button opens the previously defined right-side transaction panel.
-
-The form includes:
-
-- Income or Expense selection.
-- Amount.
-- Category.
-- Date.
-- Optional note.
-- Save Transaction button.
-
-The transaction type determines which categories are available.
-
-### 6.6 Edit Transaction
-
-Users can select an existing transaction and update its information.
-
-Editable fields include:
-
-- Transaction type.
-- Amount.
-- Category.
-- Date.
-- Note.
-
-Changes must be validated before being saved.
-
-### 6.7 Delete Transaction
-
-Users can delete an existing transaction.
-
-Before deletion, the application displays a confirmation message to prevent accidental removal.
-
-After successful deletion, the transaction list and relevant financial summaries must update.
-
-### 6.8 User Feedback
-
-The screen must provide appropriate feedback when:
-
-- A transaction is successfully added.
-- A transaction is successfully updated.
-- A transaction is successfully deleted.
-- No transactions match the selected filters.
-- Required fields are missing or invalid.
-
-### 6.9 Responsive Behaviour
-
-- Desktop displays transactions in a structured table.
-- Tablet layouts adapt to available screen space.
-- Mobile devices use a compact transaction list.
-- Search and filter controls remain accessible.
-- Transaction actions must remain easy to use on smaller screens.
-
----
-
-## 7. Budgets Screen
-
-### 7.1 Purpose
-
-The Budgets screen allows users to create, manage and monitor monthly spending limits for their expense categories.
-
-Users can allocate money to specific categories and track their spending against those allocations.
-
-### 7.2 Screen Layout
-
-The screen contains:
-
-- Page heading: Monthly Budgets.
-- Selected budget month and year.
-- Total allocated budget.
-- Total amount spent.
-- Remaining budget amount.
-- Add Budget button.
-- Budget category cards or list.
-
-### 7.3 Budget Category Display
-
-Each budget displays:
-
-- Category name.
-- Monthly spending limit.
-- Amount spent.
-- Remaining budget.
-- Percentage of budget used.
-- Visual progress indicator.
-
-Budgets are displayed clearly and ordered to make those requiring attention easy to identify.
-
-### 7.4 Create Budget
-
-Users can create a budget for an existing expense category.
-
-The form includes:
-
-- Expense category.
-- Monthly budget limit.
-- Budget month.
-- Budget year.
-- Save Budget button.
-
-Only expense categories can be assigned budgets.
-
-A user cannot create duplicate budgets for the same category and month.
-
-### 7.5 Edit Budget
-
-Users can update an existing budget's monthly limit.
-
-Changes must be validated before being saved.
-
-### 7.6 Delete Budget
-
-Users can delete an existing budget.
-
-A confirmation message must appear before deletion.
-
-Deleting a budget must not delete its associated transactions.
-
-### 7.7 Budget Monitoring and Alerts
-
-The application monitors spending against each category's monthly allocation.
-
-Alert thresholds:
-
-- Below 80%: Normal budget progress.
-- At 80%: Warning notification.
-- At 100%: Budget limit reached or exceeded.
-
-The interface uses subtle visual indicators:
-
-- Muted blue for normal progress.
-- Amber for approaching the budget limit.
-- Red for reaching or exceeding the budget limit.
-
-The remaining budget amount must be visible.
-
-### 7.8 Dashboard Integration
-
-Budget information is shared with the main dashboard.
-
-The dashboard displays:
-- A summary of monthly budget progress.
-- Relevant budget notifications.
-- A grouped notification when multiple budgets require attention.
-
-Selecting a notification takes the user to the relevant budget details.
-
-### 7.9 Validation Rules
-
-- Budget limits must be greater than zero.
-- Only expense categories can have budgets.
-- Budget months must be valid.
-- Budget years must be valid.
-- Duplicate budgets for the same category and month are not allowed.
-- Users can only manage their own budgets.
-
-### 7.10 Responsive Behaviour
-
-- Desktop displays budget cards or structured budget rows.
-- Tablet layouts adapt to available screen space.
-- Mobile devices display budgets in a vertical layout.
-- Progress indicators and remaining amounts must remain readable.
-
----
-
-## 8. Categories Screen
-
-### 8.1 Purpose
-
-The Categories screen allows users to create and manage custom categories for organising their income and expenses.
-
-Categories help users classify transactions and analyse their spending patterns.
-
-### 8.2 Screen Layout
-
-The screen contains:
-
-- Page heading: Categories.
-- Short descriptive subtitle.
-- Income and Expense category sections.
-- Add Category button.
-- Category name.
-- Category type.
-- Available category actions.
-
-### 8.3 Category Organisation
-
-Categories are separated into two groups:
-
-**Income Categories**
-- Salary
-- Freelance
-- Business Income
-- Other Income
-
-**Expense Categories**
-- Food
-- Transport
-- Entertainment
-- Rent
-- Utilities
-- Shopping
-
-These examples illustrate possible categories. Users can create their own.
-
-### 8.4 Create Category
-
-Users can create custom categories.
-
-The form includes:
-
-- Category name.
-- Category type (Income or Expense).
-- Save Category button.
-
-The selected category type determines which transactions can use that category.
-
-### 8.5 Edit Category
-
-Users can update the name of an existing category.
-
-The category type must remain consistent with its associated transactions.
-
-Changes must be validated before being saved.
-
-### 8.6 Delete Category
-
-Users can delete categories that are no longer required.
-
-A confirmation message must appear before deletion.
-
-Categories associated with existing transactions or budgets must not be deleted in a way that damages existing financial records.
-
-The application must provide appropriate feedback when a category cannot be deleted.
-
-### 8.7 Category Integration
-
-Categories are used throughout NVP LEDGER:
-
-- Transaction recording.
-- Transaction searching and filtering.
-- Monthly budget allocation.
-- Spending breakdown charts.
-- Financial reports.
-- Your Money Insights.
-
-Category types must remain consistent throughout the application.
-
-### 8.8 Validation Rules
-
-- Category names are required.
-- Category type must be Income or Expense.
-- Users can only manage their own categories.
-- Income categories can only be assigned to income transactions.
-- Expense categories can only be assigned to expense transactions.
-- Only expense categories can be assigned monthly budgets.
-
-### 8.9 Responsive Behaviour
-
-- Desktop displays categories in clearly separated sections.
-- Tablet layouts adapt to available screen space.
-- Mobile devices use a compact vertical layout.
-- Category actions remain accessible on smaller screens.
-
----
-
-## 9. Reports and Financial Insights
-
-### 9.1 Purpose
-
-The Reports screen provides users with a detailed view of their financial activity through charts, comparisons and meaningful spending insights.
-
-It helps users identify spending patterns and understand how their financial decisions affect their budgets.
-
-### 9.2 Screen Layout
-
-The screen contains:
-
-- Page heading: Reports and Insights.
-- Reporting period selector.
-- Income vs Expenses chart.
-- Spending by Category chart.
-- Financial summary.
-- Your Money Insights section.
-
-### 9.3 Reporting Periods
-
-Users can select between:
-
-- Weekly
-- Monthly
-- Yearly
-
-Monthly is selected by default.
-
-Changing the reporting period updates the relevant charts and financial summaries.
-
-### 9.4 Income vs Expenses
-
-A chart compares the user's recorded income and expenses over the selected reporting period.
-
-The chart helps users understand:
-- Total income received.
-- Total expenses recorded.
-- Differences between income and expenses.
-- Changes in financial activity over time.
-
-### 9.5 Spending by Category
-
-A horizontal bar chart displays spending amounts across expense categories.
-
-Features include:
-
-- Actual spending amounts displayed beside each category.
-- Categories ordered from highest to lowest spending.
-- Clear visual comparisons.
-- Ability to select a category for further investigation.
-
-Selecting a category opens the Transactions screen with the relevant category and reporting period filters applied.
-
-### 9.6 Your Money Insights
-
-Your Money Insights provides observations based on the user's recorded financial activity.
-
-Examples include:
-
-- Categories approaching their monthly budget limits.
-- Categories exceeding their budget limits.
-- Spending changes compared with previous periods.
-- Categories with particularly high spending.
-
-Each insight should include:
-- The observation.
-- Supporting financial figures.
-- Why it matters.
-- A relevant action.
-
-Insights must be evidence-based and should provide helpful guidance without judging users.
-
-Comparisons require sufficient historical transaction data.
-
-### 9.7 Financial Summary
-
-The Reports screen provides a summary of:
-
-- Total income.
-- Total expenses.
-- Remaining money.
-- Spending by category.
-
-Financial figures must be calculated from the user's recorded transactions.
-
-### 9.8 Data Presentation
-
-Charts and financial summaries must follow the NVP LEDGER visual identity.
-
-The interface uses:
-- Muted blue chart elements.
-- Subtle supporting colours.
-- Clear labels and financial values.
-- Clean typography.
-- Minimal visual decoration.
-
-### 9.9 Responsive Behaviour
-
-- Charts adapt to different screen sizes.
-- Financial values remain readable.
-- Category labels must not become truncated unnecessarily.
-- Filters remain accessible on smaller screens.
-- Charts should remain easy to understand on mobile devices.
-
----
-
-## 10. Settings and Account Management
-
-### 10.1 Purpose
-
-The Settings screen allows users to manage their account information, security preferences and application settings.
-
-### 10.2 Screen Layout
-
-The screen contains:
-
-- Page heading: Settings.
-- Account Information.
-- Security.
-- Notification Preferences.
-- Logout option.
-
-### 10.3 Account Information
-
-Users can view and update their personal information.
-
-Fields include:
-
-- Full Name.
-- Email Address.
-
-Changes must be validated before being saved.
-
-### 10.4 Security Settings
-
-Users can manage their account security.
-
-Available actions include:
-
-- Change Password.
-- Confirm Password Changes.
-- Log Out.
-
-Passwords must never be stored in plain text.
-
-### 10.5 Notification Preferences
-
-Users can manage their budget notification preferences.
-
-Notification types include:
-
-- 80% budget usage warnings.
-- 100% budget limit notifications.
-
-### 10.6 Account Access
-
-- Users can only access and update their own account information.
-- User roles are managed securely by the application.
-- Ordinary users cannot assign themselves administrative privileges.
-- Logout must securely end the user's authenticated session.
-
-### 10.7 Responsive Behaviour
-
-The Settings screen must remain easy to navigate across desktop, tablet and mobile devices.
-
----
-
-## 11. Administrator Dashboard
-
-### 11.1 Purpose
-
-The Administrator Dashboard provides authorised administrators with an overview of the application's general usage and activity.
-
-Administrators can monitor aggregate application statistics without accessing individual users' private financial transactions.
-
-### 11.2 Screen Layout
-
-The screen contains:
-
-- Page heading: Administration.
-- Total registered users.
-- Total active users.
-- Overall transaction count.
-- General application usage statistics.
-
-### 11.3 Usage Statistics
-
-The administrator can view aggregated information, including:
-
-- Number of registered users.
-- Number of active users.
-- Total number of recorded transactions.
-- General application activity.
-
-Statistics must be presented using summary cards and appropriate charts where useful.
-
-### 11.4 Access Restrictions
-
-- Only authorised administrators can access the Administrator Dashboard.
-- Ordinary users must not have access to administrative functions.
-- Administrators must not be able to view individual users' financial transactions.
-- Administrative access must be enforced by the backend, not only hidden in the interface.
-
-### 11.5 Visual Design
-
-The Administrator Dashboard follows the established NVP LEDGER visual identity.
-
-It uses the same typography, colour palette, spacing and navigation principles as the main application.
-
-### 11.6 Responsive Behaviour
-
-The Administrator Dashboard must adapt to desktop, tablet and mobile screens.
+Adapts to desktop, tablet and mobile screens.

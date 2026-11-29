@@ -1,90 +1,100 @@
-# NVP LEDGER
-## Database Entity Relationship Design (ERD)
+NVP LEDGER: Database Entity Relationship Design (ERD)
+Database name: NVPLedgerDB
+Database type: Microsoft SQL Server
+Schema status: Implemented (base schema, settings and notifications migration, and the category uniqueness constraint)
+1. Database Overview
 
-**Database Name:** BudgetWiseDB  
-**Database Type:** Microsoft SQL Server  
-**Design Version:** 1.1  
-**Status:** Proposed – Week 1 Design
+NVP LEDGER runs on a relational database with four core entities plus one for notifications:
 
----
+Users
+Categories
+Transactions
+Budgets
+Notifications
 
-## 1. Database Overview
+Between them they store account info and preferences, financial categories, income and expense records, monthly budget allocations and persistent notifications
 
-NVP LEDGER will use a relational database consisting of four core entities:
+Primary keys, foreign keys, composite foreign keys, check constraints and unique constraints tie everything together and keep the data honest
 
-1. Users
-2. Categories
-3. Transactions
-4. Budgets
+Composite foreign keys stop a transaction or budget from pointing at a category that belongs to someone else. On top of that, the application separately restricts each user to their own data
 
-The database will store user account information, financial categories, income and expense records, and monthly budget allocations.
-
-Primary keys, foreign keys, composite foreign keys and unique constraints will establish relationships and maintain referential integrity.
-
-The design will also enforce user-level data ownership to prevent users from associating their financial records with categories belonging to other accounts.
-
-## 2. Entity Relationship Diagram
+2. Entity Relationship Diagram
 
 ```mermaid
 erDiagram
     USERS ||--o{ CATEGORIES : creates
     USERS ||--o{ TRANSACTIONS : records
     USERS ||--o{ BUDGETS : owns
+    USERS ||--o{ NOTIFICATIONS : receives
     CATEGORIES ||--o{ TRANSACTIONS : classifies
     CATEGORIES ||--o{ BUDGETS : receives
 
     USERS {
         BIGINT UserID PK
-        VARCHAR FullName
-        VARCHAR Email UK
-        VARCHAR PasswordHash
-        VARCHAR Role
-        DATETIME2 CreatedAt
+        VARCHAR FullName "100; NOT NULL"
+        VARCHAR Email "150; NOT NULL, UNIQUE"
+        VARCHAR PasswordHash "255; NOT NULL"
+        VARCHAR Role "20; NOT NULL, CHECK USER or ADMIN"
+        DATETIME2 CreatedAt "NOT NULL"
+        BIT BudgetAlertsEnabled "NOT NULL"
+        BIT TransactionAlertsEnabled "NOT NULL"
+        VARCHAR DateFormat "20; NOT NULL"
     }
 
-       CATEGORIES {
+    CATEGORIES {
         BIGINT CategoryID PK
-        BIGINT UserID FK
-        VARCHAR CategoryName
-        VARCHAR CategoryType
-      
+        BIGINT UserID FK "NOT NULL"
+        VARCHAR CategoryName "100; NOT NULL"
+        VARCHAR CategoryType "20; NOT NULL, CHECK INCOME or EXPENSE"
     }
 
     TRANSACTIONS {
         BIGINT TransactionID PK
-        BIGINT UserID FK
-        BIGINT CategoryID FK
-        DECIMAL Amount
-        DATE TransactionDate
-        VARCHAR Type
-        VARCHAR Note
+        BIGINT UserID FK "NOT NULL"
+        BIGINT CategoryID FK "NOT NULL"
+        DECIMAL Amount "12,2; NOT NULL, CHECK greater than zero"
+        DATE TransactionDate "NOT NULL"
+        VARCHAR Type "20; NOT NULL, CHECK INCOME or EXPENSE"
+        VARCHAR Note "255; NULL"
     }
 
     BUDGETS {
         BIGINT BudgetID PK
-        BIGINT UserID FK
-        BIGINT CategoryID FK
-        DECIMAL MonthlyLimit
-        INT BudgetMonth
-        INT BudgetYear
+        BIGINT UserID FK "NOT NULL"
+        BIGINT CategoryID FK "NOT NULL"
+        DECIMAL MonthlyLimit "12,2; NOT NULL, CHECK greater than zero"
+        INT BudgetMonth "NOT NULL, CHECK 1 to 12"
+        INT BudgetYear "NOT NULL"
+        VARCHAR LastAlertStatus "20; NOT NULL, CHECK status values"
+    }
+
+    NOTIFICATIONS {
+        BIGINT NotificationID PK
+        BIGINT UserID FK "NOT NULL"
+        VARCHAR NotificationType "40; NOT NULL, CHECK allowed values"
+        VARCHAR Title "120; NOT NULL"
+        VARCHAR Message "500; NOT NULL"
+        VARCHAR RelatedEntityType "30; NULL"
+        BIGINT RelatedEntityID "NULL"
+        DATETIME2 CreatedAt "NOT NULL"
+        DATETIME2 ReadAt "NULL"
     }
 ```
 
-### 2.1 Relationship Explanation
+2.1 How the Relationships Work
+One user can create many categories
+One user can record many transactions
+One user can own many budgets
+One category can classify many transactions
+One category can receive many budgets, across different months
+One user can receive many notifications, and each notification belongs to exactly one user
 
-- One user can create multiple categories.
-- One user can record multiple transactions.
-- One user can own multiple budgets.
-- One category can classify multiple transactions.
-- One category can receive multiple budgets across different months.
+Every transaction and budget has to reference a category owned by the same user, which is enforced through a composite foreign key. Notifications point to their owning user, but their optional related-entity fields aren't foreign keys
 
-Each transaction and budget must reference a category belonging to the same user.
+3. Table Descriptions
+3.1 Users
 
-## 3. Table Descriptions
-
-### 3.1 Users
-
-Stores information about registered application users.
+Holds the registered application users
 
 | Field | Data Type | Constraint | Description |
 |---|---|---|---|
@@ -92,198 +102,231 @@ Stores information about registered application users.
 | FullName | VARCHAR(100) | NOT NULL | User's full name |
 | Email | VARCHAR(150) | UNIQUE, NOT NULL | User's email address |
 | PasswordHash | VARCHAR(255) | NOT NULL | Securely hashed password |
-| Role | VARCHAR(20) | NOT NULL | User or Admin |
+| Role | VARCHAR(20) | NOT NULL, CHECK | `USER` or `ADMIN` |
 | CreatedAt | DATETIME2 | NOT NULL | Account creation timestamp |
+| BudgetAlertsEnabled | BIT | NOT NULL, DEFAULT 1 | Budget alert preference |
+| TransactionAlertsEnabled | BIT | NOT NULL, DEFAULT 1 | Transaction alert preference |
+| DateFormat | VARCHAR(20) | NOT NULL, CHECK | `DD MMM YYYY`, `DD/MM/YYYY` or `YYYY-MM-DD` |
 
-**Business rules:**
-- Every user must have a unique email address.
-- Passwords must be securely hashed.
-- The default account role will be User.
-- Administrative privileges must only be assigned through authorised processes.
+Business rules
 
-### 3.2 Categories
+Every user needs a unique email address
+Passwords are stored as secure hashes, never plain text
+New accounts default to USER, and the database check only allows USER and ADMIN
+Admin privileges are handed out through authorised processes only
+Alert preferences default to on and DateFormat defaults to DD MMM YYYY, with the migration restricting DateFormat to the supported values
+3.2 Categories
 
-Stores financial categories created by individual users.
-
+Holds the financial categories each user creates
 | Field | Data Type | Constraint | Description |
 |---|---|---|---|
 | CategoryID | BIGINT | PK, IDENTITY | Unique category identifier |
 | UserID | BIGINT | FK, NOT NULL | Owner of the category |
 | CategoryName | VARCHAR(100) | NOT NULL | Category name |
-| CategoryType | VARCHAR(20) | NOT NULL | Income or Expense |
+| CategoryType | VARCHAR(20) | NOT NULL, CHECK | `INCOME` or `EXPENSE` |
 
-**Business rules:**
-- Every category must belong to an existing user.
-- CategoryType must be either Income or Expense.
-- Users cannot access categories belonging to other accounts.
-- Category ownership must be preserved when referenced by transactions and budgets.
+Business rules
 
-A composite unique constraint will be established on:
+Every category must belong to an existing user
+CategoryType has to be INCOME or EXPENSE
+Users can't touch categories that belong to other accounts
+Category ownership has to hold up when transactions and budgets reference it
 
-`(CategoryID, UserID)`
+There's a composite unique constraint on:
 
-This allows other tables to reference both values together to enforce ownership.
+(CategoryID, UserID)
 
-### 3.3 Transactions
+A second unique constraint, added by category-unique-name.sql, stops a user from having two categories with the same name:
 
-Stores individual income and expense records.
+(UserID, CategoryName)
+
+The first one is what lets other tables reference both values together to enforce ownership
+
+3.3 Transactions
+
+Holds individual income and expense records
 
 | Field | Data Type | Constraint | Description |
 |---|---|---|---|
 | TransactionID | BIGINT | PK, IDENTITY | Unique transaction identifier |
 | UserID | BIGINT | FK, NOT NULL | Transaction owner |
 | CategoryID | BIGINT | Composite FK, NOT NULL | Associated category |
-| Amount | DECIMAL(12,2) | NOT NULL | Transaction amount |
+| Amount | DECIMAL(12,2) | NOT NULL, CHECK > 0 | Transaction amount |
 | TransactionDate | DATE | NOT NULL | Transaction date |
-| Type | VARCHAR(20) | NOT NULL | Income or Expense |
+| Type | VARCHAR(20) | NOT NULL, CHECK | `INCOME` or `EXPENSE` |
 | Note | VARCHAR(255) | NULL | Optional description |
 
-**Business rules:**
-- Transaction amounts must be greater than zero.
-- Transaction Type must be Income or Expense.
-- The transaction's Type must match its associated CategoryType.
-- A transaction must reference a category belonging to the same user.
-- Users must only manage their own transactions.
+Business rules
 
-**Ownership enforcement:**
+Amounts must be greater than zero (database check)
+Type must be INCOME or EXPENSE (database check)
+The transaction's Type must match its category's CategoryType (application validation, not a database constraint)
+A transaction must reference a category owned by the same user
+Users only manage their own transactions
 
-The Transactions table will reference Categories through a composite foreign key:
+Ownership enforcement
 
-`(CategoryID, UserID)`
+Transactions reference Categories through a composite foreign key:
 
-This ensures that a transaction cannot reference a category belonging to another user.
+Categories(CategoryID, UserID)
 
-### 3.4 Budgets
+So a transaction can never point at another user's category
 
-Stores monthly spending limits assigned to individual expense categories.
+3.4 Budgets
+
+Holds the monthly spending limits set on individual expense categories
 
 | Field | Data Type | Constraint | Description |
 |---|---|---|---|
 | BudgetID | BIGINT | PK, IDENTITY | Unique budget identifier |
 | UserID | BIGINT | FK, NOT NULL | Budget owner |
 | CategoryID | BIGINT | Composite FK, NOT NULL | Associated category |
-| MonthlyLimit | DECIMAL(12,2) | NOT NULL | Allocated monthly spending limit |
-| BudgetMonth | INT | NOT NULL | Budget month (1–12) |
+| MonthlyLimit | DECIMAL(12,2) | NOT NULL, CHECK > 0 | Allocated monthly spending limit |
+| BudgetMonth | INT | NOT NULL, CHECK 1–12 | Budget month |
 | BudgetYear | INT | NOT NULL | Budget year |
+| LastAlertStatus | VARCHAR(20) | NOT NULL, CHECK | `NORMAL`, `WARNING` or `EXCEEDED` |
 
-**Business rules:**
-- MonthlyLimit must be greater than zero.
-- BudgetMonth must be between 1 and 12.
-- Budgets can only be assigned to Expense categories.
-- A budget must reference a category belonging to the same user.
-- A user cannot create duplicate budgets for the same category, month and year.
+Business rules
 
-**Unique constraint:**
+MonthlyLimit must be greater than zero (database check)
+BudgetMonth must be between 1 and 12 (database check)
+Budgets can only go on EXPENSE categories (application validation, not a database constraint)
+A budget must reference a category owned by the same user
+No duplicate budgets for the same category, month and year
 
-`(UserID, CategoryID, BudgetMonth, BudgetYear)`
+Implemented unique constraint
 
-This prevents duplicate monthly budget allocations.
+(UserID, CategoryID, BudgetMonth, BudgetYear)
 
-## 4. Database Relationships and Constraints
+This is what blocks duplicate monthly allocations
+
+LastAlertStatus comes from migration 06, defaults to NORMAL and is limited to the three status values above
+
+3.5 Notifications
+
+Holds persistent notifications for individual user
+
+| Field | Data Type | Constraint | Description |
+|---|---|---|---|
+| NotificationID | BIGINT | PK, IDENTITY | Unique notification identifier |
+| UserID | BIGINT | FK, NOT NULL | Notification owner |
+| NotificationType | VARCHAR(40) | NOT NULL, CHECK | Allowed notification event type |
+| Title | VARCHAR(120) | NOT NULL | Notification heading |
+| Message | VARCHAR(500) | NOT NULL | Notification detail |
+| RelatedEntityType | VARCHAR(30) | NULL | Optional related record type |
+| RelatedEntityID | BIGINT | NULL | Optional related record identifier |
+| CreatedAt | DATETIME2 | NOT NULL | Creation timestamp; defaults to `SYSDATETIME()` |
+| ReadAt | DATETIME2 | NULL | Read timestamp; null while unread |
+
+Relationship and business rules
+
+Each notification belongs to one existing user through FK_Notifications_Users
+A user can have many notifications
+NotificationType is limited to BUDGET_WARNING, BUDGET_EXCEEDED, TRANSACTION_CREATED, TRANSACTION_UPDATED or TRANSACTION_DELETED
+RelatedEntityType and RelatedEntityID are optional, informational references, and the schema doesn't define a foreign key for them
+4. Relationships and Constraints
 
 | Relationship | Type | Explanation |
 |---|---|---|
-| Users → Categories | One-to-Many | Users can create multiple categories. |
-| Users → Transactions | One-to-Many | Users can record multiple transactions. |
-| Users → Budgets | One-to-Many | Users can create multiple budgets. |
-| Categories → Transactions | One-to-Many | Categories can classify multiple transactions. |
-| Categories → Budgets | One-to-Many | Categories can receive budgets across multiple months. |
+| Users → Categories | One-to-Many | Users can create multiple categories |
+| Users → Transactions | One-to-Many | Users can record multiple transactions |
+| Users → Budgets | One-to-Many | Users can create multiple budgets |
+| Users → Notifications | One-to-Many | Each notification belongs to one user |
+| Categories → Transactions | One-to-Many | Categories can classify multiple transactions |
+| Categories → Budgets | One-to-Many | Categories can receive budgets across multiple months |
 
-### 4.1 Composite Foreign Key Constraints
+4.1 Composite Foreign Keys
 
-To maintain user-level ownership, the database will implement composite foreign keys.
+To keep category ownership locked to the right user, the database uses composite foreign keys
 
-**Categories table:**
+Categories table
 
-A unique constraint will be created on:
+Unique constraint on:
 
-`(CategoryID, UserID)`
+(CategoryID, UserID)
 
-**Transactions table:**
+Transactions table
 
-The composite foreign key will reference:
+Composite foreign key referencing:
 
-`Categories(CategoryID, UserID)`
+Categories(CategoryID, UserID)
 
-**Budgets table:**
+Budgets table
 
-The composite foreign key will also reference:
+Same composite foreign key referencing:
 
-`Categories(CategoryID, UserID)`
+Categories(CategoryID, UserID)
 
-This ensures that the UserID and CategoryID combination is valid.
+Together these make sure the UserID and CategoryID pair is always valid
 
-The existing UserID foreign keys will independently ensure that each record belongs to an existing user.
+The regular UserID foreign keys separately guarantee that every record belongs to a real user
 
-### 4.2 Additional Integrity Constraints
+4.2 Other Integrity Constraints
 
-The following constraints will be implemented:
+These are in place across the base schema and migration scripts:
 
-- Every table must have a primary key.
-- Email addresses must be unique.
-- Transaction amounts must be positive.
-- Monthly budget limits must be positive.
-- Category types must be Income or Expense.
-- Transaction types must be Income or Expense.
-- Budget months must be between 1 and 12.
-- Budget records must not be duplicated for the same user, category, month and year.
-- Foreign keys must prevent invalid references.
-- User and category ownership must be enforced through composite foreign keys.
+Every table has a primary key
+Email addresses are unique
+Transaction amounts are positive
+Monthly budget limits are positive
+Category types are INCOME or EXPENSE
+Transaction types are INCOME or EXPENSE
+Budget months are between 1 and 12
+No duplicate budgets for the same user, category, month and year
+User roles are USER or ADMIN
+User DateFormat is one of the supported formats
+Budget LastAlertStatus and NotificationType only accept their allowed values
+Foreign keys block invalid references
+User and category ownership is enforced through composite foreign keys
+5. Application-Level Validation
 
-## 5. Application-Level Validation Rules
+Some rules compare values across tables, and a plain SQL constraint can't do that, so the backend handles them
 
-Certain business rules involve comparing values across related tables and will be enforced by the backend application.
+Transaction validation
 
-### Transaction validation
+When creating or updating a transaction, the application:
 
-When creating or updating a transaction, the application must:
+Identifies the authenticated user
+Checks that the selected category belongs to that user
+Fetches the category type
+Compares it with the transaction type
+Rejects the transaction if they don't match
+Checks that the amount is greater than zero
+Budget validation
 
-1. Identify the authenticated user.
-2. Verify that the selected category belongs to that user.
-3. Retrieve the category type.
-4. Compare the category type with the transaction type.
-5. Reject the transaction if the types do not match.
-6. Validate that the transaction amount is greater than zero.
+When creating or updating a budget, the application:
 
-### Budget validation
+Identifies the authenticated user
+Checks that the selected category belongs to that user
+Confirms the category type is Expense
+Validates the monthly limit
+Validates the budget month and year
+Leans on the database unique constraint as the final guard against duplicate monthly budgets
 
-When creating or updating a budget, the application must:
+These checks keep the financial records consistent and the reporting meaningful
 
-1. Identify the authenticated user.
-2. Verify that the selected category belongs to that user.
-3. Confirm that the category type is Expense.
-4. Validate the monthly spending limit.
-5. Validate the budget month and year.
-6. Prevent duplicate monthly budgets.
+6. Security Considerations
 
-These validations will help maintain consistent financial records and meaningful reporting.
+NVP LEDGER handles security at the application level through Spring Security
 
-## 6. Security Considerations
+Passwords are stored with BCrypt hashing
+Authentication is required for financial operations
+Role-based access control separates Users from Admins
+Users are limited to their own financial records through authenticated-user ownership checks
+Composite foreign keys protect category ownership at the database level
+Admins can see a read-only directory of registered account summaries
+The admin directory doesn't expose financial records or aggregated financial data
 
-NVP LEDGER will implement application-level security using Spring Security.
+Database constraints and backend authorisation work as a pair to protect user information
 
-The following security measures will be implemented:
+7. Conclusion
 
-- Passwords will be stored using secure password hashing.
-- Authentication will be required for financial operations.
-- Role-based access control will distinguish Users and Admins.
-- Users will only access their own financial records.
-- Composite foreign keys will protect category ownership at database level.
-- Administrative users will access aggregated system usage statistics only.
-- Administrators will not have access to individual users' financial transactions.
+The implemented SQL Server schema covers the app's account, financial, preference and notification data
 
-Database integrity constraints and backend authorisation will work together to protect user information.
+The four core entities handle user management, category organisation, transaction tracking and monthly budgeting, while the Notifications table stores user-owned account activity messages
 
-## 7. Conclusion
+Composite foreign keys stop transactions and budgets from referencing another user's categories. Unique constraints protect email addresses, per-user category names and monthly budget allocations
 
-The refined NVP LEDGER database design provides a structured foundation for the application's financial management functionality.
+Database checks enforce value ranges and allowed enumerations, and application-level validation keeps transaction types in line with category types and limits budgets to expense categories
 
-The four core tables support user management, category organisation, transaction tracking and monthly budgeting.
-
-The addition of composite foreign keys strengthens data ownership enforcement, while unique constraints prevent duplicate budget allocations.
-
-Application-level validation will maintain consistency between transaction types, category types and budget eligibility.
-
-The design will be translated into a Microsoft SQL Server schema during the implementation phase in Week 2.
-
-Further refinements may be introduced during development where necessary.
+The schema is defined by NVPLedgerDB-CreateSchema.sql, extended by 06-add-settings-notifications.sql and supplemented by category-unique-name.sql
