@@ -47,3 +47,6 @@ build/
 .classpath
 .project
 .settings/
+
+# Local demo login details; never commit usable demonstration credentials
+/database/demo-credentials.local.txt
