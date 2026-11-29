@@ -8,14 +8,18 @@ package com.nvp.ledger;
  *
  * @author Neo
  */
+import com.nvp.ledger.dto.AdminUserSummaryResponse;
+import com.nvp.ledger.dto.AdminUserPageResponse;
 import com.nvp.ledger.dto.DashboardResponse;
 import com.nvp.ledger.dto.NotificationInboxResponse;
 import com.nvp.ledger.dto.UserPreferencesResponse;
+import com.nvp.ledger.model.Role;
 import com.nvp.ledger.model.TransactionType;
 import com.nvp.ledger.model.User;
 import com.nvp.ledger.repository.TransactionRepository;
 import com.nvp.ledger.repository.UserRepository;
 import com.nvp.ledger.service.AccountService;
+import com.nvp.ledger.service.AdminUserService;
 import com.nvp.ledger.service.DashboardChartView;
 import com.nvp.ledger.service.DashboardService;
 import com.nvp.ledger.service.NotificationService;
@@ -43,8 +47,13 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.hamcrest.Matchers.containsString;
 
 // full spring tests for the security rules on the dashboard, account and notification endpoints
 @SpringBootTest // starts the whole app, so it needs sql server and the db password env variable
@@ -56,6 +65,7 @@ class DashboardControllerSecurityTest {
 
     @MockitoBean private DashboardService dashboardService; // these replace the real beans in the spring context
     @MockitoBean private AccountService accountService;
+    @MockitoBean private AdminUserService adminUserService;
     @MockitoBean private NotificationService notificationService;
     @MockitoBean private UserRepository userRepository; // mocked, so the controllers' email to id lookup is ours to stub
 
@@ -87,6 +97,99 @@ class DashboardControllerSecurityTest {
                 .andExpect(status().is3xxRedirection());
 
         verifyNoInteractions(dashboardService);
+    }
+
+    @Test
+    void publicPagesReceiveContentSecurityPolicy() throws Exception {
+        mockMvc.perform(get("/login.html"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Security-Policy",
+                        containsString("script-src 'self'")))
+                .andExpect(header().string("Content-Security-Policy",
+                        containsString("https://fonts.googleapis.com")))
+                .andExpect(header().string("Content-Security-Policy",
+                        containsString("style-src-attr 'unsafe-inline'")));
+    }
+
+    @Test
+    void adminCanReadSafeUserSummaries() throws Exception {
+
+        when(adminUserService.getUsers(0, 25, null, null)).thenReturn(new AdminUserPageResponse(
+                List.of(new AdminUserSummaryResponse(7L, "Taylor User", "taylor@example.com",
+                        Role.USER, java.time.LocalDateTime.of(2026, 1, 2, 3, 4))),
+                0, 25, 1, 1, 1, 0, 1));
+
+        mockMvc.perform(get("/api/admin/users").session(authenticatedSession(
+                        "admin@example.com", "ROLE_ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accounts[0].id").value(7))
+                .andExpect(jsonPath("$.accounts[0].fullName").value("Taylor User"))
+                .andExpect(jsonPath("$.accounts[0].email").value("taylor@example.com"))
+                .andExpect(jsonPath("$.accounts[0].role").value("USER"))
+                .andExpect(jsonPath("$.accounts[0].createdAt").exists())
+                .andExpect(jsonPath("$.accounts[0].passwordHash").doesNotExist())
+                .andExpect(jsonPath("$.totalAccounts").value(1))
+                .andExpect(jsonPath("$.adminAccounts").value(0))
+                .andExpect(jsonPath("$.userAccounts").value(1));
+
+        verify(adminUserService).getUsers(0, 25, null, null);
+    }
+
+    @Test
+    void adminUserListPassesSearchRoleAndPaginationToService() throws Exception {
+        when(adminUserService.getUsers(2, 10, "Taylor", Role.ADMIN))
+                .thenReturn(new AdminUserPageResponse(List.of(), 2, 10, 0, 0, 5, 1, 4));
+
+        mockMvc.perform(get("/api/admin/users")
+                        .param("page", "2")
+                        .param("size", "10")
+                        .param("search", "Taylor")
+                        .param("role", "ADMIN")
+                        .session(authenticatedSession("admin@example.com", "ROLE_ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page").value(2))
+                .andExpect(jsonPath("$.size").value(10))
+                .andExpect(jsonPath("$.totalAccounts").value(5));
+
+        verify(adminUserService).getUsers(2, 10, "Taylor", Role.ADMIN);
+    }
+
+    @Test
+    void regularUserCannotReadAdminUserList() throws Exception {
+
+        mockMvc.perform(get("/api/admin/users").session(authenticatedSession("user@example.com")))
+                .andExpect(status().isForbidden());
+
+        verifyNoInteractions(adminUserService);
+    }
+
+    @Test
+    void adminUserListRequiresAuthentication() throws Exception {
+
+        mockMvc.perform(get("/api/admin/users"))
+                .andExpect(status().is3xxRedirection());
+
+        verifyNoInteractions(adminUserService);
+    }
+
+    @Test
+    void adminNavigationCheckIsRoleProtected() throws Exception {
+
+        mockMvc.perform(head("/api/admin/users")
+                        .session(authenticatedSession("admin@example.com", "ROLE_ADMIN")))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(head("/api/admin/users")
+                        .session(authenticatedSession("user@example.com")))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/admin.html").session(authenticatedSession("user@example.com")))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/admin.html").session(authenticatedSession(
+                        "admin@example.com", "ROLE_ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Registered accounts")));
     }
 
     // the dashboard uses the email from the session, a userId sent by the client is ignored
@@ -182,8 +285,13 @@ class DashboardControllerSecurityTest {
     // builds a logged in session for the given email, no real login needed
     private MockHttpSession authenticatedSession(String email) {
 
+        return authenticatedSession(email, "ROLE_USER");
+    }
+
+    private MockHttpSession authenticatedSession(String email, String role) {
+
         var authentication = new UsernamePasswordAuthenticationToken(email,
-                "ignored", List.of(new SimpleGrantedAuthority("ROLE_USER")));
+                "ignored", List.of(new SimpleGrantedAuthority(role)));
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authentication);
 
