@@ -18,9 +18,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.DynamicUpdate;
 
 // A registered account mapped to the Users table
 @Entity
+@DynamicUpdate
 @Table(name = "Users") // exact table name, the naming strategy no longer rewrites it
 public class User {
 

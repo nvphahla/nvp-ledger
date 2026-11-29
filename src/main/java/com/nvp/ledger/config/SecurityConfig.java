@@ -12,19 +12,38 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.session.SessionRegistry;
+import org.springframework.security.core.session.SessionRegistryImpl;
+import org.springframework.security.web.session.HttpSessionEventPublisher;
 import org.springframework.security.web.SecurityFilterChain;
 
 // Configure access rules, session authentication, logout, and CSRF protection
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SessionRegistry sessionRegistry() {
+        return new SessionRegistryImpl();
+    }
+
+    // Removes expired session entries when the servlet container destroys a session
+    @Bean
+    public HttpSessionEventPublisher httpSessionEventPublisher() {
+        return new HttpSessionEventPublisher();
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            SessionRegistry sessionRegistry) throws Exception {
 
         http
             .authorizeHttpRequests(authorize -> authorize
                .requestMatchers("/api/admin/**").hasRole("ADMIN") // admins only
+               .requestMatchers("/admin.html").hasRole("ADMIN") // keep the admin screen behind the same role check
 
                // public landing page and its static resources
                .requestMatchers(
@@ -41,6 +60,13 @@ public class SecurityConfig {
                 .requestMatchers("/error").permitAll()
 
                 .anyRequest().authenticated() // everything else requires authentication
+            )
+
+            // Register sessions so a successful password change can expire that user's sessions
+            .sessionManagement(session -> session
+                .maximumSessions(-1)
+                .expiredSessionStrategy(new BrandedSessionExpiredStrategy())
+                .sessionRegistry(sessionRegistry)
             )
 
             // email and password login handled by spring security
@@ -73,6 +99,15 @@ public class SecurityConfig {
                     response.getWriter().write("{\"message\":\"Logout successful.\"}");
                 })
             )
+
+            // Permit only the local pages, their Google Fonts resources, and same-origin APIs
+            .headers(headers -> headers.contentSecurityPolicy(csp -> csp.policyDirectives(
+                "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; "
+                    + "form-action 'self'; script-src 'self'; "
+                    + "style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; "
+                    + "font-src 'self' https://fonts.gstatic.com; "
+                    + "img-src 'self' data:; connect-src 'self'"
+            )))
 
             .csrf(csrf -> csrf.spa()); // keep csrf protection enabled
 

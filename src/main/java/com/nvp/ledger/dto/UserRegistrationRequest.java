@@ -11,6 +11,7 @@ package com.nvp.ledger.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import com.nvp.ledger.validation.MaxUtf8Bytes;
 
 // incoming data for registering a user, the annotations are checked when the controller uses @Valid
 public class UserRegistrationRequest {
@@ -25,8 +26,8 @@ public class UserRegistrationRequest {
     private String email;
 
     @NotBlank(message = "Password is required.")
-    @Size(min = 8, max = 72, // bcrypt only uses the first 72 bytes, so longer passwords are rejected
-            message = "Password must contain between 8 and 72 characters.")
+    @Size(min = 8, max = 72, message = "Password must contain between 8 and 72 characters.")
+    @MaxUtf8Bytes(value = 72, message = "Password cannot exceed 72 UTF-8 bytes.")
     private String password; // plain text here only, UserService hashes it before saving
 
     // getters and setters

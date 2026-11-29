@@ -18,9 +18,14 @@ import com.nvp.ledger.model.User;
 import com.nvp.ledger.repository.UserRepository;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import org.springframework.security.core.session.SessionInformation;
+import org.springframework.security.core.session.SessionRegistry;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 // Handles account settings for the authenticated user
 @Service
@@ -28,10 +33,15 @@ public class AccountService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final SessionRegistry sessionRegistry;
 
-    public AccountService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public AccountService(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder,
+            SessionRegistry sessionRegistry) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.sessionRegistry = sessionRegistry;
     }
 
     // Returns the profile for the user identified by the authenticated email
@@ -86,6 +96,7 @@ public class AccountService {
 
         user.setPasswordHash(passwordEncoder.encode(newPassword));
         userRepository.save(user);
+        expireSessionsAfterCommit(user.getEmail());
     }
 
     // Returns the saved preferences for the authenticated user
@@ -123,6 +134,34 @@ public class AccountService {
 
         return userRepository.findByEmail(normalized)
                 .orElseThrow(() -> new ResourceNotFoundException("User account not found."));
+    }
+
+    // Expire this account's sessions only after the password update has committed
+    private void expireSessionsAfterCommit(String email) {
+        Runnable expireSessions = () -> expireSessionsForUser(email);
+
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    expireSessions.run();
+                }
+            });
+        } else {
+            // Keeps direct service tests and non-proxied use safe outside a transaction
+            expireSessions.run();
+        }
+    }
+
+    private void expireSessionsForUser(String email) {
+        for (Object principal : sessionRegistry.getAllPrincipals()) {
+            if (principal instanceof UserDetails details
+                    && details.getUsername().equalsIgnoreCase(email)) {
+                for (SessionInformation session : sessionRegistry.getAllSessions(principal, false)) {
+                    session.expireNow();
+                }
+            }
+        }
     }
 
     // Maps account details to the profile response without exposing sensitive fields
